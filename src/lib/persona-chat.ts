@@ -56,11 +56,16 @@ export function asksForReason(question: string) {
   return /^(?:왜(?:\s*그거)?|(?:그\s*)?이유(?:는|가\s*뭐야|(?:도|를)?\s*(?:알려|말해|설명해)\s*(?:줘|주세요))?)[?？!. ]*$/u.test(question);
 }
 
-export function choiceGrammar(options: string[], explain = false) {
+export function choiceGrammar(options: string[], explain = false, retry = false) {
   if (!options.length) return undefined;
   const literals = options.map((option) => JSON.stringify(option)).join(" | ");
   const start = `root ::= ("난 " | "나는 " | "나라면 " | "오늘은 " | "걍 " | "난 걍 ")? (${literals})`;
-  if (explain) return start + String.raw` (". " | "\n" | " ㅋㅋ ") [가-힣] [^?？\n]+`;
+  if (explain) {
+    // On a second attempt keep the comparison in the speaker's voice.
+    // Leave the actual reason to the model.
+    const lead = retry ? '("난 그게 더 " | "그게 더 " | "더 ") ' : "";
+    return start + String.raw` (". " | "\n" | " ㅋㅋ ") ${lead}[가-힣] [^?？\n]+`;
+  }
   return start + ' (" 쪽" | " 고를래" | " 한 표" | " ㄱㄱ" | " 가자")? (" ㅋㅋ" | " ㅎㅎ" | "!" | ".")?';
 }
 

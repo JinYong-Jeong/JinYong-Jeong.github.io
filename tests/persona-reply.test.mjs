@@ -85,9 +85,10 @@ test("reason follow-ups preserve only the previous selection, even after another
 
 test("a reason needs more than laughter or an unfinished conjunction", async () => {
   const { history } = await simulate(dinner + " 이유도 알려줘", [["피자. 나눠 먹기 좋아서"]]).result;
-  for (const bad of ["피자. ㅋㅋ", "피자 ㅋㅋ", "피자. 아니면", "피자. 편하고 아니면 ㅋㅋ", "피자\n맛있고", "피자. 그게 뭐야", "난 피자\n너는 햄버거", "피자. 피자 ㅋㅋ"]) {
-    const { calls, result } = simulate("왜?", [[bad], ["피자 ㅋㅋ 나눠 먹기 좋아서 ㅋㅋ"]], undefined, history);
-    assert.equal((await result).text, "피자 ㅋㅋ 나눠 먹기 좋아서 ㅋㅋ");
+  for (const bad of ["피자. ㅋㅋ", "피자 ㅋㅋ", "피자. 아니면", "피자. 편하고 아니면 ㅋㅋ", "피자\n맛있고", "피자. 그게 뭐야", "난 피자\n너는 햄버거", "피자. 피자 ㅋㅋ", "피자\n왜케 좋아해"]) {
+    const { calls, result } = simulate("왜?", [[bad], ["피자 ㅋㅋ 그게 더 나눠 먹기 좋아서 ㅋㅋ"]], undefined, history);
+    assert.equal((await result).text, "피자 ㅋㅋ 그게 더 나눠 먹기 좋아서 ㅋㅋ");
+    assert.match(calls[1].grammar, /그게 더 /);
     assert.equal(calls.length, 2);
     assert.doesNotMatch(calls[0].grammar, /햄버거/);
   }

@@ -47,7 +47,6 @@ export async function generatePersonaReply(
   const explained = priorChoice ? [priorChoice.selected] : explainedChoices(question);
   const explain = explained.length > 0;
   const options = explain ? explained : offeredChoices(question);
-  const grammar = choiceGrammar(options, explain);
   const user = { role: "user" as const, content: question };
   let prompt = personaSystemPrompt;
   if (explain) prompt += " 고른 쪽의 장점 하나를 이유로 말해.";
@@ -60,7 +59,7 @@ export async function generatePersonaReply(
       ? " 이유를 한 문장으로 말하고 ‘~해서’나 ‘~하니까’로 끝내."
       : " 이번엔 답부터 말해. 짧아도 뜻이 통하게 끝맺어.");
     const { text, finishReason } = await engine.generate(
-      [{ role: "system", content }, ...previous, user], signal, onText, grammar,
+      [{ role: "system", content }, ...previous, user], signal, onText, choiceGrammar(options, explain, retry),
     );
     signal.throwIfAborted();
     if (finishReason && finishReason !== "stop" && finishReason !== "length") break;
@@ -72,7 +71,7 @@ export async function generatePersonaReply(
       const statement = reason.replace(/[ㅋㅎ!~. ]+$/u, "");
       if ((priorChoice?.options ?? options).some(option =>
         statement === option || statement.endsWith(" " + option))) continue;
-      if (!/^[가-힣]/u.test(reason) || /[?？]\s*$|^(?:그게\s*)?(?:뭐야|뭔데|무슨\s*소리야)[ㅋㅎ! .]*$/u.test(reason) || isFragment(question, reason)) continue;
+      if (!/^[가-힣]/u.test(reason) || /[?？]\s*$|^왜(?:케|\s|이렇게)|^(?:그게\s*)?(?:뭐야|뭔데|무슨\s*소리야)[ㅋㅎ! .]*$/u.test(reason) || isFragment(question, reason)) continue;
     } else if (!options.length && isFragment(question, text)) continue;
     if (text === question && question.length > 6 && !/따라|반복/.test(question)) continue;
     const assistant = { role: "assistant" as const, content: text };
