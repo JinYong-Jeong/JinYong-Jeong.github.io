@@ -14,7 +14,7 @@
   padding-block: clamp(26px, 3.3vh, 58px);
 }
 .cv-hero-copy { padding-left: 2vw; z-index: 1; }
-.hero-kicker, .cv-down {
+.cv-down {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -23,12 +23,11 @@
   font: 610 .73rem/1.4 var(--font-sans);
   letter-spacing: .2em;
 }
-.hero-kicker svg { color: var(--color-bronze); }
 .cv-hero h1 {
   color: var(--color-primary);
   font: 425 clamp(86px, min(10.1vw, 16.5svh), 155px)/.915 var(--font-serif);
   letter-spacing: -.063em;
-  margin: .29em 0 .20em -.015em;
+  margin: 0 0 .20em -.015em;
 }
 .cv-hero h1 span, .cv-hero h1 em { display: block; }
 .cv-hero h1 em {
@@ -89,15 +88,12 @@
 .cv-down svg { animation: point 2.6s ease-in-out infinite; }
 @keyframes point { 50% { transform: translateY(5px); } }
 @media (prefers-reduced-motion: no-preference) {
-  .cv-hero-copy > :is(.hero-kicker,.cv-profile,.cv-hero-actions), .cv-baseline,
+  .cv-hero-copy > :is(.cv-profile,.cv-hero-actions), .cv-baseline,
   .cv-hero h1 > * { animation: arrival .95s var(--ease-out) backwards; }
-  .cv-hero h1 > span { animation-delay: .08s; }
-  .cv-hero h1 > em { animation-delay: .17s; }
+  .cv-hero h1 > em { animation-delay: .10s; }
   .cv-hero-copy > .cv-profile { animation-delay: .25s; }
   .cv-hero-copy > .cv-hero-actions { animation-delay: .32s; }
   .cv-baseline { animation-delay: .4s; }
-  .hero-kicker svg { animation: star-rise 1.35s var(--ease-out) both; }
-  @keyframes star-rise { from { transform: rotate(-105deg) scale(.5); } }
 }
 
 /* CV index. The content itself forms the rows. */
@@ -109,6 +105,7 @@
   --col: clamp(132px, 15vw, 190px);
 }
 .cv-index { position: sticky; top: calc(var(--header-height) + 32px); align-self: start; }
+.cv-index nav { padding-right: 6px; }
 .cv-index a {
   display: flex;
   align-items: center;
@@ -128,13 +125,6 @@
   align-items: end;
   padding-bottom: 20px;
   border-bottom: 1px solid var(--color-border-strong);
-}
-.cv-eyebrow {
-  display: block;
-  margin-bottom: 15px;
-  color: var(--color-secondary);
-  font-size: .86rem;
-  font-weight: 560;
 }
 .cv-section h2 {
   color: var(--color-primary);
@@ -204,8 +194,7 @@ details[open] .cv-expand { transform: rotate(45deg); }
   animation: arrival .5s var(--ease-out);
 }
 .work-sketch { grid-area: 1 / 2 / 3; align-self: center; }
-.work-brief > span { font-size: .9rem; color: var(--color-secondary); }
-.work-brief h3 { font-size: clamp(1.5rem,2.5vw,2.3rem); margin: 8px 0 12px; }
+.work-brief h3 { font-size: clamp(1.5rem,2.5vw,2.3rem); margin: 0 0 12px; }
 .work-brief p { max-width: 32em; }
 .file-actions button { color: var(--color-secondary); }
 .cv-notes svg { align-self: center; }
@@ -228,14 +217,19 @@ details[open] .cv-expand { transform: rotate(45deg); }
   .cv-index { display: none; }
 }
 @media (max-width: 740px), (max-width: 950px) and (orientation: portrait) {
-  .cv-hero { display: flex; flex-direction: column; min-height: 0; gap: 6px; padding: 36px 0 16px; }
+  .cv-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(850px, 100svh - var(--header-height) - var(--baseline));
+    gap: 6px;
+    padding: 36px 0 16px;
+  }
   .cv-hero-copy { text-align: center; }
-  .cv-hero h1 { margin: .38em 0 .24em; font-size: clamp(56px, 13vw, 84px); line-height: 1; }
+  .cv-hero h1 { margin: 0 0 .24em; font-size: clamp(56px, 13vw, 84px); line-height: 1; }
   .cv-hero h1 span, .cv-hero h1 em { display: inline; padding: 0; }
   .cv-hero h1 em { margin-left: .12em; }
-  .cv-byline, .hero-kicker, .cv-hero-actions { justify-content: center; }
-  .hero-kicker { font-size: .62rem; gap: 9px; }
-  .hero-kicker svg { width: 19px; height: 19px; }
+  .cv-byline, .cv-hero-actions { justify-content: center; }
   .cv-profile { font-size: .96rem; line-height: 1.62; }
   .cv-hero-actions { gap: 22px; margin-top: 20px; }
   .cv-button, .cv-read { font-size: .87rem; }
@@ -247,8 +241,8 @@ details[open] .cv-expand { transform: rotate(45deg); }
   .cv-section h2 { font-size: clamp(2.2rem,8.7vw,3.35rem); }
   .cv-section-heading { padding-bottom: 10px; }
   .cv-section-heading a { font-size: .8rem; }
-  .cv-section :is(summary,.cv-education,.cv-award-list article,.cv-notes a) { grid-template-columns: minmax(0,1fr) auto; gap: 6px 12px; }
-  .cv-date { grid-column: 1 / -1; font-size: .82rem; }
+  .cv-section :is(summary,.cv-education,.cv-award-list article,.cv-notes a) { grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; padding-block: 18px; }
+  .cv-date { grid-column: 1 / -1; grid-row: 2; font-size: .82rem; }
   .cv-section .cv-paper-meta { gap: 0 10px; font-size: .8rem; }
   .cv-experience-details { margin-left: 0; }
   .cv-experience-details p, .cv-section .cv-award-list small { font-size: .9rem; }

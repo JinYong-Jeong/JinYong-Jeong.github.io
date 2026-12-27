@@ -75,3 +75,27 @@ test("a partial profile does not imply undisclosed research dates", () => {
   assert.equal(siteReplyText(unasked, question, answer), description);
   assert.equal(siteReplyText(unasked, "연구 기간은?", answer), unasked);
 });
+
+
+test("GPA answers use the published calculator totals and link to the chart without AI rewriting", () => {
+  for (const q of ["학점이 몇이야?", "전공 평점은?", "GPA 알려줘"]) {
+    const answer = ask(q);
+    assert.match(answer.paragraphs[0], /2026년 2학기.*학점 계산기.*전체 누적.*4\.12.*전공 누적.*4\.13.*4\.5점 만점/);
+    assert.equal(answer.sources[0].href, "/#gpa");
+    assert.equal(siteChatMessages(q, answer), null);
+  }
+});
+
+test("term GPA separates academic years from calendar years and never infers missing data", () => {
+  for (const q of ["3-2", "3학년 2학기 평점", "2026년 2학기 GPA", "그럼 3-2는?"]) {
+    const answer = ask(q, ["gpa"]);
+    assert.match(answer.paragraphs[0], /2026년 2학기 전체 평점.*4\.50점/);
+    assert.equal(siteChatMessages(q, answer), null);
+  }
+  assert.match(ask("2025년 1학기 학점").paragraphs[0], /4\.13점/);
+  for (const q of ["2023년 1학기 학점은?", "3-2 전공 학점", "이수 학점은?"]) {
+    const answer = ask(q);
+    assert.equal(answer.supported, false);
+    assert.doesNotMatch(answer.paragraphs[0], /\d/);
+  }
+});

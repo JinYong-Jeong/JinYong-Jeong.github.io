@@ -1,4 +1,4 @@
-import { cv } from "./cv.ts";
+import { cv, type CvEducation } from "./cv.ts";
 import { site } from "./site.ts";
 
 export interface PersonaSource {
@@ -15,6 +15,7 @@ export interface PersonaRecord {
   details: readonly string[];
   role?: string;
   period?: string;
+  gpa?: CvEducation["gpa"];
   publication?: { year: string; status: string; explanation: string };
   project?: boolean;
   projectDate?: { day: string; updated: boolean };
@@ -30,6 +31,9 @@ const cvSource = (
   href: `/#${anchor}`,
   detail,
 });
+
+const { gpa } = cv.education;
+const latestTerm = gpa.terms.at(-1)!;
 
 /** Only public profile facts. No inferred personality, dates, responsibilities or opinions. */
 export const personaRecords: PersonaRecord[] = [
@@ -149,6 +153,15 @@ export const personaRecords: PersonaRecord[] = [
     period: cv.education.period,
     sources: [cvSource("CV · 학력", "education", cv.education.period)],
   },
+  {
+    id: "gpa",
+    title: "학기별 평점",
+    aliases: [],
+    gpa,
+    summary: `${latestTerm.year}년 ${latestTerm.semester}학기까지 학점 계산기 기준으로 전체 누적 평점은 ${gpa.cumulative.toFixed(2)}점, 전공 누적 평점은 ${gpa.major.toFixed(2)}점입니다. 두 평점 모두 ${gpa.scale}점 만점입니다.`,
+    details: gpa.terms.map(({ year, semester, value }) => `${year}년 ${semester}학기 · ${value.toFixed(2)}점`),
+    sources: [cvSource("학기별 평점 그래프", "gpa", "전체·전공 누적 평점과 학기별 전체 평점")],
+  },
   ...cv.experience.map(
     (item, index): PersonaRecord => ({
       id: index === 0 ? "lab" : "community",
@@ -165,6 +178,7 @@ export const personaRecords: PersonaRecord[] = [
             ]
           : [
               "동아리",
+              "부회장",
               "a.ing",
               "aing",
               "에이잉",
@@ -173,7 +187,9 @@ export const personaRecords: PersonaRecord[] = [
               "community",
               "society",
             ],
-      summary: `저는 ${item.organization}에서 ${item.role}으로 활동하고 있습니다. ${item.summary}`,
+      summary: index === 0
+        ? `저는 ${item.organization}에서 ${item.role}으로 활동하고 있습니다. ${item.summary}`
+        : item.summary,
       details: item.details,
       role: item.role,
       period: item.period,
@@ -181,7 +197,7 @@ export const personaRecords: PersonaRecord[] = [
         cvSource(
           `CV · ${item.organization}`,
           index === 0 ? "ccl" : "aing-experience",
-          `${item.role} · ${item.period}`,
+          `${item.role} · ${index === 0 ? "" : "전체 활동 "}${item.period}`,
         ),
         { label: "공개 활동 기록", href: item.href, detail: item.organization },
       ],

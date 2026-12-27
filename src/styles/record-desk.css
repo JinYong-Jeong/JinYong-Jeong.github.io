@@ -134,13 +134,11 @@
 }
 .rd-bookmarks button { color: #646d62; min-height: 44px; border-bottom: 2px solid transparent; }
 .rd-bookmarks button[aria-selected="true"] { color: #294634; border-color: currentColor; }
-.rd-page-kicker { font-size: .8rem; color: var(--color-secondary); font-weight: 580; }
-.rd-page h3 { font: 510 clamp(1.9rem,2.5vw,2.5rem)/1.12 var(--font-serif); letter-spacing: -.04em; margin-block: 14px 6px; outline: none; }
+.rd-page h3 { font: 510 clamp(1.9rem,2.5vw,2.5rem)/1.12 var(--font-serif); letter-spacing: -.04em; margin-block: 6px; outline: none; }
 .rd-page-title, .rd-page-description, .rd-evidence { font-size: .93rem; line-height: 1.65; }
 .rd-page-title { color: var(--color-muted); }
 .rd-page-description { margin-top: 20px; }
 .rd-evidence { margin: 18px 0 12px; }
-.rd-evidence strong { font-size: .8rem; color: var(--color-secondary); }
 .rd-evidence-link, .rd-question {
   display: inline-flex;
   align-items: center;

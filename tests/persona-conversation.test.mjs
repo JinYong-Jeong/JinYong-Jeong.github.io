@@ -14,6 +14,15 @@ import {
 const ask = (question, recordIds = []) =>
   answerFromRecords(question, personaRecords, { recordIds });
 
+test("A.ing shows the vice presidency separately from the full activity period", () => {
+  const role = ask("A.ing에서 어떤 역할을 맡았어?");
+  assert.match(role.paragraphs.join(" "), /부원.*부회장/);
+  assert.equal(role.sources[0].href, "/#aing-experience");
+  assert.match(ask("A.ing 활동 기간은?").paragraphs.join(" "), /2025\.02 — 2027\.03/);
+  assert.match(ask("부회장은 언제부터 했어?").paragraphs.join(" "), /임기는 따로/);
+  assert.match(ask("CCL 활동 기간은?").paragraphs.join(" "), /2025\.10 — Present/);
+});
+
 test("streamed text reveals only the answer, including when a token splits a reasoning tag", () => {
   const withReasoning = "<think>초안<THINK>검토</THINK>추론</think>안녕하세요";
   const answerStart = withReasoning.indexOf("안녕");

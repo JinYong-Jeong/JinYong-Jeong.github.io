@@ -2,19 +2,17 @@
 import { ArrowLeft } from "@lucide/astro";
 
 interface Props {
-  kicker: string;
   title: string;
   description: string;
 }
 
-const { kicker, title, description } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
 <header class="editorial-heading">
   <a class="editorial-back" href="/">
     <ArrowLeft size={14} aria-hidden="true" /> Back to profile
   </a>
-  <p class="editorial-kicker">{kicker}</p>
   <h1>{title}</h1>
   <p class="editorial-description">{description}</p>
 </header>
@@ -35,14 +33,6 @@ const { kicker, title, description } = Astro.props;
   }
   .editorial-back:hover {
     color: var(--color-primary);
-  }
-  .editorial-kicker {
-    margin: 0 0 1.15rem;
-    color: var(--color-secondary);
-    font-size: 0.66rem;
-    font-weight: 650;
-    letter-spacing: 0.19em;
-    text-transform: uppercase;
   }
   h1 {
     margin: 0;

@@ -2,6 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import WorkSketch from "@/components/WorkSketch.astro";
 import RecordDesk from "@/components/RecordDesk.astro";
+import GradeTrend from "@/components/GradeTrend.astro";
 import { cv } from "@/config/cv";
 import { getPublishedPosts, getPostUrl, formatDate } from "@/lib/content";
 import {
@@ -38,13 +39,6 @@ const work = [...cv.work].sort(
       data-cv-section
     >
       <div class="cv-hero-copy">
-        <div class="hero-kicker">
-          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0Z" fill="currentColor" />
-            <path d="M5 5L19 19M5 19L19 5" stroke="currentColor" stroke-width="1"/>
-          </svg>
-          Interactive CV
-        </div>
         <h1 id="cv-name" lang="en"><span>Jinyong</span> <em>Jeong</em></h1>
         <div class="cv-profile">
           <p class="cv-byline"><strong>{cv.koreanName}</strong><i></i>가천대학교 학부연구생</p>
@@ -86,13 +80,7 @@ const work = [...cv.work].sort(
           aria-labelledby="experience-title"
         >
           <header class="cv-section-heading">
-            <div>
-              <span class="cv-eyebrow">경력과 학력</span><h2
-                id="experience-title"
-              >
-                Experience <em>& education</em>
-              </h2>
-            </div>
+            <h2 id="experience-title">Experience <em>& education</em></h2>
           </header>
           <div class="cv-timeline">
             {
@@ -128,9 +116,12 @@ const work = [...cv.work].sort(
             }
           </div>
           <div id="education" class="cv-education">
-            <span class="cv-date">{cv.education.period}</span><div>
-              <h3>{cv.education.school}</h3><p>{cv.education.degree}</p>
+            <span class="cv-date">{cv.education.period}</span>
+            <div>
+              <h3>{cv.education.school}</h3>
+              <p>{cv.education.degree}</p>
             </div>
+            <GradeTrend />
           </div>
         </section>
         <section
@@ -140,11 +131,8 @@ const work = [...cv.work].sort(
           aria-labelledby="work-title"
         >
           <header class="cv-section-heading">
-            <div>
-              <span class="cv-eyebrow">프로젝트</span><h2 id="work-title">
-                Selected <em>work</em>
-              </h2>
-            </div><a class="cv-text-link" href="/projects/"
+            <h2 id="work-title">Selected <em>work</em></h2>
+            <a class="cv-text-link" href="/projects/"
               >전체 보기 <ArrowRight size={14} /></a
             >
           </header>
@@ -167,7 +155,6 @@ const work = [...cv.work].sort(
                 <article class="file-sheet" id={item.id} data-file-page>
                   <WorkSketch project={item.id} />
                   <div class="work-brief">
-                    <span>{item.subtitle}</span>
                     <h3>{item.title}</h3>
                     <p>{item.description}</p>
                   </div>
@@ -199,11 +186,7 @@ const work = [...cv.work].sort(
           aria-labelledby="research-title"
         >
           <header class="cv-section-heading">
-            <div>
-              <span class="cv-eyebrow">논문</span><h2 id="research-title">
-                Publications
-              </h2>
-            </div>
+            <h2 id="research-title">Publications</h2>
           </header>
           <div class="cv-publications">
             {
@@ -239,11 +222,7 @@ const work = [...cv.work].sort(
           aria-labelledby="awards-title"
         >
           <header class="cv-section-heading">
-            <div>
-              <span class="cv-eyebrow">수상</span><h2 id="awards-title">
-                Honors <em>& awards</em>
-              </h2>
-            </div>
+            <h2 id="awards-title">Honors <em>& awards</em></h2>
           </header>
           <div class="cv-award-list">
             {
@@ -271,11 +250,8 @@ const work = [...cv.work].sort(
           aria-labelledby="writing-title"
         >
           <header class="cv-section-heading">
-            <div>
-              <span class="cv-eyebrow">글</span><h2 id="writing-title">
-                Field <em>notes</em>
-              </h2>
-            </div><a class="cv-text-link" href="/blog/"
+            <h2 id="writing-title">Field <em>notes</em></h2>
+            <a class="cv-text-link" href="/blog/"
               >모든 글 <ArrowRight size={14} /></a
             >
           </header>
@@ -303,7 +279,7 @@ const work = [...cv.work].sort(
           data-cv-section
           aria-labelledby="contact-title"
         >
-          <span class="cv-eyebrow">연락처</span><h2 id="contact-title">
+          <h2 id="contact-title">
             Get in <em>touch</em>
           </h2>
           <div class="cv-contact-actions">

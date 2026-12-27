@@ -43,7 +43,6 @@ const profileImage = block.type === "profile" ? safeImageSource(block.image) : "
         />
       )}
       <div class="min-w-0">
-        {block.label && <p class="chip mb-4 w-fit">{block.label}</p>}
         <h1 class="text-4xl font-black tracking-normal sm:text-5xl">{block.name}</h1>
         {block.subtitle && <p class="mt-3 text-lg font-semibold text-[var(--color-accent)]">{block.subtitle}</p>}
         {block.body && <p class="mt-5 max-w-4xl whitespace-pre-line text-[1.02rem] leading-9 text-[var(--color-muted)]">{block.body}</p>}
@@ -65,7 +64,7 @@ const profileImage = block.type === "profile" ? safeImageSource(block.image) : "
         <div class="mt-5 content-list">
           {block.items.map((item) => (
             <article class="grid gap-2 py-5 md:grid-cols-[160px_minmax(0,1fr)] md:items-start">
-              <div class="rail-label md:pt-1">{item.period}</div>
+              <div class="rail-label row-start-2 md:row-start-1 md:pt-1">{item.period}</div>
               <div class="min-w-0">
                 <h3 class="text-lg font-semibold text-[var(--color-text)]">{item.title}</h3>
                 <p class="mt-1 text-sm font-medium text-[var(--color-accent)]">{item.organization}</p>

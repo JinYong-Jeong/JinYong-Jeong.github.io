@@ -1,0 +1,153 @@
+---
+import { cv } from "@/config/cv";
+
+const { terms, cumulative, major, scale } = cv.education.gpa;
+const latest = terms[terms.length - 1];
+const years = [...new Set(terms.map((term) => term.year))];
+// Plot completed semesters in sequence. Years without enrollment have no GPA.
+const step = 0.5;
+const floor = Math.floor((Math.min(...terms.map((term) => term.value)) - 0.1) / step) * step;
+const ticks = Array.from({ length: 1 + (scale - floor) / step }, (_, i) => scale - i * step);
+const y = (value: number) => ((scale - value) / (scale - floor)) * 100;
+const points = terms.map(({ year, semester, value }, index) => ({
+  year, semester, value,
+  level: years.indexOf(year) + 1,
+  x: (index * 100) / (terms.length - 1),
+  y: y(value),
+}));
+const path = points.map(({ x, y }) => `${x},${y}`).join(" ");
+---
+
+<figure class="grades" id="gpa" data-reveal>
+  <figcaption>
+    <dl>
+      <div><dt>누적 평점</dt><dd>{cumulative.toFixed(2)}</dd></div>
+      <div><dt>전공 평점</dt><dd>{major.toFixed(2)}</dd></div>
+    </dl>
+    <span>{latest.year}년 {latest.semester}학기 · {scale} 만점</span>
+  </figcaption>
+  <div class="plot">
+    {ticks.map((tick) => (
+      <div class="rule" aria-hidden="true" style={`top: ${y(tick)}%`}>
+        <span>{tick.toFixed(1)}</span>
+      </div>
+    ))}
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points={path} vector-effect="non-scaling-stroke" />
+    </svg>
+    <ol aria-label="학기별 평점">
+      {points.map(({ x, y, level, year, semester, value }, index) => (
+        <li style={`left:${x}%; --y:${y}%; --i:${index}`}>
+          <span class="sr-only">{year}년 {level}학년 {semester}학기 {value.toFixed(2)}점</span>
+          <span class="score" aria-hidden="true">{value.toFixed(2)}</span>
+          <span class="term" aria-hidden="true">{level}-{semester}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</figure>
+
+<style>
+  .grades {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: var(--col) minmax(0, 1fr);
+    gap: 22px;
+    align-items: center;
+    padding-top: 20px;
+    color: var(--color-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  dl { display: grid; gap: 12px; }
+  dl div { display: flex; align-items: baseline; gap: 14px; }
+  dt { font-size: .9rem; }
+  dd {
+    order: -1;
+    min-width: 1.6em;
+    font: 460 clamp(2rem, 3vw, 2.65rem)/1 var(--font-serif);
+    letter-spacing: -.04em;
+  }
+  dl div + div { color: var(--color-secondary); }
+  figcaption > span {
+    display: block;
+    margin-top: 14px;
+    font-size: .78rem;
+    color: var(--color-muted);
+    word-break: keep-all;
+  }
+  .plot {
+    position: relative;
+    height: clamp(100px, 9vw, 128px);
+    margin: 36px 18px 34px 52px;
+    font-size: .82rem;
+    line-height: 1;
+  }
+  .rule { position: absolute; inset-inline: -16px; border-top: 1px solid var(--color-border); }
+  .rule span {
+    position: absolute;
+    right: calc(100% + 12px);
+    color: var(--color-muted);
+    transform: translateY(-50%);
+  }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  polyline { fill: none; stroke: var(--color-secondary); stroke-width: 2; stroke-linejoin: round; }
+  li {
+    position: absolute;
+    inset-block: 0;
+    width: 2.15rem;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+  .score, .term { position: absolute; inset-inline: 0; }
+  .score {
+    top: var(--y);
+    left: 50%;
+    transform: translate(-50%, calc(-100% - 13px));
+    font-size: .93rem;
+    font-weight: 620;
+    width: max-content;
+    padding-inline: 3px;
+    background: var(--color-paper);
+  }
+  .term { top: calc(100% + 14px); color: var(--color-muted); }
+  li::before {
+    content: "";
+    position: absolute;
+    top: var(--y);
+    left: 50%;
+    translate: -50% -50%;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid var(--color-secondary);
+    background: var(--color-paper);
+    transition: scale .35s var(--ease-out), background .35s;
+  }
+  li:last-child::before, li:hover::before {
+    border-color: var(--color-bronze);
+    background: var(--color-bronze);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-bronze) 15%, transparent);
+  }
+  li:last-child .score, li:hover .score { color: var(--color-focus); }
+  li:hover::before { scale: 1.15; }
+  @media (prefers-reduced-motion: no-preference) {
+    .grades.arrive svg { animation: trace .95s linear .08s backwards; }
+    .grades.arrive li { animation: show-point .4s ease-out calc(.1s + var(--i) * .18s) backwards; }
+    @keyframes trace {
+      from { clip-path: inset(-4px 100% -4px 0); }
+      to { clip-path: inset(-4px 0); }
+    }
+    @keyframes show-point { from { opacity: 0; translate: 0 4px; } }
+  }
+  @media (max-width: 740px), (max-width: 950px) and (orientation: portrait) {
+    .grades { grid-template-columns: minmax(0, 1fr); padding-top: 14px; gap: 16px; }
+    dl { display: flex; gap: clamp(16px, 7vw, 44px); }
+    dl div { gap: 9px; }
+    dt { font-size: .83rem; }
+    figcaption > span { margin-top: 6px; }
+    .plot { margin-inline: 46px 16px; font-size: .75rem; }
+    .rule { inset-inline: -12px; }
+    .rule span { right: calc(100% + 10px); }
+    .score { font-size: .83rem; }
+  }
+</style>

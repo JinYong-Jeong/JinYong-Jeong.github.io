@@ -62,7 +62,7 @@ function mountRecordDesks() {
         if (moveFocus)
           pages[index].querySelector("h3")?.focus({ preventScroll: true });
         if (announce)
-          status.textContent = `${index + 1} / ${pages.length}. ${pages[index].querySelector(".rd-page-kicker")?.textContent}`;
+          status.textContent = `${index + 1} / ${pages.length}. ${pages[index].dataset.category}`;
       }
 
       function alignOpenBook(fromOutside: boolean) {
@@ -116,7 +116,7 @@ function mountRecordDesks() {
             pages[index]
               .querySelector<HTMLElement>("h3")
               ?.focus({ preventScroll: true });
-            status.textContent = `기록집을 펼쳤습니다. ${index + 1} / ${pages.length}. ${pages[index].querySelector(".rd-page-kicker")?.textContent}`;
+            status.textContent = `기록집을 펼쳤습니다. ${index + 1} / ${pages.length}. ${pages[index].dataset.category}`;
           },
           motion.matches ? 0 : 710,
         );

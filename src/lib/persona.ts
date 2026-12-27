@@ -190,6 +190,14 @@ function asksForIntroduction(query: string) {
   );
 }
 
+// Normalization turns a term like “3-2” into “3 2”.
+const termQuery = /(?:^|\s)(20\d{2}|[1-6])(?:\s*학년(?:도)?|\s*년(?:도)?|\s+)\s*([12])(?:\s*학기|(?=[은는\s]|$))/;
+function asksForGpa(q: string, context: PersonaContext) {
+  return /학점|평점|\bgpa\b|학기별\s*성적/.test(q) ||
+    (/^(?:20\d{2}|[1-6])/.test(q) && termQuery.test(q) && /(?:학기|[12])(?:은|는|요)?$/.test(q)) ||
+    (context.recordIds.includes("gpa") && /^(?:학기|전공은|누적|전체는|이수|최근\s*학기|지난\s*학기|\d+\s*(?:년|학기))/.test(q));
+}
+
 /** Route before scanning the CV records or extracting text from the current page. */
 export function needsPersonaReferences(question: string, context: PersonaContext, preferredRecordId?: string, articleTitle = "") {
   if (preferredRecordId) return true;
@@ -199,7 +207,7 @@ export function needsPersonaReferences(question: string, context: PersonaContext
   // A writing or study request can mention CV topics without asking about this person or site.
   if (!addressed.includes("@") && /(?:쓰는|읽는|만드는|시작하는|작성하는|작성|준비하는|공부하는)\s*(?:방법|법|요령|팁)|예시(?:를)?\s*(?:만들|써)|대신\s*써/.test(q) && !/(?:이|현재)\s*(?:글|페이지|본문)|공개 기록/.test(q)) return false;
   if (context.recordIds.length && (repriseIntent(question) || isReplyComplaint(question) || paperOrdinal(q) >= 0)) return true;
-  if (asksForRecentProject(q)) return true;
+  if (asksForGpa(q, context) || asksForRecentProject(q)) return true;
   if (asksForPapers(q) && (addressed.includes("@") || /썼|쓰셨|쓰셨어|발표했|참여했|출판물|논문\s*목록|your papers/.test(q))) return true;
   if (asksForIntroduction(q) || interviewTopics(addressed, context).length || placeOfStudy.test(q)) return true;
   if (/(?:이|그|현재|지금 보고 있는)\s*(?:글|페이지|본문|사이트|포스트|프로젝트|연구|논문)|this (?:page|article|post)|your (?:work|research|projects|education)|어떤 연구|공개 기록|자기소개|포트폴리오|이력서|학력|경력|직접 만든|가천대|fedops|system\s*1|개인건강데이터|a\s*ing|resnet 교육자료|연락처|이메일 주소|깃허브 주소/i.test(q)) return true;
@@ -312,6 +320,32 @@ export function answerFromRecords(
       false,
       "clarify",
     );
+  const grades = preferredRecordId === "gpa" || (!preferredRecordId && asksForGpa(query, context))
+    ? records.find((record) => record.id === "gpa") : undefined;
+  if (grades?.gpa) {
+    const { terms, scale } = grades.gpa;
+    const reply = (text: string, supported = true) => base([grades], [text], ["학기별 평점은?", "누적 평점은?"], supported);
+    if (/이수|수강|취득|몇\s*학점|학점\s*수/.test(query))
+      return reply("이수 학점은 공개하지 않았어요.", false);
+    const term = termQuery.exec(query);
+    const year = query.match(/20\d{2}/)?.[0];
+    if ((term || year || /학기/.test(query)) && /전공/.test(query))
+      return reply("학기별 전공 평점은 공개하지 않았어요.", false);
+    if (term) {
+      const years = [...new Set(terms.map((item) => item.year))];
+      const target = year ? Number(year) : years[Number(term[1]) - 1];
+      const found = terms.find((item) => item.year === target && item.semester === Number(term[2]));
+      return found
+        ? reply(`${found.year}년 ${found.semester}학기 전체 평점은 ${scale}점 만점에 ${found.value.toFixed(2)}점입니다.`)
+        : reply("해당 학기 평점은 공개 기록에 없어요.", false);
+    }
+    if (/학기(?!별)/.test(query)) return reply("공개된 연도와 학기를 함께 알려 주세요.", false);
+    if (/학기별|자세히/.test(query) || year) {
+      const rows = grades.details.filter((row) => !year || row.startsWith(year));
+      return rows.length ? reply(rows.join("\n")) : reply("해당 연도 평점은 공개 기록에 없어요.", false);
+    }
+    return reply(grades.summary);
+  }
   const interviewSuggestions = [
     "System 1 연구에서 맡은 역할은?",
     "개인건강데이터 연구를 소개해 줘",
@@ -454,6 +488,13 @@ export function answerFromRecords(
     );
   }
   const paragraphs = selected.flatMap((record) => {
+    if (record.id === "community" && (dateQuestion.test(question) || /임기/.test(question))) {
+      const activity = `A.ing 전체 활동 기간은 ${record.period}입니다.`;
+      return [/부회장|임기/.test(question)
+        ? `${activity} 부회장 임기는 따로 공개하지 않았어요.`
+        : activity];
+    }
+    if (record.id === "community" && roleQuestion.test(question)) return [record.summary];
     if (roleQuestion.test(question))
       return [
         record.role

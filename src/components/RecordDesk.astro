@@ -19,10 +19,9 @@ const chapters = [
     subtitle: cv.education.degree,
     description:
       "언어 모델이 도구를 고르고 그 결과로 답을 만드는 과정을 공부합니다.",
-    evidence: "재학 기간",
     detail: cv.education.period,
     href: "#education",
-    link: "학력 기록 보기",
+    link: "학력과 평점 보기",
     question: "어디에서 무엇을 전공하고 있나요?",
   },
   {
@@ -34,7 +33,6 @@ const chapters = [
     subtitle: "모델을 공유하고 에이전트에 연결하는 일",
     description:
       "공유한 모델을 도구로 쓸 수 있도록 모델 저장소와 Agent Studio를 연결하는 개발에 참여했습니다.",
-    evidence: "Interactive CV",
     detail: "이 기록집과 브라우저에서 답하는 챗봇도 만들었습니다.",
     href: "#fedops",
     link: "프로젝트 기록 보기",
@@ -49,8 +47,7 @@ const chapters = [
     subtitle: "Cognitive Computing Lab · 학부연구생",
     description:
       "건강 예측 모델을 AI 에이전트의 도구로 연결했습니다. 웨어러블 원본 데이터는 기기에 두고, 예측 결과를 개인의 맥락에 맞게 설명하는 연구입니다.",
-    evidence: "온디바이스 LLM",
-    detail: "동결된 LLM의 응답을 경량 판단 모델로 유도하는 방법도 연구했습니다.",
+    detail: "온디바이스 환경에서 경량 판단 모델로 LLM의 응답을 유도하는 방법도 연구했습니다.",
     href: "#research",
     link: `논문 ${cv.publications.length}편과 저자 역할 보기`,
     question: "개인건강데이터 연구에서 에이전트는 예측 모델을 어떻게 활용하나요?",
@@ -61,10 +58,9 @@ const chapters = [
     label: "Activities",
     category: "대외활동",
     heading: "A.ing",
-    subtitle: "가천대학교 인공지능 학술동아리",
+    subtitle: cv.experience[1].role,
     description:
       "동료들과 ResNet 주니어 스터디 교재를 만들었습니다. 논문 속 잔차 연결을 PyTorch로 구현하고 CIFAR-10으로 실험하는 과정입니다.",
-    evidence: "학회 발표",
     detail: "한국데이터사이언스학회에서 System 1 연구를 구두 발표했습니다.",
     href: studyMaterials.href,
     link: "ResNet 교육자료 보기",
@@ -160,17 +156,14 @@ const chapters = [
                 role="tabpanel"
                 aria-labelledby={`rd-tab-${chapter.id}`}
                 data-book-page={index}
+                data-category={chapter.category}
                 hidden={index !== 0}
               >
-                <p class="rd-page-kicker">{chapter.category}</p>
                 <h3 tabindex="-1" lang="en">{chapter.heading}</h3>
                 <p class="rd-page-title">{chapter.subtitle}</p>
                 <span class="rd-small-rule" aria-hidden="true" />
                 <p class="rd-page-description">{chapter.description}</p>
-                <div class="rd-evidence">
-                  <strong>{chapter.evidence}</strong>
-                  <p>{chapter.detail}</p>
-                </div>
+                <p class="rd-evidence">{chapter.detail}</p>
                 <a
                   class="rd-evidence-link"
                   href={chapter.href}

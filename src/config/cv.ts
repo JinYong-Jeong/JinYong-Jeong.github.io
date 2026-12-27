@@ -9,6 +9,12 @@ export interface CvEducation {
   degree: string;
   period: string;
   note: string;
+  gpa: {
+    scale: number;
+    cumulative: number;
+    major: number;
+    terms: readonly { year: number; semester: 1 | 2; value: number }[];
+  };
 }
 
 export interface CvExperience {
@@ -84,6 +90,20 @@ export const cv = {
     degree: "컴퓨터공학 학사 과정",
     period: "2022.03 — 2028.02 (졸업 예정)",
     note: "가천대학교 컴퓨터공학 전공",
+    // First five terms from the transcript. Fall 2026 and cumulative GPAs from the owner’s GPA calculator.
+    gpa: {
+      scale: 4.5,
+      cumulative: 4.12,
+      major: 4.13,
+      terms: [
+        { year: 2022, semester: 1, value: 3.72 },
+        { year: 2022, semester: 2, value: 4.03 },
+        { year: 2025, semester: 1, value: 4.13 },
+        { year: 2025, semester: 2, value: 4.08 },
+        { year: 2026, semester: 1, value: 4.28 },
+        { year: 2026, semester: 2, value: 4.5 },
+      ],
+    },
   },
   experience: [
     {
@@ -99,13 +119,12 @@ export const cv = {
       href: "https://www.linkedin.com/company/cognitive-computing-lab/",
     },
     {
-      period: "2025.02 — Present",
+      period: "2025.02 — 2027.03",
       organization: "A.ing",
-      role: "인공지능 학술동아리 회원",
-      summary: "가천대학교 인공지능 학술동아리에서 학습과 개발 활동.",
+      role: "인공지능 학술동아리 · 부원 → 부회장",
+      summary: "가천대학교 인공지능 학술동아리 A.ing에서 부원으로 시작해 부회장을 맡았습니다.",
       details: [
-        "가천대학교 인공지능 학술동아리 A.ing에서 활동하고 있습니다.",
-        "2026년 봄 ResNet 주니어 스터디 교육자료 제작에 참여했습니다. 논문을 읽고 잔차 블록을 구현한 뒤 CIFAR-10으로 실험하는 과정입니다.",
+        "2026년 봄 동료들과 ResNet 주니어 스터디 교재를 만들었습니다. 논문을 읽고 잔차 블록을 구현한 뒤 CIFAR-10으로 실험하는 과정입니다.",
       ],
       href: "https://github.com/aing-gachon/26-Spring-ResNet-Study",
     },
