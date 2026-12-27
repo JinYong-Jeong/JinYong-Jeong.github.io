@@ -22,7 +22,7 @@
 | 번호 | 색 | 토큰 | HEX | 쓰임 |
 | --- | --- | --- | --- | --- |
 | 01 | Primary · 에스프레소 | `--color-primary` | `#40261E` | 이름 · 제목 · 주요 버튼 |
-| 02 | Secondary · 밤색 | `--color-secondary` | `#895338` | 성 · 부제 · 평점 추이 |
+| 02 | Secondary · 헤이즐넛 브라운 | `--color-secondary` | `#7C6548` | 성 · 부제 · 평점 추이 |
 | 03 | Book · 월넛 | `--color-book` | `#623A2B` | 표지 · 책 안쪽 · 도해 배경 |
 | 04 | Gold · 샴페인 골드 | `--color-gold` | `#F2CE8A` | 표지 금박 · 도해의 강조선 |
 | 05 | Accent · 구리색 | `--color-bronze` | `#9E5D29` | 마지막 학기 · 수상 · 포커스 |

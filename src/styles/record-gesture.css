@@ -22,7 +22,7 @@
   pointer-events: none;
   background: linear-gradient(90deg, var(--page-edge), #f6eddd 7%, #fcf5e9 70%, #e7d7bf);
   box-shadow:
-    inset -1px 0 2px #89533870,
+    inset -1px 0 2px color-mix(in srgb, var(--color-secondary) 44%, transparent),
     3px 2px 7px #40261e30;
 }
 .rd-gesture-sheet > .rd-page {
