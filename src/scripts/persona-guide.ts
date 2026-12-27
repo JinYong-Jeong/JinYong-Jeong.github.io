@@ -1,7 +1,6 @@
 import {
   personaRecords,
   personaStarters,
-  personaSystemPrompt,
   personaTopicAliases,
   type PersonaSource,
 } from "../config/persona";
@@ -22,7 +21,8 @@ import {
   type PersonaEngineSnapshot,
 } from "./persona-engine";
 
-import { chatHistoryFor, choiceGrammar, instantChatReply, offeredChoices, type ChatMessage } from "../lib/persona-chat";
+import { instantChatReply, type ChatMessage } from "../lib/persona-chat";
+import { generatePersonaReply } from "../lib/persona-reply";
 
 import { models } from "../config/models";
 import { siteChatMessages, siteNavigationAnswer, siteReplyText, validSiteReply } from "../lib/site-chat";
@@ -328,12 +328,16 @@ function initPersona(panel: HTMLElement) {
       return;
     }
 
-    const visibleText = (text: string) => (answer ? siteReplyText(text, question, answer) : text).slice(0, maxAnswerCharacters);
+    const visibleText = (text: string) => answer ? siteReplyText(text, question, answer).slice(0, maxAnswerCharacters) : text;
     const controller = new AbortController();
     activeRequest = controller;
     const signal = controller.signal;
     let streamed = false;
     let timeout: number | undefined;
+    const startAttempt = () => {
+      clearTimeout(timeout);
+      timeout = window.setTimeout(() => controller.abort("timeout"), 120000);
+    };
     const cancel = () => {
       if (signal.reason !== "cancelled") return;
       if (answer) showSiteReply(reply, answer);
@@ -350,32 +354,33 @@ function initPersona(panel: HTMLElement) {
       }
       if (signal.aborted || currentRevision !== revision) return;
       if (!browserEngine.ready) throw new Error("MODEL_NOT_READY");
-      timeout = window.setTimeout(() => controller.abort("timeout"), 120000);
+      startAttempt();
       reply.label.textContent = model.label;
       reply.paragraph.textContent = answer ? "자료를 읽고 있어요." : "답변을 쓰고 있어요.";
-      const relevantHistory = standalone ? chatHistoryFor(question, history) : [];
-      const messages = sitePrompt ?? [
-        {role: "system" as const, content: personaSystemPrompt},
-        ...relevantHistory,
-        {role: "user" as const, content: question},
-      ];
-      const text = await browserEngine.generate(messages, signal, (partial) => {
+      const stream = (partial: string) => {
         if (signal.aborted || currentRevision !== revision || !partial) return;
         const atBottom = scrollArea.scrollHeight - scrollArea.clientHeight - scrollArea.scrollTop <= 24;
         streamed = true;
         reply.item.classList.remove("persona-message--pending");
         reply.paragraph.textContent = visibleText(partial);
         if (atBottom) scrollArea.scrollTo({ top: scrollArea.scrollHeight, behavior: "instant" });
-      }, standalone ? choiceGrammar(offeredChoices(question)) : undefined);
-      if (signal.aborted || !text) throw new Error("INCOMPLETE");
-      if (currentRevision !== revision) return;
-      const visible = visibleText(text);
-      if (answer) {
+      };
+      if (answer && sitePrompt) {
+        const { text } = await browserEngine.generate(sitePrompt, signal, stream);
+        if (signal.aborted || !text) throw new Error("INCOMPLETE");
+        if (currentRevision !== revision) return;
+        const visible = visibleText(text);
         showSiteReply(reply, answer, validSiteReply(visible, question, answer) ? visible : undefined);
       } else {
-        reply.paragraph.textContent = visible;
-        history = [...relevantHistory,
-          {role: "user", content: question}, {role: "assistant", content: visible}];
+        const result = await generatePersonaReply(browserEngine, question, history, signal, stream, () => {
+          startAttempt();
+          streamed = false;
+          reply.item.classList.add("persona-message--pending");
+          reply.paragraph.textContent = "답변을 다시 쓰고 있어요.";
+        });
+        if (currentRevision !== revision || signal.aborted) return;
+        reply.paragraph.textContent = result.text;
+        history = result.history;
       }
     } catch {
       if (signal.reason === "cancelled" || currentRevision !== revision) return;
@@ -387,7 +392,7 @@ function initPersona(panel: HTMLElement) {
         reply.paragraph.textContent = browserEngine.ready
           ? "답변을 마치지 못했어요. 다시 보내 주세요."
           : "모델을 시작할 수 없어요. 아래 안내를 확인해 주세요.";
-        input.value = question;
+        if (!input.value) input.value = question;
         resizeInput();
       }
     } finally {

@@ -27,6 +27,8 @@ const siteInstructions = "너는 정진용의 사이트 안내 AI야. reference�
 
 /** Follow-ups already resolve to the requested records or visible excerpts before generation. */
 export function siteChatMessages(question: string, answer: PersonaAnswer) {
+  // Keep the approved unit, specialty and assignment distinct.
+  if (answer.recordIds.includes("military") || answer.sources.some(({ href }) => href === "/#military")) return null;
   // Numeric checks alone cannot catch a swap between terms or cumulative averages.
   if (answer.recordIds.includes("gpa") || answer.sources.some(({ href }) => href === "/#gpa")) return null;
   // The club membership dates are not the dates of the vice presidency.

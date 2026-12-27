@@ -77,6 +77,22 @@ test("a partial profile does not imply undisclosed research dates", () => {
 });
 
 
+test("military answers preserve the published unit, specialty, assignment and dates", () => {
+  for (const q of ["군대 어디서 복무했어?", "특기·보직이 뭐였어?", "복무기간", "BNOC", "TACAN은?"]) {
+    const answer = ask(q);
+    assert.match(answer.paragraphs[0], /공군 제20전투비행단 정보통신대대.*특기는 무선통신체계정비\(TACAN\).*BNOC에서 근무.*2023\.01 — 2024\.10/);
+    assert.equal(answer.sources[0].href, "/#military");
+    assert.equal(siteChatMessages(q, answer), null);
+  }
+  for (const q of ["특기번호 알려줘", "구체적인 업무는?", "병적이나 계급은?"]) {
+    const answer = ask(q, ["military"]);
+    assert.equal(answer.supported, false);
+    assert.match(answer.paragraphs[0], /공개 이력에 없어요/);
+    assert.equal(siteChatMessages(q, answer), null);
+  }
+  assert.deepEqual(ask("학교는 어디야?", ["military"]).recordIds, ["education"]);
+});
+
 test("GPA answers use the published calculator totals and link to the chart without AI rewriting", () => {
   for (const q of ["학점이 몇이야?", "전공 평점은?", "GPA 알려줘"]) {
     const answer = ask(q);

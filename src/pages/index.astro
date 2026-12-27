@@ -46,7 +46,7 @@ const work = [...cv.work].sort(
         </div>
         <div class="cv-hero-actions">
           <button type="button" class="cv-button" data-open-record-desk hidden
-            ><BookOpen size={18} stroke-width={1.6} /> 기록집 펼치기</button>
+            ><BookOpen size={18} stroke-width={1.6} /> 공부 노트 펼치기</button>
           <a class="cv-read" href="/chat/" data-astro-reload>진용과 대화 <ArrowUpRight size={17} /></a>
         </div>
       </div>
@@ -114,6 +114,13 @@ const work = [...cv.work].sort(
                 </details>
               ))
             }
+          </div>
+          <div id="military" class="cv-military">
+            <span class="cv-date">{cv.military.period}</span>
+            <div>
+              <h3>{cv.military.unit}</h3>
+              <p>{cv.military.specialty} · {cv.military.assignment} 근무</p>
+            </div>
           </div>
           <div id="education" class="cv-education">
             <span class="cv-date">{cv.education.period}</span>

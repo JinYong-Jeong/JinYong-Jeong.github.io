@@ -25,14 +25,15 @@
 }
 .cv-hero h1 {
   color: var(--color-primary);
-  font: 425 clamp(86px, min(10.1vw, 16.5svh), 155px)/.915 var(--font-serif);
-  letter-spacing: -.063em;
-  margin: 0 0 .20em -.015em;
+  font: 660 clamp(68px, min(9.65vw, 15.6svh), 145px)/1.045 var(--font-display);
+  letter-spacing: -.054em;
+  margin: 0 0 .32em -.025em;
 }
 .cv-hero h1 span, .cv-hero h1 em { display: block; }
 .cv-hero h1 em {
-  padding-left: .54em;
-  font-weight: 395;
+  padding-left: .67em;
+  font-style: normal;
+  font-weight: 440;
   color: var(--color-secondary);
 }
 .cv-profile { font-size: clamp(1rem, 1.23vw, 1.16rem); line-height: 1.75; color: var(--color-muted); letter-spacing: -.027em; }
@@ -115,7 +116,7 @@
   color: var(--color-muted);
   transition: color .3s, transform .45s var(--ease-out);
 }
-.cv-index span { font: italic 1.1rem var(--font-serif); color: var(--color-bronze); }
+.cv-index span { font: 600 .85rem/1.35 var(--font-display); color: var(--color-bronze); }
 .cv-index a:is(:hover,[aria-current]) { color: var(--color-primary); font-weight: 640; transform: translateX(6px); }
 .cv-section + .cv-section { margin-top: var(--rhythm); }
 .cv-section-heading {
@@ -128,13 +129,13 @@
 }
 .cv-section h2 {
   color: var(--color-primary);
-  font: 440 clamp(2.6rem,4.5vw,4.6rem)/1 var(--font-serif);
-  letter-spacing: -.05em;
+  font: 630 clamp(2.35rem,4.35vw,4rem)/1.12 var(--font-display);
+  letter-spacing: -.062em;
   text-wrap: balance;
 }
-.cv-section h2 em { margin-left: .03em; color: var(--color-secondary); }
+.cv-section h2 em { font-style: normal; font-weight: 430; color: var(--color-secondary); }
 .cv-section-heading a { flex-shrink: 0; }
-.cv-section :is(summary,.cv-education,.cv-award-list article,.cv-notes a) {
+.cv-section :is(summary,.cv-military,.cv-education,.cv-award-list article,.cv-notes a) {
   display: grid;
   align-items: baseline;
   grid-template-columns: var(--col) minmax(0,1fr) auto;
@@ -143,7 +144,7 @@
   list-style: none;
 }
 .cv-section summary::-webkit-details-marker { display: none; }
-.cv-section :is(details,.cv-education,.cv-award-list article,.cv-notes a,.file-sheet) {
+.cv-section :is(details,.cv-military,.cv-education,.cv-award-list article,.cv-notes a,.file-sheet) {
   border-bottom: 1px solid var(--color-border);
 }
 .cv-date { font: 460 .88rem/1.7 var(--font-sans); font-variant-numeric: tabular-nums; word-break: keep-all; text-wrap: balance; color: var(--color-muted); }
@@ -170,10 +171,17 @@
   font-size: .88rem;
 }
 .cv-paper-meta .cv-award-tag { color: #886433; }
-.cv-expand { font: 300 1.75rem/1 var(--font-sans); transition: transform .5s var(--ease-out); }
+.cv-expand {
+  display: grid;
+  place-items: center;
+  width: 1em;
+  margin-inline-end: .22em;
+  font: 300 1.75rem/1 var(--font-sans);
+  transition: transform .5s var(--ease-out);
+}
 details[open] .cv-expand { transform: rotate(45deg); }
 .cv-experience-details { margin: -6px 6% 24px calc(var(--col) + 22px); animation: arrival .45s var(--ease-out); }
-.cv-experience-details h3 { color: var(--color-secondary); font: 520 1.38rem/1.22 var(--font-serif); }
+.cv-experience-details h3 { color: var(--color-secondary); font: 630 1.28rem/1.35 var(--font-display); }
 .cv-experience-details p { margin-bottom: .85rem; }
 .file-tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2.3vw, 40px); }
 .file-tabs button {
@@ -199,7 +207,7 @@ details[open] .cv-expand { transform: rotate(45deg); }
 .file-actions button { color: var(--color-secondary); }
 .cv-notes svg { align-self: center; }
 .cv-contact { padding-bottom: 44px; }
-.cv-contact h2 { font-size: clamp(3.9rem,7vw,7rem); }
+.cv-contact h2 { font-size: clamp(3.5rem,6.5vw,6.5rem); }
 .cv-contact-actions { gap: 12px; margin-top: 24px; }
 .cv-contact-actions a { font: 420 clamp(1.1rem,2.2vw,2.25rem)/1.3 var(--font-sans); letter-spacing: -.035em; }
 .cv-contact-actions button { width: 44px; }
@@ -226,9 +234,9 @@ details[open] .cv-expand { transform: rotate(45deg); }
     padding: 36px 0 16px;
   }
   .cv-hero-copy { text-align: center; }
-  .cv-hero h1 { margin: 0 0 .24em; font-size: clamp(56px, 13vw, 84px); line-height: 1; }
+  .cv-hero h1 { margin: 0 0 .36em; font-size: clamp(40px, 12.6vw, 84px); line-height: 1.1; }
   .cv-hero h1 span, .cv-hero h1 em { display: inline; padding: 0; }
-  .cv-hero h1 em { margin-left: .12em; }
+  .cv-hero h1 em { margin-left: .05em; }
   .cv-byline, .cv-hero-actions { justify-content: center; }
   .cv-profile { font-size: .96rem; line-height: 1.62; }
   .cv-hero-actions { gap: 22px; margin-top: 20px; }
@@ -238,10 +246,10 @@ details[open] .cv-expand { transform: rotate(45deg); }
   .cv-down { display: none; }
   .cv-shell { --baseline: 72px; }
   .cv-document { --col: 100px; }
-  .cv-section h2 { font-size: clamp(2.2rem,8.7vw,3.35rem); }
+  .cv-section h2 { font-size: clamp(1.85rem,8.3vw,3.2rem); }
   .cv-section-heading { padding-bottom: 10px; }
   .cv-section-heading a { font-size: .8rem; }
-  .cv-section :is(summary,.cv-education,.cv-award-list article,.cv-notes a) { grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; padding-block: 18px; }
+  .cv-section :is(summary,.cv-military,.cv-education,.cv-award-list article,.cv-notes a) { grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; padding-block: 18px; }
   .cv-date { grid-column: 1 / -1; grid-row: 2; font-size: .82rem; }
   .cv-section .cv-paper-meta { gap: 0 10px; font-size: .8rem; }
   .cv-experience-details { margin-left: 0; }
@@ -253,7 +261,7 @@ details[open] .cv-expand { transform: rotate(45deg); }
   .file-actions :is(a,button) { font-size: .83rem; }
 }
 @media (max-width: 375px) {
-  .cv-hero h1 { font-size: 13.6vw; }
+  .cv-hero h1 { font-size: 12.6vw; }
   .cv-contact-actions a { font-size: .98rem; }
 }
 @media print {
@@ -263,9 +271,9 @@ details[open] .cv-expand { transform: rotate(45deg); }
 }
 @media (min-width: 741px) and (max-height: 500px) {
   .cv-hero { padding-block: 10px; }
-  .cv-hero h1 { font-size: min(7.3vw, 15svh); line-height: 1; margin-bottom: 12px; }
+  .cv-hero h1 { font-size: min(5.75vw, 14svh); line-height: 1.1; margin-bottom: 12px; }
   .cv-hero h1 span, .cv-hero h1 em { display: inline; padding-left: 0; }
-  .cv-hero h1 em { margin-left: .08em; }
+  .cv-hero h1 em { margin-left: .05em; }
   .cv-profile { font-size: .93rem; }
   .cv-hero-actions { margin-top: 18px; }
   .rd-cover-front { margin-right: 5%; }

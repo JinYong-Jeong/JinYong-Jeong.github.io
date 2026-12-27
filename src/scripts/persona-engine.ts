@@ -175,10 +175,12 @@ export class PersonaBrowserEngine {
     this.onChange({ state: "idle", detail: "모델 메모리를 해제했어요." });
   }
 
-  async generate(messages: Message[], signal: AbortSignal, onText: (text: string) => void, grammar?: string) {
+  async generate(messages: Message[], signal: AbortSignal, onText: (text: string) => void, grammar?: string):
+    Promise<{ text: string; finishReason: string | null }> {
     const engine = this.engine;
     if (!engine) throw new Error("MODEL_NOT_READY");
     let raw = "";
+    let finishReason: string | null = null;
     const firstPerson = this.mode === "persona";
     const abortSignal = AbortSignal.any([signal, this.session.signal]);
     await engine.createChatCompletion({
@@ -187,7 +189,10 @@ export class PersonaBrowserEngine {
       ...(grammar ? { grammar } : {}),
       chat_template_kwargs: { enable_thinking: false },
       onData(chunk) {
-        const delta = chunk.choices[0]?.delta.content;
+        const choice = chunk.choices[0];
+        // The last chunk often has a finish reason but no text.
+        if (choice?.finish_reason) finishReason = choice.finish_reason;
+        const delta = choice?.delta.content;
         if (delta && !abortSignal.aborted) {
           raw += delta;
           onText(cleanPersonaCompletion(raw, firstPerson));
@@ -195,6 +200,6 @@ export class PersonaBrowserEngine {
       },
     });
     abortSignal.throwIfAborted();
-    return cleanPersonaCompletion(raw, firstPerson);
+    return { text: cleanPersonaCompletion(raw, firstPerson), finishReason };
   }
 }

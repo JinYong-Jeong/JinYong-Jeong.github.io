@@ -68,6 +68,7 @@ export interface CvProfile {
   intro: string;
   description: string;
   email: string;
+  military: { period: string; unit: string; specialty: string; assignment: string };
   education: CvEducation;
   experience: readonly CvExperience[];
   publications: readonly CvPublication[];
@@ -85,6 +86,12 @@ export const cv = {
   description:
     "LLM이 외부 도구와 데이터를 활용하는 과정을 연구합니다. 개인건강데이터 연구에서는 예측 모델을 에이전트의 도구로 연결하고, 예측 결과를 사용자의 맥락에 맞게 설명하는 시스템을 구현했습니다.",
   email: "wjdwlsdyd5373@gmail.com",
+  military: {
+    period: "2023.01 — 2024.10",
+    unit: "공군 제20전투비행단 정보통신대대",
+    specialty: "무선통신체계정비(TACAN)",
+    assignment: "BNOC",
+  },
   education: {
     school: "Gachon University",
     degree: "컴퓨터공학 학사 과정",

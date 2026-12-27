@@ -15,6 +15,7 @@ function mountRecordDesks() {
       const paper = spread.querySelector<HTMLElement>(".rd-paper")!;
       const copy = document.querySelector<HTMLElement>(".cv-hero-copy");
       const coverFront = root.querySelector<HTMLElement>(".rd-cover-front")!;
+      const plates = [...root.querySelectorAll<HTMLElement>("[data-book-plate]")];
       const pages = [...root.querySelectorAll<HTMLElement>("[data-book-page]")];
       const tabs = [
         ...root.querySelectorAll<HTMLButtonElement>("[data-book-tab]"),
@@ -53,6 +54,7 @@ function mountRecordDesks() {
         index = (next + pages.length) % pages.length;
         pages.forEach((page, i) => {
           page.hidden = i !== index;
+          plates[i].hidden = i !== index;
         });
         tabs.forEach((tab, i) => {
           tab.setAttribute("aria-selected", String(i === index));
@@ -116,7 +118,7 @@ function mountRecordDesks() {
             pages[index]
               .querySelector<HTMLElement>("h3")
               ?.focus({ preventScroll: true });
-            status.textContent = `기록집을 펼쳤습니다. ${index + 1} / ${pages.length}. ${pages[index].dataset.category}`;
+            status.textContent = `공부 노트를 펼쳤습니다. ${index + 1} / ${pages.length}. ${pages[index].dataset.category}`;
           },
           motion.matches ? 0 : 710,
         );
@@ -139,7 +141,7 @@ function mountRecordDesks() {
         spread.inert = true;
         spread.setAttribute("aria-hidden", "true");
         hint.textContent = closedHint;
-        status.textContent = "기록집을 덮었습니다.";
+        status.textContent = "공부 노트를 덮었습니다.";
 
         const externalOpener =
           opener?.isConnected && !coverFront.contains(opener) ? opener : null;

@@ -1,70 +1,84 @@
 ---
-import { Image, getImage } from "astro:assets";
+import { getImage } from "astro:assets";
 import { cv } from "@/config/cv";
 import dragon from "../../engineering/design/logo2.png";
+import ResearchPlate from "./ResearchPlate.astro";
 import cover from "@/assets/folio.svg";
 import { X, ArrowLeft, ArrowRight, ArrowUpRight } from "@lucide/astro";
 import "@/styles/record-desk.css";
 
 const stamp = await getImage({src:dragon, width:344, format:"webp"});
-const fedops = cv.work.find((work) => work.id === "fedops")!;
 const studyMaterials = cv.work.find((work) => work.id === "aing")!;
 const chapters = [
   {
-    id: "education",
+    id: "start",
     topic: "education",
-    label: "Education",
-    category: "학력",
-    heading: cv.education.school,
-    subtitle: cv.education.degree,
+    label: "시작",
+    heading: "직접 돌려 봐야 이해가 됐다",
+    caption: "2022년 입학에서 2025년 A.ing까지",
     description:
-      "언어 모델이 도구를 고르고 그 결과로 답을 만드는 과정을 공부합니다.",
-    detail: cv.education.period,
+      "2022년 가천대에서 컴퓨터공학을 시작했습니다. 공군 복무를 마치고 2025년 2월부터는 학술동아리 A.ing에서 동료들과 AI를 공부했습니다.",
+    detail:
+      "논문을 읽을 때면 코드를 직접 돌려 봅니다. 결과가 예상과 다르면 왜 달랐는지, 다음 실험에서는 뭘 바꿀지 적어 둡니다.",
     href: "#education",
-    link: "학력과 평점 보기",
+    link: "학기별 성적 보기",
     question: "어디에서 무엇을 전공하고 있나요?",
   },
   {
-    id: "projects",
-    topic: fedops.id,
-    label: "Projects",
-    category: "프로젝트",
-    heading: fedops.title,
-    subtitle: "모델을 공유하고 에이전트에 연결하는 일",
-    description:
-      "공유한 모델을 도구로 쓸 수 있도록 모델 저장소와 Agent Studio를 연결하는 개발에 참여했습니다.",
-    detail: "이 기록집과 브라우저에서 답하는 챗봇도 만들었습니다.",
-    href: "#fedops",
-    link: "프로젝트 기록 보기",
-    question: "FedOps에서 어떤 개발에 참여했나요?",
-  },
-  {
-    id: "research",
+    id: "learning",
     topic: "health-agent",
-    label: "Research",
-    category: "연구",
-    heading: "Agents & LLMs",
-    subtitle: "Cognitive Computing Lab · 학부연구생",
+    label: "연구",
+    heading: "각자의 기록으로 함께 배우기",
+    caption: "2025년 가을 · CCL과 연합학습",
     description:
-      "건강 예측 모델을 AI 에이전트의 도구로 연결했습니다. 웨어러블 원본 데이터는 기기에 두고, 예측 결과를 개인의 맥락에 맞게 설명하는 연구입니다.",
-    detail: "온디바이스 환경에서 경량 판단 모델로 LLM의 응답을 유도하는 방법도 연구했습니다.",
-    href: "#research",
-    link: `논문 ${cv.publications.length}편과 저자 역할 보기`,
-    question: "개인건강데이터 연구에서 에이전트는 예측 모델을 어떻게 활용하나요?",
+      "2025년 10월 가천대 CCL에 합류했습니다. 연구실에서 만난 문제는 이랬습니다. 각자의 심박수 기록을 한곳에 모으지 않고도 함께 학습할 수 있을까?",
+    detail:
+      "기기마다 모델을 학습한 뒤 모델의 변화량을 합쳤습니다. 이렇게 만든 다섯 가지 예측 모델을 AI가 필요할 때 골라 쓰도록 연결했습니다.",
+    href: "#health-agent",
+    link: "연구 기록 보기",
+    question: "에이전트가 건강 예측 모델을 어떻게 활용하나요?",
   },
   {
-    id: "activities",
+    id: "teaching",
     topic: "aing-resnet",
-    label: "Activities",
-    category: "대외활동",
-    heading: "A.ing",
-    subtitle: cv.experience[1].role,
+    label: "교재",
+    heading: "설명할 자리에 빈칸을 뒀다",
+    caption: "2026년 봄 · A.ing의 ResNet 스터디",
     description:
-      "동료들과 ResNet 주니어 스터디 교재를 만들었습니다. 논문 속 잔차 연결을 PyTorch로 구현하고 CIFAR-10으로 실험하는 과정입니다.",
-    detail: "한국데이터사이언스학회에서 System 1 연구를 구두 발표했습니다.",
+      "2026년 봄, A.ing 동료들과 ResNet 교재를 만들었습니다. 그림에서 위로 돌아가는 화살표를 코드 한 줄로 옮긴다면 어떻게 쓸까요?",
+    detail:
+      "입력값을 계산 결과에 다시 더하면 됩니다. 제가 공부할 때처럼 코드를 직접 채우고, 사진을 열 종류로 분류해 결과를 비교하도록 실습을 짰습니다.",
     href: studyMaterials.href,
-    link: "ResNet 교육자료 보기",
+    link: "실습 교재 열기",
     question: "ResNet 스터디에서 무엇을 직접 구현하나요?",
+  },
+  {
+    id: "device",
+    topic: "system-1",
+    label: "실험",
+    heading: "휴대폰에선 뭘 학습시킬까",
+    caption: "2026년 가을 · Galaxy S24 Ultra 실험",
+    description:
+      "2026년 가을에는 리뷰를 쓰는 AI를 연구했습니다. 사용자마다 취향이 다르다면, 그때마다 큰 언어 모델을 새로 학습해야 할까요?",
+    detail:
+      "작은 모델이 먼저 판단하고 큰 모델이 그에 맞춰 글을 쓰도록 했습니다. 갤럭시 S24 울트라에서는 작은 모델만 학습할 수 있는지 확인했습니다.",
+    href: "#system-1",
+    link: "실험 내용 보기",
+    question: "휴대폰에서 어떤 모델을 학습했나요?",
+  },
+  {
+    id: "conversation",
+    topic: "portfolio",
+    label: "대화",
+    heading: "내 기록과 말투를 나눠 담았다",
+    caption: "지금 · 브라우저에서 만나는 두 모델",
+    description:
+      "이 사이트에서도 두 모델에 서로 다른 일을 맡겼습니다. “어떤 연구를 했어?”에는 근거가 필요하고, “저녁에 뭐 먹을까?”에는 제 말투가 어울리니까요.",
+    detail:
+      "사이트 안내는 공개 기록을 찾아 보여주고, 1.7B 모델을 켜면 그 내용을 풀어 설명합니다. 일상 대화에서는 제 말투를 학습한 4B 모델과 이야기할 수 있습니다.",
+    href: "/chat/",
+    link: "진용과 대화하기",
+    question: "이 사이트는 어떻게 만들었나요?",
   },
 ];
 ---
@@ -74,7 +88,7 @@ const chapters = [
   data-record-desk
   data-open="false"
   tabindex="-1"
-  aria-label="정진용의 기록집"
+  aria-label="정진용의 공부 노트"
 >
   <div class="rd-scene">
     <div class="rd-cover-front">
@@ -101,7 +115,7 @@ const chapters = [
       </svg>
       <div class="rd-shadow"></div>
       <button type="button" class="rd-open" data-book-open aria-expanded="false"
-        aria-controls="personal-record-pages" aria-label="정진용의 기록집 펼치기" hidden>
+        aria-controls="personal-record-pages" aria-label="정진용의 공부 노트 펼치기" hidden>
         <span class="rd-fallback">
           <img class="rd-print" src={cover.src} alt="" width="900" height="1200" fetchpriority="high"/>
           <img class="rd-stamp" src={stamp.src} alt="" width="344" height="344"/>
@@ -111,13 +125,15 @@ const chapters = [
       <noscript><a class="rd-nojs" href="#experience">학력과 활동 읽기 ↗</a></noscript>
     </div>
     <div class="rd-reader">
-      <button type="button" class="rd-close" data-book-close hidden aria-label="기록집 덮기"><X size={18}/> 덮기</button>
+      <button type="button" class="rd-close" data-book-close hidden aria-label="공부 노트 덮기"><X size={18}/> 덮기</button>
       <div class="rd-book">
         <div class="rd-cover-inside" aria-hidden="true">
-          <Image src={dragon} width={75} height={75} alt="" format="webp"/>
-          <p>Field <em>Notes</em></p>
-          <ol>{chapters.map((chapter,i) => <li><i>0{i+1}</i>{chapter.label}</li>)}</ol>
-          <small>Jinyong Jeong</small>
+          {chapters.map((chapter, index) => (
+            <figure data-book-plate={index} hidden={index !== 0}>
+              <ResearchPlate step={index} />
+              <figcaption>{chapter.caption}</figcaption>
+            </figure>
+          ))}
         </div>
         <div class="rd-spread"
         id="personal-record-pages"
@@ -127,7 +143,7 @@ const chapters = [
         <div
           class="rd-bookmarks"
           role="tablist"
-          aria-label="어떤 기록을 펼칠까요?"
+          aria-label="공부 노트 목차"
         >
           {
             chapters.map((chapter, index) => (
@@ -138,7 +154,6 @@ const chapters = [
                 aria-controls={`rd-page-${chapter.id}`}
                 aria-selected={index === 0 ? "true" : "false"}
                 tabindex={index === 0 ? 0 : -1}
-                lang="en"
                 data-book-tab={index}
               >
                 {chapter.label}
@@ -156,39 +171,44 @@ const chapters = [
                 role="tabpanel"
                 aria-labelledby={`rd-tab-${chapter.id}`}
                 data-book-page={index}
-                data-category={chapter.category}
+                data-category={chapter.label}
                 hidden={index !== 0}
               >
-                <h3 tabindex="-1" lang="en">{chapter.heading}</h3>
-                <p class="rd-page-title">{chapter.subtitle}</p>
-                <span class="rd-small-rule" aria-hidden="true" />
+                <h3 tabindex="-1">{chapter.heading}</h3>
+                <div class="rd-mobile-plate" aria-hidden="true">
+                  <ResearchPlate step={index} />
+                </div>
                 <p class="rd-page-description">{chapter.description}</p>
                 <p class="rd-evidence">{chapter.detail}</p>
-                <a
-                  class="rd-evidence-link"
-                  href={chapter.href}
-                  target={chapter.href.startsWith("https") ? "_blank" : undefined}
-                  rel={
-                    chapter.href.startsWith("https")
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
-                >
-                  {chapter.link}
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <button
-                  type="button"
-                  class="rd-question"
-                  data-book-question={chapter.question}
-                  data-book-topic={chapter.topic}
-                >
-                  질문하기 <ArrowUpRight size={15}/>
-                </button>
+                <div class="rd-links">
+                  <a
+                    class="rd-evidence-link"
+                    data-astro-reload={chapter.href === "/chat/"}
+                    href={chapter.href}
+                    target={chapter.href.startsWith("https") ? "_blank" : undefined}
+                    rel={
+                      chapter.href.startsWith("https")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                  >
+                    {chapter.link}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <button
+                    type="button"
+                    class="rd-question"
+                    data-book-question={chapter.question}
+                    data-book-topic={chapter.topic}
+                    aria-label={`질문하기 · ${chapter.question}`}
+                  >
+                    질문하기 <ArrowUpRight size={15}/>
+                  </button>
+                </div>
               </article>
             ))
           }
-          <nav class="rd-page-nav" aria-label="기록집 페이지">
+          <nav class="rd-page-nav" aria-label="공부 노트 페이지">
             <button type="button" data-book-prev aria-label="이전 기록"
               ><ArrowLeft size={18}/></button
             >

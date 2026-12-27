@@ -190,6 +190,11 @@ function asksForIntroduction(query: string) {
   );
 }
 
+function asksForMilitary(q: string, context: PersonaContext) {
+  return /군대|군\s*(?:생활|경력|특기)|복무|공군|병역|병적|군번|전투비행단|정보통신대대|무선통신체계정비|어느\s*부대|보직|특기\s*(?:번호|코드|가?\s*뭐였)|\b(?:tacan|bnoc)\b/i.test(q) ||
+    (context.recordIds.includes("military") && /^(?:거기서|그때|특기|근무|기간|언제|계급|업무|구체적|무슨 일|어떤 일|입대|전역|부대)/.test(q));
+}
+
 // Normalization turns a term like “3-2” into “3 2”.
 const termQuery = /(?:^|\s)(20\d{2}|[1-6])(?:\s*학년(?:도)?|\s*년(?:도)?|\s+)\s*([12])(?:\s*학기|(?=[은는\s]|$))/;
 function asksForGpa(q: string, context: PersonaContext) {
@@ -207,7 +212,7 @@ export function needsPersonaReferences(question: string, context: PersonaContext
   // A writing or study request can mention CV topics without asking about this person or site.
   if (!addressed.includes("@") && /(?:쓰는|읽는|만드는|시작하는|작성하는|작성|준비하는|공부하는)\s*(?:방법|법|요령|팁)|예시(?:를)?\s*(?:만들|써)|대신\s*써/.test(q) && !/(?:이|현재)\s*(?:글|페이지|본문)|공개 기록/.test(q)) return false;
   if (context.recordIds.length && (repriseIntent(question) || isReplyComplaint(question) || paperOrdinal(q) >= 0)) return true;
-  if (asksForGpa(q, context) || asksForRecentProject(q)) return true;
+  if (asksForMilitary(q, context) || asksForGpa(q, context) || asksForRecentProject(q)) return true;
   if (asksForPapers(q) && (addressed.includes("@") || /썼|쓰셨|쓰셨어|발표했|참여했|출판물|논문\s*목록|your papers/.test(q))) return true;
   if (asksForIntroduction(q) || interviewTopics(addressed, context).length || placeOfStudy.test(q)) return true;
   if (/(?:이|그|현재|지금 보고 있는)\s*(?:글|페이지|본문|사이트|포스트|프로젝트|연구|논문)|this (?:page|article|post)|your (?:work|research|projects|education)|어떤 연구|공개 기록|자기소개|포트폴리오|이력서|학력|경력|직접 만든|가천대|fedops|system\s*1|개인건강데이터|a\s*ing|resnet 교육자료|연락처|이메일 주소|깃허브 주소/i.test(q)) return true;
@@ -320,6 +325,14 @@ export function answerFromRecords(
       false,
       "clarify",
     );
+  if (preferredRecordId === "military" || (!preferredRecordId && asksForMilitary(query, context))) {
+    const service = records.find((record) => record.id === "military");
+    if (service) {
+      const unlisted = /특기\s*(?:번호|코드)|군번|병적|계급|업무|구체적|무슨 일|어떤 일|입대일|전역일/.test(query);
+      const paragraphs = unlisted ? ["해당 세부 사항은 공개 이력에 없어요.", service.summary] : [service.summary];
+      return base([service], paragraphs, [], !unlisted);
+    }
+  }
   const grades = preferredRecordId === "gpa" || (!preferredRecordId && asksForGpa(query, context))
     ? records.find((record) => record.id === "gpa") : undefined;
   if (grades?.gpa) {
@@ -520,10 +533,10 @@ export function answerFromRecords(
         ? [`「${record.title}」 얘기예요. ${record.details[0]}`, ...record.details.slice(1, 3)]
         : [record.summary, ...record.details.slice(0, 3)];
     return [
-      record.publication ? `「${record.title}」을 연구했어요. ${record.publication.explanation}` : record.summary,
+      record.publication ? record.publication.explanation : record.summary,
       ...(record.publication
         ? [
-            `${record.role ?? ""} · 논문 표기 ${record.publication.year}년 · ${record.publication.status}`,
+            `「${record.title}」 · ${record.role ?? ""} · ${record.publication.year}년 · ${record.publication.status}`,
           ]
         : []),
     ];

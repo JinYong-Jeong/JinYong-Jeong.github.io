@@ -134,6 +134,15 @@ export const personaRecords: PersonaRecord[] = [
     ],
   },
   {
+    id: "military",
+    title: "군 복무",
+    aliases: [],
+    summary: `${cv.military.unit}에서 복무했습니다. 특기는 ${cv.military.specialty}였고, ${cv.military.assignment}에서 근무했습니다. 복무 기간은 ${cv.military.period}입니다.`,
+    period: cv.military.period,
+    details: [],
+    sources: [cvSource("CV · 군 복무", "military", cv.military.period)],
+  },
+  {
     id: "education",
     title: "학력",
     aliases: [
@@ -338,12 +347,12 @@ export const personaRecords: PersonaRecord[] = [
         }[work.id] ?? []),
       ],
       summary:
-        work.id === "portfolio" ? "연구와 프로젝트를 책장처럼 넘겨 보고, 궁금한 경험은 챗봇에 바로 물어볼 수 있는 개인 CV 사이트를 만들었어요." : work.description,
+        work.id === "portfolio" ? "공부 노트의 책장을 넘기며 학부에서 배운 내용이 연구와 교재, 대화 모델로 이어진 과정을 볼 수 있어요." : work.description,
       details: [
         ...(work.id === "portfolio"
           ? [
               "방문자가 책장에서 연구나 프로젝트를 고른 뒤, 대화창에 제 역할을 물으면 해당 기록의 근거 링크를 함께 볼 수 있어요.",
-              "일상 대화에 쓰는 언어 모델은 방문자의 Chrome에서 WebGPU로 실행해요.",
+              "사이트 안내는 공개 기록과 기본 1.7B 모델을 쓰고, 일상 대화는 제 말투를 학습한 4B 모델을 Chrome에서 WebGPU로 실행해요.",
             ]
           : work.id === "fedops"
             ? ["팀에서 만든 모델은 Registry에 공유하고, Agent Studio에서는 그 모델을 에이전트의 도구로 연결해 서비스에 쓸 수 있어요."]
@@ -509,4 +518,5 @@ export const personaTopicAliases: Record<string, string> = {
 };
 
 export const personaSystemPrompt =
-  "상대방의 메시지에 자연스러운 한국어 채팅 말투로 답해.";
+  "상대방의 메시지에 자연스러운 한국어 채팅 말투로 답해. " +
+  "편하게 반말로, 질문에 바로 답하고 한 문장 안에서 결론까지 말해. 상대가 말하지 않은 상황을 지어내지 마.";
