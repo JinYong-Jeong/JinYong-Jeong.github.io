@@ -2,6 +2,10 @@
 .cv-hero-copy { grid-column: 1; transition: opacity .35s, transform .6s var(--ease-out); }
 .cv-hero-copy[inert] { opacity: 0; transform: translateX(-40px); pointer-events: none; }
 .record-desk {
+  --book-shadow: color-mix(in srgb, var(--color-book) 68%, black);
+  --book-light: color-mix(in srgb, var(--color-book) 70%, var(--color-secondary));
+  --book-rule: color-mix(in srgb, var(--color-book) 24%, var(--color-paper));
+  --page-edge: color-mix(in srgb, var(--color-book) 25%, var(--color-paper));
   grid-column: 1 / -1;
   position: relative;
   min-width: 0;
@@ -21,7 +25,7 @@
   transition: transform .78s var(--ease-out), opacity .4s .22s;
 }
 .rd-open, .rd-canvas, .rd-sky { position: absolute; inset: 0; width: 100%; height: 100%; }
-.rd-sky { color: #ab874d; transition: opacity .28s; }
+.rd-sky { color: var(--color-bronze); transition: opacity .28s; }
 .rd-sky .rd-stars { animation: twinkle 5s ease-in-out infinite alternate; }
 .rd-sky .rd-stars use { transform-box: fill-box; transform-origin: center; }
 .rd-sky ellipse { animation: track 48s linear infinite; }
@@ -37,7 +41,7 @@
   width: 55%;
   height: 8%;
   transform: rotate(-4deg);
-  background: radial-gradient(ellipse, #45331c40 0, #46331d1d 45%, transparent 72%);
+  background: radial-gradient(ellipse, #40261e40 0, #40261e1d 45%, transparent 72%);
   filter: blur(9px);
   animation: shade 4.65s ease-in-out infinite;
 }
@@ -46,8 +50,7 @@
   position: relative;
   width: 43%;
   transform: rotateZ(12deg) rotateX(18deg) rotateY(-25deg) translateY(-5%);
-  box-shadow: 4px 5px 0 #d2c097, 10px 13px 0 #eee0bd, 15px 16px 0 #1b392f;
-
+  box-shadow: 4px 5px 0 var(--page-edge), 10px 13px 0 #f1e2c6, 15px 16px 0 var(--book-shadow);
 }
 .rd-stamp { position: absolute; width: 27%; top: 39%; left: 39%; }
 [data-gl] .rd-fallback { opacity: 0; }
@@ -93,20 +96,22 @@
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   position: relative;
-  background: #264d3e;
-  border: 7px solid #264d3e;
+  background: var(--color-book);
+  border: 7px solid var(--color-book);
   border-radius: 8px;
-  box-shadow: 0 3px 0 #102b20, 0 24px 44px -20px #47361e50;
+  box-shadow: 0 3px 0 var(--book-shadow), 0 24px 44px -20px #40261e50;
 }
 .rd-cover-inside {
-  background: linear-gradient(90deg,#204737,#335444 94%,#102e22);
-  color: #f6dfad;
+  background:
+    linear-gradient(90deg, transparent 91%, var(--book-shadow)),
+    radial-gradient(ellipse at 64% 39%, var(--book-light), var(--color-book) 65%, var(--book-shadow) 130%);
+  color: var(--color-gold);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 26px;
-  outline: 1px solid #cda86e9c;
+  outline: 1px solid color-mix(in srgb, var(--color-gold) 48%, transparent);
   outline-offset: -18px;
 }
 .rd-cover-inside figure { margin: 0; width: 82%; text-align: center; }
@@ -114,16 +119,16 @@
 .rd-cover-inside figcaption {
   font-size: .92rem;
   letter-spacing: -.02em;
-  color: #f5dfb4;
+  color: color-mix(in srgb, var(--color-gold) 65%, var(--color-paper));
   margin-top: 20px;
 }
 .rd-mobile-plate, [data-open="false"] .research-plate { display: none; }
 .rd-spread { position: relative; perspective: 1300px; display: flex; min-width: 0; }
 .rd-paper, .rd-turn-sheet {
   width: 100%;
-  background: linear-gradient(90deg, #caba9b,#f6f0df 6%,#fffaf0 32%,#faf5e6 98%,#e6dac1);
+  background: linear-gradient(90deg, var(--page-edge), #f6eddd 6%, #fffaf1 32%, #fbf3e6 98%, #e7d7bf);
   border-radius: 0 4px 4px 0;
-  box-shadow: 1px 2px 0 #dbd0be,2px 3px 0 #ac9e7e;
+  box-shadow: 1px 2px 0 #e4d5bf, 2px 3px 0 #ac9072;
 }
 .rd-paper { position: relative; display: flex; flex-direction: column; }
 .rd-page {
@@ -141,10 +146,10 @@
   display: flex;
   justify-content: space-between;
   font: 620 .88rem/1.25 var(--font-sans);
-  border-bottom: 1px solid #cfc2a9;
+  border-bottom: 1px solid var(--book-rule);
 }
-.rd-bookmarks button { color: #646d62; min-height: 44px; min-width: 40px; border-bottom: 2px solid transparent; }
-.rd-bookmarks button[aria-selected="true"] { color: #294634; border-color: currentColor; }
+.rd-bookmarks button { color: var(--color-muted); min-height: 44px; min-width: 40px; border-bottom: 2px solid transparent; }
+.rd-bookmarks button[aria-selected="true"] { color: var(--color-primary); border-color: var(--color-bronze); }
 .rd-page h3 {
   font: 740 clamp(1.32rem,2vw,1.59rem)/1.32 var(--font-sans);
   letter-spacing: -.045em;
@@ -171,7 +176,7 @@
   justify-content: space-between;
   align-items: center;
   margin: 0 7% 8px;
-  border-top: 1px solid #cfc2a9;
+  border-top: 1px solid var(--book-rule);
 }
 .rd-page-nav button { display: grid; place-items: center; width: 44px; height: 44px; }
 .rd-page-count { font: 530 .89rem var(--font-display); }
@@ -220,7 +225,7 @@
     flex-shrink: 0;
     margin-top: 14px;
     border-radius: 3px;
-    background: linear-gradient(110deg,#204737,#335444);
+    background: linear-gradient(110deg, var(--color-book), var(--book-light));
   }
   .rd-mobile-plate .research-plate { height: 100%; width: 100%; }
   .rd-page-description, .rd-evidence { font-size: .93rem; line-height: 1.6; }

@@ -19,19 +19,24 @@
 
 공통 UI의 색상과 서체는 `src/styles/tokens.css`에서 관리합니다. 책 표지와 용 문양은 `src/assets/folio.svg`와 기존 `engineering/design/logo2.png`를 사용합니다. `src/scripts/folio.ts`가 표지, 종이 단면과 책갈피를 Three.js로 렌더링합니다. WebGL을 쓸 수 없으면 SVG 표지에서 같은 공부 노트를 엽니다.
 
-| 역할 | 토큰 | 색상 | 사용처 |
-| --- | --- | --- | --- |
-| 기본 바탕 | `--color-paper` | `#f8f7f1` | 페이지 |
-| Primary | `--color-primary` | `#1e352f` | 큰 제목, 주 동작, 링크 |
-| Secondary | `--color-secondary` | `#536e5c` | 이름의 성, 선택된 기록, 보조 제목 |
-| Bronze | `--color-bronze` | `#a07942` | 작은 강조 |
-| 본문 | `--color-ink` | `#212d28` | 글 |
-| 보조 글 | `--color-muted` | `#626b62` | 날짜와 출처 |
-| 표면 | `--color-surface` | `#fffef9` | 파일과 대화창 |
-| 경계선 | `--color-border` | `#d8dcd0` | 구획 |
-| 키보드 초점 | `--color-focus` | `#9c642c` | 조작 중인 요소 |
+| 번호 | 색 | 토큰 | HEX | 쓰임 |
+| --- | --- | --- | --- | --- |
+| 01 | Primary · 에스프레소 | `--color-primary` | `#40261E` | 이름 · 제목 · 주요 버튼 |
+| 02 | Secondary · 밤색 | `--color-secondary` | `#895338` | 성 · 부제 · 평점 추이 |
+| 03 | Book · 월넛 | `--color-book` | `#623A2B` | 표지 · 책 안쪽 · 도해 배경 |
+| 04 | Gold · 샴페인 골드 | `--color-gold` | `#F2CE8A` | 표지 금박 · 도해의 강조선 |
+| 05 | Accent · 구리색 | `--color-bronze` | `#9E5D29` | 마지막 학기 · 수상 · 포커스 |
+| 06 | Paper · 아이보리 | `--color-paper` | `#FAF6EF` | 사이트 전체 바탕 |
+| 07 | Text · 다크 코코아 | `--color-ink` | `#392920` | 본문 · 주요 설명 |
+| 08 | Muted · 코코아 그레이 | `--color-muted` | `#6D5A4E` | 소개 · 날짜 · 보조 문구 |
+| 09 | Surface · 크림 화이트 | `--color-surface` | `#FFFDF8` | 대화창 · 버튼 글자 |
+| 10 | Soft · 오트밀 | `--color-surface-soft` | `#F2E9DD` | 선택 영역 · 내 말풍선 |
+| 11 | Divider · 샌드 | `--color-border` | `#DFD2C1` | 목록 · 그래프 눈금선 |
+| 12 | Rule · 토프 | `--color-border-strong` | `#BDA590` | 제목 밑줄 · 입력 테두리 |
 
-영문 제목과 탐색 메뉴에는 Manrope Variable(`--font-display`)을 씁니다. 이름과 섹션 제목을 정자로 조판하고 두 번째 단어에는 세이지색과 가벼운 굵기를 적용합니다. 공부 노트 안쪽 제목을 포함한 한글과 본문은 SUIT Variable(`--font-sans`)을 사용합니다. 두 서체 모두 npm의 Fontsource 패키지로 설치해 사이트에서 직접 제공합니다. SVG 표지의 금박 레터링은 원래 도안을 유지합니다.
+영문 이름과 제목은 Bricolage Grotesque Variable, 한글과 본문 및 탐색 메뉴는 SUIT Variable. 두 서체 모두 Fontsource 패키지에서 불러와 사이트가 직접 제공한다. 이름을 크게 쓸 때는 광학 크기 72, 섹션 제목은 48을 기준으로 한다. SVG 표지의 금박 레터링은 원래 도안을 유지한다. 별도로 로드하는 `src/assets/folio.svg`의 표지색과 금박색은 03, 04와 함께 변경한다.
+
+소개는 이름, 연구 주제와 역할을 한 줄로 읽을 수 있게 쓴다. 경력과 프로젝트에서는 연구, 공동 제작, 개발 참여 등 구체적인 활동을 끝에 둔다. 공부 노트에서는 질문과 실험 결과를 이어 쓴다. 블로그 원문과 챗봇 답변은 각자의 문체를 유지한다.
 
 홈과 아카이브의 가로 폭은 `--frame`, 좌우 여백은 `--gutter`, 섹션 간격은 `--rhythm`을 적용합니다. 목록은 구분선과 여백으로 나눕니다. 기준이 되는 제목과 본문을 함께 `data-reveal`로 묶어 등장시키고, 운영체제에서 모션 줄이기를 선택하면 움직임을 생략합니다. 프로젝트마다 `WorkSketch.astro`에서 주제에 맞는 SVG를 그립니다.
 
@@ -41,7 +46,7 @@
 
 | 동작 | 구현 | 연결되는 내용 |
 | --- | --- | --- |
-| 표지 펼치기, 책갈피 선택, 드래그·스와이프로 책장 넘기기 | `RecordDesk.astro`, `record-desk.ts`, `record-desk.css`, `record-gesture.css` | 학력·프로젝트·연구·대외활동 네 챕터와 관련 자료. 화살표 버튼과 방향키로도 이동 |
+| 표지 펼치기, 책갈피 선택, 드래그·스와이프로 책장 넘기기 | `RecordDesk.astro`, `record-desk.ts`, `record-desk.css`, `record-gesture.css` | 시작·연구·교재·실험·대화 다섯 장과 관련 자료. 화살표 버튼과 방향키로도 이동 |
 | 펼쳐진 페이지에서 질문하기 | `cv:ask` 이벤트 | 질문과 관련 이력을 대화창에 전달 |
 | 기록을 바탕으로 대화하기 | `PersonaGuide.astro`, `config/persona.ts`, `lib/persona.ts`, `scripts/persona-guide.ts` | 자유 입력, 후속 질문, 관련 이력·원문, 생성 중지, 새 대화 |
 | CV 문서 읽기 | `pages/index.astro`, `scripts/cv.ts`, `styles/cv.css` | 경력·논문의 상세 설명, 프로젝트 파일 선택, 직접 링크 |

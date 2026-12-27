@@ -23,7 +23,8 @@
 .archive-header h1 {
   color: var(--color-primary);
   font: 640 clamp(2.8rem, 6.8vw, 6.5rem)/1.08 var(--font-display);
-  letter-spacing: -.057em;
+  font-variation-settings: "opsz" 60;
+  letter-spacing: -.04em;
   min-width: 0;
   overflow-wrap: anywhere;
   text-wrap: balance;

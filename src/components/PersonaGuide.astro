@@ -36,7 +36,7 @@ const Container = standalone ? "section" : "aside";
         </span>
         <div class="persona-heading-text">
           {standalone ? <h1 id="persona-title">진용과 대화</h1> : <h2 id="persona-title" tabindex="-1">사이트 안내</h2>}
-          {standalone ? <p class="persona-current-page">{model.label} · 진용의 말투를 학습한 AI</p> : <p class="persona-current-page" data-persona-current-page></p>}
+          {standalone ? <p class="persona-current-page">{model.label}<span> · 진용의 말투를 학습한 AI</span></p> : <p class="persona-current-page" data-persona-current-page></p>}
         </div>
       </div>
       {standalone ? <a class="persona-route-link" href="/?ask=1" data-astro-reload>사이트에 질문 <ArrowUpRight size={15} /></a> : <button class="persona-collapse" type="button" data-persona-collapse

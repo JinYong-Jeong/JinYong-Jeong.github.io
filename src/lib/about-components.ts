@@ -111,7 +111,7 @@ export function normalizeAboutPage(value: unknown): AboutPageContent {
   const rawBlocks = Array.isArray(source.blocks) ? source.blocks : [];
   return {
     title: typeof source.title === "string" ? source.title : "About",
-    description: typeof source.description === "string" ? source.description : "프로필과 실적입니다.",
+    description: typeof source.description === "string" ? source.description : "소개와 주요 이력",
     blocks: rawBlocks.map(normalizeBlock).filter((block): block is AboutBlock => Boolean(block))
   };
 }

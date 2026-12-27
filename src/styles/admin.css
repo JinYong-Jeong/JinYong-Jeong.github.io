@@ -433,7 +433,7 @@
   border-radius: 5px;
   background: color-mix(in srgb, var(--color-secondary) 10%, transparent);
   padding: 0.16rem 0.34rem;
-  color: var(--color-sage);
+  color: var(--color-secondary);
   font-size: 0.6rem;
   font-weight: 800;
 }

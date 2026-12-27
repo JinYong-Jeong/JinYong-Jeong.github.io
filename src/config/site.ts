@@ -3,7 +3,7 @@ export const site = {
   shortName: "JJ",
   title: "Jinyong Jeong | Interactive CV",
   description:
-    "정진용의 인터랙티브 CV. 책장을 넘기며 가천대학교에서의 학업과 연구, 개발 프로젝트, 동아리 활동을 살펴보고 공개 기록을 바탕으로 대화할 수 있습니다.",
+    "LLM과 AI 에이전트를 연구하는 가천대학교 학부연구생 정진용의 공부 노트와 프로젝트, 논문, 활동 기록",
   url: "https://jinyong-jeong.github.io",
   locale: "ko_KR",
   author: {
@@ -12,9 +12,9 @@ export const site = {
     role: "Undergraduate Researcher",
     location: "Seoul, Korea",
     avatar: "https://avatars.githubusercontent.com/u/174023460?v=4",
-    bio: "가천대학교에서 LLM과 AI 에이전트를 공부하고 연구합니다.",
+    bio: "LLM과 AI 에이전트를 연구하는 가천대학교 학부연구생",
     longBio:
-      "LLM과 AI 에이전트를 연구하며, 모델이 도구를 사용해 답을 찾는 과정을 직접 구현합니다. 연구와 개발 이력, 실험에서 배운 내용을 이곳에 기록합니다."
+      "언어 모델이 도구를 사용해 답을 찾는 과정을 직접 구현하며 쌓은 연구와 개발 기록"
   },
   nav: [
     { label: "CV", href: "/" },

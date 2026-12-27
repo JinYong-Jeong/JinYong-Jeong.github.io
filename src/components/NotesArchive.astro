@@ -22,7 +22,7 @@ const posts = (await getPublishedPosts()).filter((post) =>
 );
 const title = category ? site.categories[category].label : tag ? `#${tag}` : "Writing";
 const description = category ? site.categories[category].description :
-  tag ? `#${tag} 태그가 달린 글 목록입니다.` : "정진용의 연구 노트. LLM과 Federated Learning, 논문과 실험, 구현 과정의 기록입니다.";
+  tag ? `#${tag} 관련 글` : "정진용의 연구 노트. LLM과 연합학습 논문을 읽고 직접 구현한 실험 기록";
 ---
 
 <Archive title={title} description={description} scope="blog" count={posts.length}>

@@ -66,8 +66,9 @@ export async function mountFolio(root: HTMLElement, signal: AbortSignal) {
   scene.add(book);
   book.add(hinge);
   hinge.position.set(-1.56, 0, .25);
-  const surface = (color: number, roughness = .74) => new MeshStandardMaterial({color:new Color(color), roughness});
-  const cloth = surface(0x244a3c);
+  const surface = (color: number | string, roughness = .74) => new MeshStandardMaterial({color:new Color(color), roughness});
+  const palette = getComputedStyle(root);
+  const cloth = surface(palette.getPropertyValue("--color-book").trim(), .64);
   const page = surface(0xfff6df);
   const side = new MeshStandardMaterial({map: paperEdges(true)});
   const foot = new MeshStandardMaterial({map: paperEdges(false)});
@@ -84,7 +85,7 @@ export async function mountFolio(root: HTMLElement, signal: AbortSignal) {
   lid.position.x = 1.56;
   hinge.add(lid);
   const art = new Mesh(new PlaneGeometry(3.084, 4.126), new MeshStandardMaterial({
-    map: printCover(print,stamp), roughness: .8,
+    map: printCover(print,stamp), roughness: .71,
   }));
   art.position.set(1.56,0,.041);
   hinge.add(art);
@@ -95,7 +96,7 @@ export async function mountFolio(root: HTMLElement, signal: AbortSignal) {
   ribbonCut.lineTo(.215,-.69);
   ribbonCut.lineTo(.12,-.82);
   ribbonCut.bezierCurveTo(.15,-.44,0,-.38,0,0);
-  const silk = surface(0xae5021, .52);
+  const silk = surface(palette.getPropertyValue("--color-bronze").trim(), .52);
   silk.side = DoubleSide;
   const ribbonGeometry = new ShapeGeometry(ribbonCut, 20);
   const vertices = ribbonGeometry.getAttribute("position");

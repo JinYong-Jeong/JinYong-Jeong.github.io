@@ -119,9 +119,9 @@ export const cv = {
       role: "학부연구생",
       summary: "연합학습, 개인건강데이터와 AI Agent 시스템 연구.",
       details: [
-        "가천대학교 Cognitive Computing Lab에서 연합학습과 AI Agent를 연구합니다.",
-        "개인건강데이터를 로컬에 유지하면서 학습한 예측 모델을 AI Agent의 도구로 연결하는 시스템을 연구했습니다.",
-        "연합학습 모델의 공유·활용·개선을 연결하는 FedOps 1.3 개발에 참여했습니다.",
+        "가천대학교 Cognitive Computing Lab에서 연합학습과 AI 에이전트 연구",
+        "건강 데이터는 각 기기에 두고, 함께 학습한 예측 모델을 에이전트의 도구로 연결",
+        "연합학습 모델 공유 플랫폼 FedOps 1.3 개발 참여",
       ],
       href: "https://www.linkedin.com/company/cognitive-computing-lab/",
     },
@@ -131,7 +131,7 @@ export const cv = {
       role: "인공지능 학술동아리 · 부원 → 부회장",
       summary: "가천대학교 인공지능 학술동아리 A.ing에서 부원으로 시작해 부회장을 맡았습니다.",
       details: [
-        "2026년 봄 동료들과 ResNet 주니어 스터디 교재를 만들었습니다. 논문을 읽고 잔차 블록을 구현한 뒤 CIFAR-10으로 실험하는 과정입니다.",
+        "2026년 봄, 동료들과 ResNet 주니어 스터디 교재 공동 제작. 논문 읽기부터 잔차 블록 구현과 CIFAR-10 분류 실험까지",
       ],
       href: "https://github.com/aing-gachon/26-Spring-ResNet-Study",
     },
@@ -148,7 +148,7 @@ export const cv = {
       venue: "한국데이터사이언스학회 추계종합학술대회",
       award: "우수논문상",
       description:
-        "경량 System 1 판단 모델을 학습해 생성 LLM의 가중치를 갱신하지 않고 응답을 유도하는 간접 튜닝 방법입니다. 개인화 리뷰 생성 과제에서 평가하고 Galaxy S24 Ultra에서 경량 판단 모델의 온디바이스 학습을 검증했습니다.",
+        "생성 모델의 가중치는 고정한 채 작은 판단 모델만 학습해 응답을 유도하는 방법. 개인화 리뷰 생성으로 성능을 평가하고 Galaxy S24 Ultra에서 판단 모델의 학습 가능성 검증",
       href: "https://www.linkedin.com/in/jinyongjeong/details/publications/",
       linkLabel: "연구 소개",
     },
@@ -164,7 +164,7 @@ export const cv = {
       venue: "한국데이터사이언스학회 추계종합학술대회",
       award: "우수논문상",
       description:
-        "연합학습과 기관 업무가 하나의 GPU를 공유할 때 기관 업무를 우선 처리하는 스케줄링을 제안했습니다. GPU 메모리가 부족할 때 학습 상태를 호스트 RAM으로 이관하고, 업무 처리 후 학습을 재개합니다.",
+        "연합학습과 기관 업무가 GPU를 공유할 때 기관 업무를 우선하는 스케줄링. 메모리가 부족하면 학습 상태를 호스트 RAM으로 옮기고 업무가 끝난 뒤 학습 재개",
       href: "https://www.linkedin.com/in/jinyongjeong/details/publications/",
       linkLabel: "연구 소개",
     },
@@ -181,7 +181,7 @@ export const cv = {
       venue: "한국데이터사이언스학회 추계종합학술대회",
       award: "",
       description:
-        "다중 모델 병리 분석 AI 서비스에서 개별 모델 갱신 후 발생하는 중복 추론을 줄이는 방법을 연구했습니다. 모델 버전과 입력 패치를 기준으로 유효한 캐시를 재사용하고, 평가한 실험에서 전체 재분석과 출력이 일치함을 확인했습니다.",
+        "여러 모델로 병리 이미지를 분석할 때, 모델 버전과 입력 패치가 그대로면 이전 결과를 재사용하는 방식. 실험에서 전체 재분석과 같은 결과 확인",
       href: "https://www.linkedin.com/in/jinyongjeong/details/publications/",
       linkLabel: "연구 소개",
     },
@@ -198,7 +198,7 @@ export const cv = {
       venue: "한국데이터사이언스학회 하계종합학술대회 논문집 · 273–276쪽",
       award: "장려논문상",
       description:
-        "연합학습에서 통신 라운드가 늘어도 총 학습량을 일정하게 유지하도록 각 클라이언트의 학습 샘플을 라운드별로 나누었습니다. 의료·금융 데이터를 따로 학습할 때와 함께 학습할 때, 누적 토큰 학습량을 맞춘 조건에서 중앙집중식 LLM 파인튜닝과 비교했습니다.",
+        "통신 횟수가 늘어도 총학습량이 일정하도록 라운드별로 표본을 나누는 방법. 의료·금융 데이터를 따로 또는 함께 학습할 때 누적 토큰 수를 맞춰 중앙집중식 파인튜닝과 비교",
       href: "https://www.koreadatascience.org/uploads/proceedings/pdfs/1781785188298-504800265.pdf#page=273",
       linkLabel: "논문 읽기",
     },
@@ -215,7 +215,7 @@ export const cv = {
       venue: "The Korea Journal of BigData · 10(2), 229–240",
       award: "",
       description:
-        "웨어러블 원본 건강데이터를 각 클라이언트에 유지하면서 연합학습한 다섯 가지 건강 예측 모델을 로컬 AI Agent의 도구로 통합했습니다. 메모리, RAG 기반 검색과 ReAct 추론을 결합해 예측값을 개인 맥락에 맞춘 설명으로 연결했습니다.",
+        "웨어러블 원본 데이터는 각 기기에 두고, 연합학습으로 만든 건강 예측 모델 다섯 개를 로컬 AI 에이전트에 연결. 메모리와 RAG 검색, ReAct 추론을 활용해 개인 상황에 맞게 예측값을 설명하는 시스템",
       href: "https://doi.org/10.36498/kbigdt.2025.10.2.229",
       linkLabel: "논문 읽기",
     },
@@ -256,7 +256,7 @@ export const cv = {
       title: "FedOps 1.3",
       subtitle: "Federated AI AgentOps",
       description:
-        "연합학습으로 만든 모델을 AI Agent에서 사용하고 다시 개선하는 플랫폼 개발에 참여했습니다. Registry의 모델 공유와 Agent Studio의 도구 구성·서비스 연결을 이어가는 팀 프로젝트입니다.",
+        "연합학습 모델을 공유하고 서비스에서 활용할 수 있도록 FedOps 1.3 개발에 참여. Registry에 등록한 모델을 Agent Studio에서 에이전트의 도구로 연결하는 팀 프로젝트",
       tags: ["Federated Learning", "AI Agent", "Flower"],
       href: "https://www.linkedin.com/feed/update/urn:li:activity:7513116839154040832/",
       linkLabel: "개발 참여 기록",
@@ -268,7 +268,7 @@ export const cv = {
       title: "ResNet 주니어 스터디",
       subtitle: "A.ing · 2026 Spring",
       description:
-        "A.ing에서 동료들과 ResNet 교육자료를 만들었습니다. 논문 가이드와 퀴즈로 잔차 연결을 이해하고, 빈칸 노트북에서 PyTorch로 ResNet을 구현한 뒤 CIFAR-10 분류 실험으로 결과를 비교합니다.",
+        "A.ing 동료들과 함께 만든 ResNet 실습 교재. 논문과 퀴즈로 잔차 연결을 익히고, PyTorch 코드의 빈칸을 채워 CIFAR-10 이미지 분류 결과를 비교하는 과정",
       tags: ["ResNet", "PyTorch", "CIFAR-10"],
       href: "https://github.com/aing-gachon/26-Spring-ResNet-Study",
       linkLabel: "교육자료 보기",
@@ -280,7 +280,7 @@ export const cv = {
       title: "Personal portfolio",
       subtitle: "An interactive CV",
       description:
-        "정해진 순서로 이력을 읽을 때 놓치기 쉬운 활동 사이의 연결을 보여주고 싶었습니다. 이 사이트에서는 책장을 넘겨 관심 있는 경험을 고르고, 그 페이지에서 제 역할을 묻거나 원문을 열어볼 수 있습니다.",
+        "학부 공부가 연구와 개발로 이어진 과정을 다섯 장에 담은 인터랙티브 CV. 책장을 넘기며 원문을 읽고, 궁금한 점은 바로 물어볼 수 있는 공부 노트",
       tags: ["Astro", "TypeScript", "Design system"],
       href: "https://github.com/JinYong-Jeong/JinYong-Jeong.github.io",
       linkLabel: "소스코드",

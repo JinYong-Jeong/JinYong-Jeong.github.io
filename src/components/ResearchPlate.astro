@@ -165,20 +165,19 @@ const pulse = "M-32 2h10l5-7 6 13 9-29 8 37 7-21 5 7h14";
 </svg>
 <style>
   .research-plate {
-    --gold: #f4ce82;
-    --sage: #a5c4aa;
+    --guide: color-mix(in srgb, var(--color-paper) 63%, var(--color-book));
     display: block;
-    color: #fff2d7;
+    color: var(--color-paper);
   }
-  .plate { fill: #264d3e; }
-  .hairline, .guides { stroke: var(--sage); stroke-width: 1.15; }
+  .plate { fill: var(--color-book); }
+  .hairline, .guides { stroke: var(--guide); stroke-width: 1.15; }
   .guides { opacity: .72; }
-  .gold { stroke: var(--gold); }
-  .bead { fill: var(--gold); stroke: none; }
-  .model { color: var(--gold); }
-  .model .plate { fill: #395b46; }
+  .gold { stroke: var(--color-gold); }
+  .bead { fill: var(--color-gold); stroke: none; }
+  .model { color: var(--color-gold); }
+  .model .plate { fill: color-mix(in srgb, var(--color-book) 55%, var(--color-secondary)); }
   text {
-    fill: #fff2d7;
+    fill: var(--color-paper);
     stroke: none;
     text-anchor: middle;
     font: 570 16px var(--font-sans, sans-serif);
@@ -187,7 +186,7 @@ const pulse = "M-32 2h10l5-7 6 13 9-29 8 37 7-21 5 7h14";
   .code text { font: 15px var(--font-mono, monospace); text-anchor: start; }
   .math { font: 580 20px var(--font-display, sans-serif); }
   .weight { font: 660 21px var(--font-display, sans-serif); }
-  .result { fill: var(--gold); }
+  .result { fill: var(--color-gold); }
   .flow { display: none; }
   @media (prefers-reduced-motion: no-preference) {
     .draw {
@@ -196,12 +195,12 @@ const pulse = "M-32 2h10l5-7 6 13 9-29 8 37 7-21 5 7h14";
     }
     .flow {
       display: inline;
-      stroke: var(--gold);
+      stroke: var(--color-gold);
       stroke-width: 5;
       stroke-dasharray: .01 110;
       animation: travel 4.8s calc(.65s + var(--lag, 0s)) infinite both;
     }
-    .return { stroke: var(--sage); animation-delay: calc(2.5s + var(--lag, 0s)); }
+    .return { stroke: var(--guide); animation-delay: calc(2.5s + var(--lag, 0s)); }
     .word { animation: speak 4.8s calc(1.9s + var(--lag, 0s)) infinite; }
     @keyframes ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
     @keyframes travel {

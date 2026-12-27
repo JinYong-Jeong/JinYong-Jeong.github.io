@@ -20,10 +20,10 @@
   transform-origin: left center;
   transform-style: preserve-3d;
   pointer-events: none;
-  background: linear-gradient(90deg, #cbbda0, #eee5d2 7%, #f4ecdc 70%, #e7dcc5);
+  background: linear-gradient(90deg, var(--page-edge), #f6eddd 7%, #fcf5e9 70%, #e7d7bf);
   box-shadow:
-    inset -1px 0 2px #85725370,
-    3px 2px 7px #43321d30;
+    inset -1px 0 2px #89533870,
+    3px 2px 7px #40261e30;
 }
 .rd-gesture-sheet > .rd-page {
   position: absolute;

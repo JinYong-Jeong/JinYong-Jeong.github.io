@@ -285,7 +285,7 @@ export const personaRecords: PersonaRecord[] = [
           ],
         }[paper.id] ?? []),
       ],
-      summary: `제가 참여한 연구입니다. ${paper.description}`,
+      summary: paper.description,
       details: [
         `제 역할은 ${paper.role}입니다.`,
         `${paper.venue} · ${paper.year} · ${paper.status}.`,
@@ -347,7 +347,11 @@ export const personaRecords: PersonaRecord[] = [
         }[work.id] ?? []),
       ],
       summary:
-        work.id === "portfolio" ? "공부 노트의 책장을 넘기며 학부에서 배운 내용이 연구와 교재, 대화 모델로 이어진 과정을 볼 수 있어요." : work.description,
+        work.id === "portfolio"
+          ? "공부 노트의 책장을 넘기며 학부에서 배운 내용이 연구와 교재, 대화 모델로 이어진 과정을 볼 수 있어요."
+          : work.id === "fedops"
+            ? "연합학습으로 만든 모델을 AI 에이전트의 도구로 연결하는 FedOps 1.3 개발에 참여했어요."
+            : "A.ing에서 동료들과 ResNet 교육자료를 만들었어요. PyTorch로 잔차 블록을 구현하고 CIFAR-10으로 분류 결과를 비교하는 실습이에요.",
       details: [
         ...(work.id === "portfolio"
           ? [
