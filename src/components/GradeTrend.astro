@@ -24,7 +24,7 @@ const path = points.map(({ x, y }) => `${x},${y}`).join(" ");
       <div><dt>누적 평점</dt><dd>{cumulative.toFixed(2)}</dd></div>
       <div><dt>전공 평점</dt><dd>{major.toFixed(2)}</dd></div>
     </dl>
-    <span>{latest.year}년 {latest.semester}학기 · {scale} 만점</span>
+    <span>{latest.year}년 {latest.semester}학기 기준 · {scale}점 만점</span>
   </figcaption>
   <div class="plot">
     {ticks.map((tick) => (

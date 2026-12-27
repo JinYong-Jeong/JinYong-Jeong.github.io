@@ -145,7 +145,13 @@ function textOf(node: PersonaPageNode): string {
     node.tag === "details" && !("open" in (node.attrs ?? {}))
       ? (node.children ?? []).filter((child) => child.tag === "summary")
       : (node.children ?? []);
-  return cleanText(children.map(textOf).join(" "));
+  // Inline markup can split a Korean word from its particle. Only structural
+  // boundaries add whitespace that isn't already in the source text.
+  const text = children.map(textOf).join("");
+  const tag = node.tag ?? "";
+  return blockTags.has(tag) || /^(?:br|hr|div|tr|td|th)$/.test(tag)
+    ? ` ${text} `
+    : text;
 }
 
 function localHref(href: string | undefined, base: URL) {
@@ -220,7 +226,7 @@ export function extractPageContext(
       node.tag === "a" ? (localHref(attrs.href, url) ?? cardHref) : cardHref;
     const isHeading = headingTags.test(node.tag ?? "");
     if (isHeading || blockTags.has(node.tag ?? "")) {
-      const text = textOf(node).slice(0, MAX_BLOCK_CHARACTERS);
+      const text = cleanText(textOf(node)).slice(0, MAX_BLOCK_CHARACTERS);
       scanned += text.length;
       if (isHeading) {
         const level = Number(node.tag!.slice(1));
@@ -495,7 +501,7 @@ export function answerFromPage(
     return {
       kind: "page",
       paragraphs: [
-        "지금 열린 화면에서는 방금 읽은 글을 특정할 수 없어요. 그 글을 열고 물어보면 현재 본문을 바탕으로 답변할게요.",
+        "궁금한 글을 열고 다시 물어봐 주세요. 그 글의 본문에서 답을 찾을게요.",
       ],
       sources: [],
       suggestions: [],
@@ -563,10 +569,10 @@ export function answerFromPage(
     return {
       kind: "page",
       paragraphs: [
-        "현재 페이지의 공개 본문에서는 질문하신 내용을 확인할 수 없어요. 본문에 있는 주제나 구역을 짚어 주시면 그 내용을 기준으로 답변할게요.",
+        "이 페이지에서 답을 찾지 못했어요. 궁금한 주제나 문단을 짚어 주실래요?",
       ],
       sources: [],
-      suggestions: ["이 글 요약해줘"],
+      suggestions: ["이 글 요약해 줘"],
       records: [],
       recordIds: [],
       supported: false,
@@ -772,7 +778,7 @@ export function answerFromPage(
         page.description || `이 글은 「${page.title}」에 관한 기록이에요.`,
         ...(summaryTitles.length
           ? [
-              `구체적으로 ${summaryTitles.map((block) => `「${block.text.replace(/^\d+\.\s*(?:문제\s*\d+\s*[—–-]\s*)?/, "")}」`).join(", ")} 사례를 다뤄요.`,
+              `대표적인 사례로 ${summaryTitles.map((block) => `「${block.text.replace(/^(?:\d+\.\s*)?문제\s*\d+\s*[—–-]\s*|^\d+\.\s*/, "")}」`).join(", ")} 등을 다뤄요.`,
             ]
           : []),
         ...(conclusion
@@ -785,7 +791,7 @@ export function answerFromPage(
       ]
     : page.kind === "listing" && !specific && listTitles.length
       ? [
-          `이 페이지에는 ${listTitles.map((item) => `「${item}」`).join(", ")} 항목이 있어요. 각 기록의 링크에서 자세한 내용을 볼 수 있습니다.`,
+          `이 페이지에는 ${listTitles.map((item) => `「${item}」`).join(", ")} 항목이 있어요. 각 링크에서 자세한 내용을 볼 수 있어요.`,
         ]
       : [
           `현재 ${page.kind === "article" ? "글" : "페이지"} 「${page.title}」에서 확인한 내용이에요.`,

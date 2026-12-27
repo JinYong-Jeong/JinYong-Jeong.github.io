@@ -32,15 +32,15 @@ const Container = standalone ? "section" : "aside";
     <header class="persona-header">
       <div class="persona-heading">
         <span class="persona-portrait">
-          <img src={avatar.src} width="384" height="384" alt="정진용의 AI 아바타 초상" />
+          <img src={avatar.src} width="384" height="384" alt="정진용의 AI 아바타" />
         </span>
         <div class="persona-heading-text">
           {standalone ? <h1 id="persona-title">진용과 대화</h1> : <h2 id="persona-title" tabindex="-1">사이트 안내</h2>}
           {standalone ? <p class="persona-current-page">{model.label}<span> · 진용의 말투를 학습한 AI</span></p> : <p class="persona-current-page" data-persona-current-page></p>}
         </div>
       </div>
-      {standalone ? <a class="persona-route-link" href="/?ask=1" data-astro-reload>사이트에 질문 <ArrowUpRight size={15} /></a> : <button class="persona-collapse" type="button" data-persona-collapse
-        aria-label="AI 챗봇 접기" title="대화창 접기" aria-controls="persona-guide" aria-expanded="false">
+      {standalone ? <a class="persona-route-link" href="/?ask=1" data-astro-reload>사이트 안내 <ArrowUpRight size={15} /></a> : <button class="persona-collapse" type="button" data-persona-collapse
+        aria-label="사이트 안내 접기" title="사이트 안내 접기" aria-controls="persona-guide" aria-expanded="false">
         <Minus size={19} aria-hidden="true" />
       </button>}
     </header>
@@ -48,7 +48,7 @@ const Container = standalone ? "section" : "aside";
     <div class="persona-conversation" data-persona-scroll tabindex="-1">
       <div class="persona-introduction">
         <p id="persona-description">
-          {standalone ? "대화는 이 탭에서만 처리해요." : "공개 이력과 지금 읽는 페이지에서 답을 찾아요."}
+          {standalone ? "대화 내용은 이 기기에서만 처리해요." : "진용의 공개 이력과 이 페이지에서 답을 찾아요."}
         </p>
       </div>
       <div data-persona-thread={mode}>
@@ -100,14 +100,14 @@ const Container = standalone ? "section" : "aside";
       </div>
       <form class="persona-form" data-persona-form data-astro-reload>
         <label class="persona-sr-only" for="persona-question"
-          >{standalone ? "진용 AI에게 메시지 보내기" : "CV에 질문하기"}</label
+          >{standalone ? "진용 AI에게 보낼 메시지" : "사이트 안내에 보낼 질문"}</label
         >
         <textarea
           id="persona-question"
           rows="1"
           disabled
           maxlength="600"
-          placeholder={standalone ? "메시지 보내기" : "이력이나 이 페이지에 대해 물어보세요"}
+          placeholder={standalone ? "메시지를 입력하세요" : "질문을 입력하세요"}
           required
           enterkeyhint="send"
           data-persona-input></textarea>
@@ -116,7 +116,7 @@ const Container = standalone ? "section" : "aside";
           type="submit"
           disabled
           data-persona-send
-          aria-label="질문 보내기"
+          aria-label="보내기"
           ><ArrowUp size={20} aria-hidden="true" /></button
         >
         <button class="persona-stop" type="button" data-persona-stop hidden
@@ -129,12 +129,12 @@ const Container = standalone ? "section" : "aside";
           <summary>도움말 <span aria-hidden="true">+</span></summary>
           <div>
             <p>{standalone
-              ? `${model.label}가 생성한 답변은 실제 진용의 의견과 다를 수 있어요.`
-              : `기본 답변은 공개 기록에서 가져와요. AI를 켜면 ${model.label}가 자료를 요약해요. 정확한 내용은 출처를 확인하세요.`}
+              ? `${model.label}의 답변은 진용의 실제 생각과 다를 수 있어요.`
+              : `AI를 켜면 ${model.label}가 공개 자료를 요약해요. 원문은 답변 아래 출처에서 확인하세요.`}
             </p>
-            <p>새로고침하거나 탭을 닫으면 모델과 대화를 해제해요.</p>
+            <p>페이지를 새로 고치거나 탭을 닫으면 대화가 지워지고 모델이 종료돼요.</p>
             {standalone && <>
-              <p>웹에서 받은 4B 파일은 브라우저에 임시로 저장한 뒤 준비가 끝나면 지워요. 직접 파일을 선택해도 이 기기에서만 읽어요.</p>
+              <p>모델을 불러오면 브라우저에 임시로 저장한 파일을 지워요. 직접 선택한 파일은 이 기기에서만 읽어요.</p>
               <button class="persona-route-link" data-manual-gguf type="button">내 GGUF 파일 7개 선택</button>
             </>}
           </div>
@@ -150,9 +150,9 @@ const Container = standalone ? "section" : "aside";
 
 {!standalone && <button class="persona-launcher" type="button" data-persona-expand
   transition:persist="persona-launcher" aria-controls="persona-guide" aria-expanded="false"
-  aria-label="사이트에 질문하기">
+  aria-label="사이트 안내 열기">
   <img src={avatar.src} width="36" height="36" alt="" />
-  <span>사이트에 질문</span>
+  <span>사이트 안내</span>
   <i aria-hidden="true"><MessageCircle size={14} stroke-width={2} /></i>
 </button>}
 

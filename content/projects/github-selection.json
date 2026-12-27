@@ -5,7 +5,7 @@
     "aing-gachon/26-Spring-ResNet-Study"
   ],
   "descriptions": {
-    "JinYong-Jeong.github.io": "연구 이력과 개발 기록을 연결하는 개인 포트폴리오",
-    "aing-gachon/26-Spring-ResNet-Study": "A.ing ResNet 주니어 스터디용 논문 가이드와 PyTorch 실습 노트북, CIFAR-10 실험 자료"
+    "JinYong-Jeong.github.io": "공부 노트와 AI 대화로 연구·개발 이력을 살펴보는 포트폴리오",
+    "aing-gachon/26-Spring-ResNet-Study": "ResNet 논문 해설과 PyTorch 구현, CIFAR-10 실험을 담은 A.ing 주니어 스터디 교재"
   }
 }

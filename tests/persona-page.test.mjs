@@ -41,6 +41,29 @@ const article = extractPageContext({
   },
 });
 
+test("article excerpts preserve Korean particles across inline markup and separate lines and table cells", () => {
+  const page = extractPageContext({
+    url: "https://example.org/blog/note/",
+    title: "연합학습 실험",
+    main: {
+      tag: "main",
+      children: [
+        { tag: "p", children: [
+          element("strong", "학습량을 어떻게 맞출지"), { text: "가 중요했다." },
+          { tag: "br" }, { text: "이후 " }, element("code", "Flower"), { text: "로 실험했다." },
+        ] },
+        { tag: "table", children: [
+          { tag: "tr", children: [element("th", "배치 크기"), element("td", "샘플 1개")] },
+        ] },
+      ],
+    },
+  });
+  assert.deepEqual(page.blocks.map(({ text }) => text), [
+    "학습량을 어떻게 맞출지가 중요했다. 이후 Flower로 실험했다.",
+    "배치 크기 샘플 1개",
+  ]);
+});
+
 test("an article question gets its evidence and link from the displayed document", () => {
   const question = "이 글에서 토크나이저가 왜 문제였어?";
   const result = answerFromPage(question, article, {

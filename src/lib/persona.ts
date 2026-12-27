@@ -32,7 +32,7 @@ export function withProjectArchive(records: PersonaRecord[], projects: ArchivePr
     const sources = [archive, ...entry.sources];
     if (project.href && !sources.some((source) => source.href === project.href))
       sources.push({ label: "프로젝트 원문", href: project.href, detail: project.title });
-    const details = curated ? entry.details : project.techStack.length ? [`공개된 기술은 ${project.techStack.join(", ")}예요.`] : [];
+    const details = curated ? entry.details : project.techStack.length ? [`사용 기술 · ${project.techStack.join(", ")}`] : [];
     byId.set(entry.id, { ...entry, projectDate: { day: project.date, updated: project.updated }, details, sources });
   }
   return [...byId.values()];
@@ -293,7 +293,7 @@ export function answerFromRecords(
     return base(
       [],
       [
-        "저는 정진용의 CV를 바탕으로 대화하는 AI 챗봇이에요. 진용의 공부와 연구, 프로젝트를 소개해 드릴게요.",
+        "저는 정진용의 사이트 안내 챗봇이에요. 공개된 이력과 글에서 답을 찾아 드려요.",
       ],
       starters,
       false,
@@ -306,7 +306,7 @@ export function answerFromRecords(
   )
     return base(
       [],
-      ["그 내용은 제 CV에 공개되어 있지 않아요."],
+      ["공개 이력에는 그 내용이 없어요."],
       starters,
       false,
       "private",
@@ -319,7 +319,7 @@ export function answerFromRecords(
     return base(
       [],
       [
-        "그 수치를 특정하려면 어떤 자료인지 알아야 해요. 관련 연구나 글을 짚어 주실래요?",
+        "어떤 연구나 글에 나온 수치인지 알려 주실래요?",
       ],
       starters,
       false,
@@ -349,10 +349,10 @@ export function answerFromRecords(
       const target = year ? Number(year) : years[Number(term[1]) - 1];
       const found = terms.find((item) => item.year === target && item.semester === Number(term[2]));
       return found
-        ? reply(`${found.year}년 ${found.semester}학기 전체 평점은 ${scale}점 만점에 ${found.value.toFixed(2)}점입니다.`)
+        ? reply(`${found.year}년 ${found.semester}학기 전체 평점은 ${scale}점 만점에 ${found.value.toFixed(2)}점이에요.`)
         : reply("해당 학기 평점은 공개 기록에 없어요.", false);
     }
-    if (/학기(?!별)/.test(query)) return reply("공개된 연도와 학기를 함께 알려 주세요.", false);
+    if (/학기(?!별)/.test(query)) return reply("연도나 학년을 학기와 함께 알려 주세요.", false);
     if (/학기별|자세히/.test(query) || year) {
       const rows = grades.details.filter((row) => !year || row.startsWith(year));
       return rows.length ? reply(rows.join("\n")) : reply("해당 연도 평점은 공개 기록에 없어요.", false);
@@ -361,8 +361,8 @@ export function answerFromRecords(
   }
   const interviewSuggestions = [
     "System 1 연구에서 맡은 역할은?",
-    "개인건강데이터 연구를 소개해 줘",
-    "ResNet 교육자료를 보고 싶어",
+    "개인 건강 데이터 연구를 소개해 줘",
+    "ResNet 실습 교재를 보고 싶어",
   ];
   const reprise = !preferredRecordId && (repriseIntent(question) || (isReplyComplaint(question) && "explain"));
   const ordinal = paperOrdinal(query);
@@ -376,7 +376,7 @@ export function answerFromRecords(
       ? [reprise === "contribution" || roleQuestion.test(question)
           ? `「${previous.title}」에서는 ${describePaperRole(previous)} ${paper.explanation}`
           : `「${previous.title}」 얘기예요. ${paper.explanation}`]
-      : [previous.summary, ...(previous.role ? [`제 역할은 ${previous.role}였어요.`] : previous.details.slice(0, 1))];
+      : [previous.summary, ...(previous.role ? [`맡은 역할 · ${previous.role}`] : previous.details.slice(0, 1))];
     return base([previous], paragraphs, ["그 기록의 출처를 보고 싶어"]);
   }
   const interviewIds = preferredRecordId
@@ -411,12 +411,12 @@ export function answerFromRecords(
       .sort((a, b) => b.projectDate!.day.localeCompare(a.projectDate!.day))[0];
     if (work) {
       const date = work.projectDate!;
-      const when = date.updated ? `공개 저장소의 최근 업데이트 날짜는 ${date.day}입니다.` : `프로젝트 기록 날짜는 ${date.day}입니다.`;
-      return base([work], [`최근 공개 프로젝트는 「${work.title}」예요. ${work.summary}`, when],
+      const when = date.updated ? `저장소의 최근 업데이트 · ${date.day}` : `프로젝트 기록일 · ${date.day}`;
+      return base([work], [`최근 프로젝트 · ${work.title}`, work.summary, when],
         ["좀 더 자세히 알려 줘", "그 프로젝트의 소스 링크는?"]);
     }
     const representative = records.find((record) => record.project);
-    if (representative) return base([representative], [`공개 CV에 있는 프로젝트 중 하나는 「${representative.title}」예요. ${representative.summary}`, "작업 날짜는 CV에 따로 적혀 있지 않아요."], ["좀 더 자세히 알려 줘"]);
+    if (representative) return base([representative], [`대표 프로젝트 · ${representative.title}`, representative.summary, "공개 이력에는 작업 날짜가 없어요."], ["좀 더 자세히 알려 줘"]);
   }
   if (!preferredRecordId && !precise.length && asksForPapers(query)) {
     const papers = records.filter((item) => item.publication)
@@ -479,7 +479,7 @@ export function answerFromRecords(
     return base(
       [],
       [
-        "공개 CV와 현재 페이지에서 이 질문에 답할 근거를 찾지 못했어요. 연구나 프로젝트 이름을 알려 주시면 해당 기록을 확인할게요.",
+        "이력과 현재 페이지에서 답을 찾지 못했어요. 연구나 프로젝트 이름을 알려 주실래요?",
       ],
       starters,
       false,
@@ -494,7 +494,7 @@ export function answerFromRecords(
       selected,
       selected.map(
         (record) =>
-          `${record.title}의 연구 시작·종료 시점이나 제 참여 기간은 공개 기록에 나와 있지 않아요. 논문 표기 연도는 ${record.publication!.year}년이고, 게재·발행 상태는 ${record.publication!.status}입니다.`,
+          `「${record.title}」의 연구 기간과 참여 기간은 공개 기록에 없어요.\n논문 표기 연도 · ${record.publication!.year}년\n게재 상태 · ${record.publication!.status}`,
       ),
       ["그 연구에서 맡은 역할은?", "그 기록의 출처를 보고 싶어"],
       false,
@@ -502,31 +502,31 @@ export function answerFromRecords(
   }
   const paragraphs = selected.flatMap((record) => {
     if (record.id === "community" && (dateQuestion.test(question) || /임기/.test(question))) {
-      const activity = `A.ing 전체 활동 기간은 ${record.period}입니다.`;
+      const activity = `A.ing 전체 활동 기간 · ${record.period}`;
       return [/부회장|임기/.test(question)
-        ? `${activity} 부회장 임기는 따로 공개하지 않았어요.`
+        ? `${activity}\n부회장 임기는 따로 공개하지 않았어요.`
         : activity];
     }
     if (record.id === "community" && roleQuestion.test(question)) return [record.summary];
     if (roleQuestion.test(question))
       return [
         record.role
-          ? `${record.title}에서 제 역할은 ${record.role}입니다.`
-          : `${record.summary} 공개 기록에는 이보다 구체적인 개인 역할이 구분되어 있지 않아 추가로 단정하지 않을게요.`,
+          ? `${record.title} · ${record.role}`
+          : `${record.summary}\n세부 업무 분담은 공개 기록에 없어요.`,
       ];
     if (dateQuestion.test(question))
       return [
         record.publication
-          ? `${record.title}의 논문 표기 연도는 ${record.publication.year}년이고, 게재·발행 상태는 ${record.publication.status}입니다. 연구 수행 기간을 뜻하는 날짜는 아니에요.`
+          ? `「${record.title}」에 표기된 연도는 ${record.publication.year}년이에요. 연구 기간은 따로 공개되지 않았어요.\n게재 상태 · ${record.publication.status}`
           : record.period
-            ? `${record.title}의 공개된 시점·기간은 ${record.period}입니다.`
+            ? `${record.title} · ${record.period}`
             : record.id === "awards"
               ? record.details.join("\n")
-              : `${record.title}의 정확한 시작·완료 날짜는 이 기록에 따로 나와 있지 않아요.`,
+              : `「${record.title}」의 시작일과 종료일은 공개 기록에 없어요.`,
       ];
     if (sourceQuestion.test(question))
       return [
-        `${record.title}은 아래 기록에서 확인할 수 있어요. 제 역할과 공개된 상태도 함께 표시해 두었습니다.`,
+        `아래 출처에서 「${record.title}」 관련 기록을 확인할 수 있어요.`,
       ];
     if (detailQuestion.test(question))
       return record.project && record.details.length
@@ -550,7 +550,7 @@ export function answerFromRecords(
           "직접 만든 프로젝트는?",
         ]
       : [
-          subject.role ? "그 일에서 맡은 역할은?" : "좀 더 자세히 알려 줘",
+          subject.role ? "그때 어떤 역할을 맡았어?" : "좀 더 자세히 알려 줘",
           "그 기록의 출처를 보고 싶어",
           subject.id === "contact"
             ? "자기소개부터 들려줘"

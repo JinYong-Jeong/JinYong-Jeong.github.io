@@ -34,7 +34,7 @@ const { title, description, category, date, updated, tags, paper } = post.data;
         <a href={getCategoryUrl(category)}>{site.categories[category].label}</a>
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
         {updated && <time datetime={updated.toISOString()}>수정 {formatDate(updated)}</time>}
-        <span>{estimateReadingMinutes(post.body)}분 읽기</span>
+        <span>{estimateReadingMinutes(post.body)}분 소요</span>
         {tags.map((tag) => <a href={getTagUrl(tag)}>#{tag}</a>)}
       </div>
       {paper && (

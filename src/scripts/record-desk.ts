@@ -64,7 +64,7 @@ function mountRecordDesks() {
         if (moveFocus)
           pages[index].querySelector("h3")?.focus({ preventScroll: true });
         if (announce)
-          status.textContent = `${index + 1} / ${pages.length}. ${pages[index].dataset.category}`;
+          status.textContent = `총 ${pages.length}장 중 ${index + 1}장, ${pages[index].dataset.category}`;
       }
 
       function alignOpenBook(fromOutside: boolean) {
@@ -108,7 +108,7 @@ function mountRecordDesks() {
         // The decorative back of the cover is not a second focusable surface.
         coverFront.inert = true;
         coverFront.setAttribute("aria-hidden", "true");
-        hint.textContent = "페이지를 잡아 좌우로 넘겨보세요.";
+        hint.textContent = "책장을 잡고 좌우로 넘겨 보세요.";
 
         alignOpenBook(fromOutside);
         window.clearTimeout(focusTimer);
@@ -118,7 +118,7 @@ function mountRecordDesks() {
             pages[index]
               .querySelector<HTMLElement>("h3")
               ?.focus({ preventScroll: true });
-            status.textContent = `공부 노트를 펼쳤습니다. ${index + 1} / ${pages.length}. ${pages[index].dataset.category}`;
+            status.textContent = `공부 노트를 펼쳤어요. 총 ${pages.length}장 중 ${index + 1}장, ${pages[index].dataset.category}`;
           },
           motion.matches ? 0 : 710,
         );
@@ -141,7 +141,7 @@ function mountRecordDesks() {
         spread.inert = true;
         spread.setAttribute("aria-hidden", "true");
         hint.textContent = closedHint;
-        status.textContent = "공부 노트를 덮었습니다.";
+        status.textContent = "공부 노트를 덮었어요.";
 
         const externalOpener =
           opener?.isConnected && !coverFront.contains(opener) ? opener : null;

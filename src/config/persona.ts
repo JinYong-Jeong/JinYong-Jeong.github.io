@@ -39,16 +39,16 @@ const latestTerm = gpa.terms.at(-1)!;
 export const personaRecords: PersonaRecord[] = [
   {
     id: "interview-fit",
-    title: "함께 일할 때 기여할 수 있는 일",
+    title: "팀에 기여할 수 있는 부분",
     aliases: [],
     summary:
-      "AI 모델을 에이전트가 실제로 쓸 수 있는 도구로 만드는 일에 기여할 수 있어요. 제1저자로 참여한 개인건강데이터 연구에서는 다섯 가지 건강 예측 모델을 에이전트에 연결했습니다. 예측값만 보여 주지 않고 사용자의 상황에 맞춰 그 결과를 설명하도록 구현했어요.",
+      "AI 에이전트가 연구용 모델을 도구로 활용할 수 있게 만들어요. 제1저자로 참여한 개인 건강 데이터 연구에서는 건강 예측 모델 다섯 개를 에이전트에 연결하고, 사용자의 상황에 맞게 예측 결과를 설명하도록 했어요.",
     details: [
-      "FedOps 1.3에서는 팀원들과 모델을 공유하고 에이전트의 도구로 연결하는 플랫폼을 개발했어요. 연구한 모델을 다른 사람이 꺼내 쓸 수 있게 만드는 일이라면 이 두 경험을 살릴 수 있습니다.",
+      "FedOps 1.3에서는 다른 개발자도 모델을 공유하고 에이전트에 연결할 수 있도록 팀원들과 플랫폼을 개발했어요.",
     ],
     sources: [
       cvSource(
-        "개인건강데이터 AI 에이전트 연구",
+        "개인 건강 데이터와 AI 에이전트 연구",
         "health-agent",
         "제1저자 · 건강 예측 모델 다섯 가지",
       ),
@@ -61,12 +61,12 @@ export const personaRecords: PersonaRecord[] = [
   },
   {
     id: "interview-strength",
-    title: "경험으로 보여 드릴 수 있는 강점",
+    title: "연구와 프로젝트에서 드러난 강점",
     aliases: [],
     summary:
-      "제 강점은 아이디어를 직접 구현하고 실제 기기에서 확인하는 데 있어요. System 1 연구에서는 생성 모델의 가중치를 그대로 두고 작은 판단 모델을 학습시키는 방법을 실험했습니다. 그 판단 모델이 Galaxy S24 Ultra에서도 학습되는지 확인했어요.",
+      "아이디어를 코드로 옮기고 실제 기기에서 검증하는 게 제 강점이에요. System 1 연구에서는 생성 모델을 고정한 채 작은 판단 모델만 학습하는 방법을 실험했어요. Galaxy S24 Ultra에서도 판단 모델을 학습할 수 있다는 걸 확인했어요.",
     details: [
-      "배운 내용을 다른 사람이 따라 해 볼 수 있게 풀어 쓰기도 해요. A.ing 동료들과 만든 ResNet 교육자료에는 잔차 연결을 PyTorch로 구현하고 CIFAR-10으로 결과를 비교하는 실습이 담겨 있습니다.",
+      "배운 내용을 다른 사람도 따라 해 볼 수 있게 풀어 쓰는 편이에요. A.ing 동료들과 만든 ResNet 교재에는 잔차 연결을 PyTorch로 구현하고 CIFAR-10 이미지 분류 결과를 비교하는 실습을 담았어요.",
     ],
     sources: [
       cvSource(
@@ -75,7 +75,7 @@ export const personaRecords: PersonaRecord[] = [
         "제1저자 · Galaxy S24 Ultra 검증",
       ),
       cvSource(
-        "A.ing ResNet 교육자료",
+        "A.ing ResNet 실습 교재",
         "aing",
         "논문 가이드와 PyTorch 실습 공동 제작",
       ),
@@ -123,10 +123,10 @@ export const personaRecords: PersonaRecord[] = [
       "what are you working on",
       "tell me about yourself",
     ],
-    summary: `저는 정진용입니다. ${cv.intro}`,
+    summary: `저는 정진용이에요. ${cv.intro}`,
     details: [
       cv.description,
-      "연구와 개발 이력, 프로젝트에서 배운 내용을 이 웹사이트에 기록합니다.",
+      "연구와 프로젝트에서 배운 내용을 이 사이트에 기록해요.",
     ],
     role: cv.experience[0].role,
     sources: [
@@ -137,7 +137,7 @@ export const personaRecords: PersonaRecord[] = [
     id: "military",
     title: "군 복무",
     aliases: [],
-    summary: `${cv.military.unit}에서 복무했습니다. 특기는 ${cv.military.specialty}였고, ${cv.military.assignment}에서 근무했습니다. 복무 기간은 ${cv.military.period}입니다.`,
+    summary: `${cv.military.unit}에서 복무했어요. 특기는 ${cv.military.specialty}였고 ${cv.military.assignment}에서 근무했어요. (${cv.military.period})`,
     period: cv.military.period,
     details: [],
     sources: [cvSource("CV · 군 복무", "military", cv.military.period)],
@@ -157,7 +157,7 @@ export const personaRecords: PersonaRecord[] = [
       "university",
       "gachon",
     ],
-    summary: `저는 ${cv.education.school}에서 ${cv.education.degree} 중입니다. 공개된 학업 기간은 ${cv.education.period}입니다.`,
+    summary: `가천대학교에서 컴퓨터공학을 전공하고 있어요.\n${cv.education.degree} · ${cv.education.period}`,
     details: [cv.education.note],
     period: cv.education.period,
     sources: [cvSource("CV · 학력", "education", cv.education.period)],
@@ -167,7 +167,7 @@ export const personaRecords: PersonaRecord[] = [
     title: "학기별 평점",
     aliases: [],
     gpa,
-    summary: `${latestTerm.year}년 ${latestTerm.semester}학기까지 학점 계산기 기준으로 전체 누적 평점은 ${gpa.cumulative.toFixed(2)}점, 전공 누적 평점은 ${gpa.major.toFixed(2)}점입니다. 두 평점 모두 ${gpa.scale}점 만점입니다.`,
+    summary: `${latestTerm.year}년 ${latestTerm.semester}학기까지 학점 계산기로 집계한 전체 누적 평점은 ${gpa.cumulative.toFixed(2)}점, 전공 누적 평점은 ${gpa.major.toFixed(2)}점이에요. 둘 다 ${gpa.scale}점 만점이에요.`,
     details: gpa.terms.map(({ year, semester, value }) => `${year}년 ${semester}학기 · ${value.toFixed(2)}점`),
     sources: [cvSource("학기별 평점 그래프", "gpa", "전체·전공 누적 평점과 학기별 전체 평점")],
   },
@@ -197,7 +197,7 @@ export const personaRecords: PersonaRecord[] = [
               "society",
             ],
       summary: index === 0
-        ? `저는 ${item.organization}에서 ${item.role}으로 활동하고 있습니다. ${item.summary}`
+        ? `가천대학교 ${item.organization}에서 ${item.role}으로 활동하고 있어요. ${item.summary}`
         : item.summary,
       details: item.details,
       role: item.role,
@@ -214,7 +214,7 @@ export const personaRecords: PersonaRecord[] = [
   ),
   {
     id: "research",
-    title: "연구 관심과 논문",
+    title: "관심 연구 분야와 논문",
     aliases: [
       "연구",
       "논문",
@@ -229,7 +229,7 @@ export const personaRecords: PersonaRecord[] = [
       "agent",
       "온디바이스",
     ],
-    summary: `저는 ${cv.description.replace(/합니다\.$/, "하고 있습니다.")}`,
+    summary: cv.description,
     details: cv.publications.map(
       (paper) =>
         `${paper.korean} — ${paper.role}, ${paper.year}, ${paper.status}.`,
@@ -287,19 +287,19 @@ export const personaRecords: PersonaRecord[] = [
       ],
       summary: paper.description,
       details: [
-        `제 역할은 ${paper.role}입니다.`,
-        `${paper.venue} · ${paper.year} · ${paper.status}.`,
-        ...(paper.award ? [`이 연구로 ${paper.award}을 받았습니다.`] : []),
+        `참여 역할 · ${paper.role}`,
+        `${paper.venue} · ${paper.year} · ${paper.status}`,
+        ...(paper.award ? [`이 연구로 ${paper.award}을 받았어요.`] : []),
       ],
       role: paper.role,
       publication: {
         year: String(paper.year),
         status: paper.status,
         explanation: ({
-          "system-1": "큰 언어 모델의 가중치는 그대로 두고, 답변을 유도하는 작은 판단 모델만 학습시켰어요. 그 작은 모델을 갤럭시 S24 울트라에서도 학습시킬 수 있는지 확인한 연구예요.",
+          "system-1": "큰 언어 모델의 가중치는 고정하고 글의 방향을 정하는 작은 판단 모델만 학습했어요. Galaxy S24 Ultra에서도 이 판단 모델을 학습할 수 있다는 걸 확인했어요.",
           "gpu-scheduling": "학습 중에 기관 업무가 들어오면 GPU를 먼저 쓰게 하고, 그 업무가 끝나면 멈췄던 학습을 이어가는 방법을 연구했어요.",
-          "inference-caching": "여러 AI 모델 중 하나만 바뀌었을 때 모든 분석을 처음부터 다시 돌릴 필요가 있는지 살펴봤어요. 그대로 쓸 수 있는 이전 결과는 재사용했어요.",
-          "cumulative-token-alignment": "여러 기기가 함께 언어 모델을 학습할 때, 통신 횟수가 달라도 읽는 데이터의 총량은 같게 맞춰서 결과를 비교했어요.",
+          "inference-caching": "병리 이미지 분석에 쓰는 여러 모델 중 일부만 바뀌면 모델 버전과 입력 이미지가 그대로인 부분은 이전 분석 결과를 다시 쓰도록 했어요.",
+          "cumulative-token-alignment": "여러 기기가 함께 언어 모델을 학습할 때 통신 횟수가 달라도 학습에 쓰는 전체 토큰 수는 같게 맞춰서 결과를 비교했어요.",
           "health-agent": "웨어러블에서 모은 건강 데이터를 각 기기에 두고, AI 에이전트가 다섯 가지 건강 예측 모델을 사용해 결과를 설명하도록 했어요.",
         } as Record<string, string>)[paper.id] ?? paper.description,
       },
@@ -330,6 +330,7 @@ export const personaRecords: PersonaRecord[] = [
             "주니어 스터디",
             "교육자료",
             "교육 자료",
+            "실습 교재",
             "CIFAR-10",
             "residual network",
           ],
@@ -348,20 +349,20 @@ export const personaRecords: PersonaRecord[] = [
       ],
       summary:
         work.id === "portfolio"
-          ? "공부 노트의 책장을 넘기며 학부에서 배운 내용이 연구와 교재, 대화 모델로 이어진 과정을 볼 수 있어요."
+          ? "공부 노트의 책장을 넘기며 제 연구와 프로젝트를 살펴볼 수 있어요. 사이트 안내에서 AI를 켜면 1.7B 모델이 공개 자료를 요약해요. ‘진용과 대화’에서는 제 말투를 학습한 4B 모델과 일상 대화를 나눌 수 있어요."
           : work.id === "fedops"
             ? "연합학습으로 만든 모델을 AI 에이전트의 도구로 연결하는 FedOps 1.3 개발에 참여했어요."
-            : "A.ing에서 동료들과 ResNet 교육자료를 만들었어요. PyTorch로 잔차 블록을 구현하고 CIFAR-10으로 분류 결과를 비교하는 실습이에요.",
+            : "A.ing 동료들과 ResNet 실습 교재를 만들었어요. PyTorch로 잔차 블록을 구현하고 CIFAR-10 이미지 분류 결과를 비교하는 실습을 담았어요.",
       details: [
         ...(work.id === "portfolio"
           ? [
-              "방문자가 책장에서 연구나 프로젝트를 고른 뒤, 대화창에 제 역할을 물으면 해당 기록의 근거 링크를 함께 볼 수 있어요.",
-              "사이트 안내는 공개 기록과 기본 1.7B 모델을 쓰고, 일상 대화는 제 말투를 학습한 4B 모델을 Chrome에서 WebGPU로 실행해요.",
+              "공부 노트에서 연구나 프로젝트를 골라 제 역할을 물어보면 답변과 함께 근거 링크를 볼 수 있어요.",
+              "사이트 안내는 AI를 켜기 전에도 공개 기록으로 답해요. 일상 대화에 쓰는 4B 모델은 Chrome에서 WebGPU로 실행해요.",
             ]
           : work.id === "fedops"
             ? ["팀에서 만든 모델은 Registry에 공유하고, Agent Studio에서는 그 모델을 에이전트의 도구로 연결해 서비스에 쓸 수 있어요."]
             : ["스터디에서는 빈칸이 있는 노트북에 PyTorch 코드를 채워 ResNet을 구현하고, CIFAR-10 이미지 분류 실험 결과를 비교해요."]),
-        `공개된 기술·분류는 ${work.tags.join(", ")}입니다.`,
+        `관련 기술 · ${work.tags.join(", ")}`,
         work.subtitle,
       ],
       sources: [
@@ -384,10 +385,10 @@ export const personaRecords: PersonaRecord[] = [
       "work",
       "engineering",
     ],
-    summary: `제가 참여한 작업에는 ${cv.work.map((item) => item.title).join(", ")}가 있습니다. A.ing에서는 동료들과 ResNet 논문 가이드와 PyTorch 실습 자료를 만들었습니다.`,
-    details: cv.work.map((item) => `${item.title}: ${item.description}`),
+    summary: `제가 참여한 프로젝트는 ${cv.work.map((item) => item.title).join(", ")} 등이에요. A.ing에서는 동료들과 ResNet 논문 해설과 PyTorch 실습 자료를 만들었어요.`,
+    details: cv.work.map((item) => `${item.title} · ${item.description}`),
     sources: [
-      cvSource("CV · 선택한 작업", "work", "프로젝트와 소스 링크"),
+      cvSource("CV · 대표 프로젝트", "work", "프로젝트와 소스 링크"),
       {
         label: "프로젝트 아카이브",
         href: "/projects/",
@@ -408,7 +409,7 @@ export const personaRecords: PersonaRecord[] = [
       "recognition",
       "성과",
     ],
-    summary: `제 공개 수상 기록에는 ${[...new Set(cv.awards.map((item) => item.title))].join(", ")}이 있습니다.`,
+    summary: `수상 내역 · ${[...new Set(cv.awards.map((item) => item.title))].join(", ")}`,
     details: cv.awards.map(
       (item) =>
         `${item.date === "—" ? "수상일 미기재" : item.date} · ${item.title} · ${item.organization}. ${item.detail}`,
@@ -433,16 +434,16 @@ export const personaRecords: PersonaRecord[] = [
       "stack",
       "tool",
     ],
-    summary: `사이트에 공개한 기술 스택은 ${site.techStack.join(", ")}입니다.`,
+    summary: `연구와 개발에 ${site.techStack.join(", ")} 등을 사용해요.`,
     details: [
-      "어느 도구를 어느 정도로 사용하는지는 목록만으로 판단하기보다 실제 연구와 프로젝트 기록을 함께 봐 주세요.",
+      "예를 들어 A.ing의 ResNet 교재에서는 PyTorch로 잔차 블록을 구현하는 실습을 다뤘어요.",
     ],
     sources: [
-      cvSource("CV · 실제 작업", "work", "도구가 쓰인 작업의 맥락"),
+      cvSource("CV · 대표 프로젝트", "work", "프로젝트별 기술과 활용 사례"),
       {
         label: "GitHub",
         href: "https://github.com/JinYong-Jeong",
-        detail: "공개 소스코드",
+        detail: "공개 소스 코드",
       },
     ],
   },
@@ -460,9 +461,9 @@ export const personaRecords: PersonaRecord[] = [
       "post",
     ],
     summary:
-      "저는 논문과 구현, 실험에서 배운 내용을 글로 기록합니다. 연구 이력과 함께 실제로 무엇을 시도했는지는 Writing에서 살펴볼 수 있어요.",
+      "논문을 읽고 코드를 구현하면서 배운 점과 실험 결과를 Writing에 기록해요.",
     details: Object.values(site.categories).map(
-      (category) => `${category.label}: ${category.description}`,
+      (category) => `${category.label} · ${category.description}`,
     ),
     sources: [
       {
@@ -489,9 +490,9 @@ export const personaRecords: PersonaRecord[] = [
       "linkedin",
       "채용",
     ],
-    summary: `저에게 직접 연락하려면 ${cv.email}로 메일을 보내 주세요. 협업 가능 여부나 공개하지 않은 이야기는 제가 직접 답하는 것이 정확합니다.`,
+    summary: `협업이나 연구 관련 문의는 ${cv.email}로 보내 주세요.`,
     details: [
-      "GitHub와 LinkedIn에서도 제 공개 작업과 프로필을 확인할 수 있습니다.",
+      "GitHub에서는 코드를, LinkedIn에서는 연구와 활동 이력을 볼 수 있어요.",
     ],
     sources: [
       {

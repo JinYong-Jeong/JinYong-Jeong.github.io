@@ -244,6 +244,8 @@
   scroll-margin-top: calc(var(--header-height) + 1.5rem);
   text-wrap: pretty;
 }
+/* Keep links to former heading IDs clear of the sticky header. */
+.article-columns .prose-blog :where(h1, h2, h3) > span[id]:empty { scroll-margin-top: inherit; }
 .article-columns .prose-blog h1 {
   margin-block: var(--space-16) var(--space-6);
   font: 650 clamp(1.5rem, 2.45vw, 2.1rem)/1.35 var(--font-sans);

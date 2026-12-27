@@ -172,7 +172,7 @@ function mountCV() {
         const status = document.querySelector("[data-copy-status]");
         try {
           await navigator.clipboard.writeText(copy.dataset.copyEmail ?? "");
-          if (status) status.textContent = "이메일 주소를 복사했습니다.";
+          if (status) status.textContent = "이메일 주소를 복사했어요.";
         } catch {
           if (status) status.textContent = "주소를 선택해 직접 복사해 주세요.";
         }

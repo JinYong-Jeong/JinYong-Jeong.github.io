@@ -22,7 +22,7 @@ const posts = (await getPublishedPosts()).filter((post) =>
 );
 const title = category ? site.categories[category].label : tag ? `#${tag}` : "Writing";
 const description = category ? site.categories[category].description :
-  tag ? `#${tag} 관련 글` : "정진용의 연구 노트. LLM과 연합학습 논문을 읽고 직접 구현한 실험 기록";
+  tag ? `#${tag} 관련 글` : "정진용의 연구 노트 · LLM과 연합학습 논문을 바탕으로 직접 진행한 실험 기록";
 ---
 
 <Archive title={title} description={description} scope="blog" count={posts.length}>
@@ -48,7 +48,7 @@ const description = category ? site.categories[category].description :
           {site.categories[post.data.category].label}
         </a>
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-        <span>{estimateReadingMinutes(post.body)}분 읽기</span>
+        <span>{estimateReadingMinutes(post.body)}분 소요</span>
         {post.data.draft && <span>미리보기</span>}
       </div>
       <div class="archive-entry-body">

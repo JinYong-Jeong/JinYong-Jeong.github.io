@@ -209,7 +209,7 @@ async function loadGitHubProjects(): Promise<Project[]> {
           selection.descriptions[repository.full_name]?.trim() ||
           selection.descriptions[repository.name]?.trim() ||
           repository.description?.trim() ||
-          `${title} GitHub 저장소입니다.`,
+          `${title} GitHub 저장소`,
         date: new Date(repository.pushed_at),
         status: repository.archived
           ? "archived"

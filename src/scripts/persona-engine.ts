@@ -42,7 +42,7 @@ export class PersonaBrowserEngine {
   }
 
   setLocalFiles(files: FileList | File[]) {
-    if (this.mode !== "persona" || this.ready || this.loading) throw new Error("먼저 사용 중인 모델을 종료해 주세요.");
+    if (this.mode !== "persona" || this.ready || this.loading) throw new Error("사용 중인 모델을 먼저 종료해 주세요.");
     this.selected = orderedPersonaFiles(files);
   }
 
@@ -115,7 +115,7 @@ export class PersonaBrowserEngine {
       if (!window.isSecureContext || !("Suspending" in WebAssembly) || !(await gpu?.requestAdapter())) {
         if (!signal.aborted) {
           this.selected = undefined;
-          this.onChange({ state: "unsupported", detail: "WebGPU를 지원하는 최신 Chrome이 필요해요." });
+          this.onChange({ state: "unsupported", detail: "WebGPU를 지원하는 최신 버전의 Chrome에서 다시 시도해 주세요." });
         }
         return;
       }
@@ -150,11 +150,11 @@ export class PersonaBrowserEngine {
       if (runtime) await runtime.exit().catch(() => {});
       if (!signal.aborted) {
         this.selected = undefined;
-        if (!runtime) failure = "모델을 불러오지 못했어요. 연결과 파일을 확인해 주세요.";
+        if (!runtime) failure = "인터넷 연결이나 선택한 모델 파일을 확인한 뒤 다시 시도해 주세요.";
         if (err instanceof Error && (err.name === "QuotaExceededError" || err.message === "STORAGE_UNAVAILABLE"))
-          failure = "모델을 임시로 저장할 공간이 필요해요. 여유 공간을 확인하거나 GGUF 파일을 직접 선택해 주세요.";
+          failure = "모델을 임시로 저장할 수 없어요. 저장 공간을 확인하거나 GGUF 파일을 직접 선택해 주세요.";
         if (err instanceof Error && err.message === "MODEL_BUSY")
-          failure = "다른 탭에서 4B 모델을 준비하고 있어요. 완료되면 다시 시도해 주세요.";
+          failure = "다른 탭에서 4B 모델을 준비하고 있어요. 준비가 끝나면 다시 시도해 주세요.";
         console.warn("Model initialization failed", err);
         this.onChange({ state: "error", detail: failure });
       }
@@ -172,7 +172,7 @@ export class PersonaBrowserEngine {
     this.selected = undefined;
     this.loading = null;
     if (previous) void previous.exit().catch(() => {});
-    this.onChange({ state: "idle", detail: "모델 메모리를 해제했어요." });
+    this.onChange({ state: "idle", detail: "모델이 사용하던 메모리를 해제했어요." });
   }
 
   async generate(messages: Message[], signal: AbortSignal, onText: (text: string) => void, grammar?: string):

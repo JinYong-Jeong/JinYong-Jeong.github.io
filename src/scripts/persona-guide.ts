@@ -112,18 +112,18 @@ function initPersona(panel: HTMLElement) {
         : (failed ? "다시 시도" : "AI 켜기") + " · " + model.size;
     mode.dataset.state = snapshot.state;
     modeLabel.textContent = loading
-      ? (snapshot.phase === "initializing" ? "모델 시작 중" : "모델 준비 중") +
+      ? (snapshot.phase === "initializing" ? "모델 불러오는 중" : "모델 준비 중") +
         (progress === undefined ? "" : " · " + Math.floor(progress * 100) + "%")
       : ready ? model.label + " · 사용 중"
         : needsFiles ? model.label + " · " + model.size
           : standalone
-            ? browserEngine.local ? "이 기기의 모델 · " + model.size : "첫 답변 전 " + model.size + " 다운로드"
+            ? browserEngine.local ? "이 기기의 모델 · " + model.size : "첫 AI 답변 전 " + model.size + " 다운로드"
             : model.label;
     loadProgress.hidden = !loading;
     if (progress === undefined) loadProgress.removeAttribute("value");
     else loadProgress.value = progress;
     const detail = failed ? snapshot.detail
-      : needsFiles && !loading ? "진용의 4B 모델 파일 7개를 선택해 주세요. 파일은 이 기기에서만 열어요." : "";
+      : needsFiles && !loading ? "4B 모델 파일 7개를 모두 선택해 주세요. 이 기기에서만 읽어요." : "";
     loadDetail.hidden = !detail;
     if (loadDetail.textContent !== detail) loadDetail.textContent = detail;
     const announcement = ready ? model.label + " 준비 완료" : loading ? "모델을 준비하고 있어요." : detail;
@@ -185,7 +185,7 @@ function initPersona(panel: HTMLElement) {
   unloadButton.addEventListener("click", () => {
     cancelGeneration(false);
     browserEngine.dispose();
-    status.textContent = "모델 메모리를 해제했어요.";
+    status.textContent = "모델이 사용하던 메모리를 해제했어요.";
   });
 
   function resizeInput() {
@@ -243,7 +243,7 @@ function initPersona(panel: HTMLElement) {
     if (!sources.length) return;
     const group = document.createElement("nav");
     group.className = "persona-sources";
-    group.setAttribute("aria-label", "이 답변의 공개 근거");
+    group.setAttribute("aria-label", "답변 출처");
     for (const source of sources) {
       const link = document.createElement("a");
       link.className = "persona-source";
@@ -386,12 +386,12 @@ function initPersona(panel: HTMLElement) {
       if (signal.reason === "cancelled" || currentRevision !== revision) return;
       if (answer) {
         showSiteReply(reply, answer);
-        status.textContent = "AI 응답이 지연돼 공개 기록을 표시했어요.";
+        status.textContent = "AI가 답하지 못해 공개 기록을 보여 드려요.";
       } else {
         reply.label.textContent = "안내";
         reply.paragraph.textContent = browserEngine.ready
           ? "답변을 마치지 못했어요. 다시 보내 주세요."
-          : "모델을 시작할 수 없어요. 아래 안내를 확인해 주세요.";
+          : "모델을 불러오지 못했어요. 아래 안내를 확인해 주세요.";
         if (!input.value) input.value = question;
         resizeInput();
       }

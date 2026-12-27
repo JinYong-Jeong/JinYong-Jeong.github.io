@@ -108,7 +108,7 @@ const work = [...cv.work].sort(
                       <p>{detail}</p>
                     ))}
                     <a class="cv-text-link" href={item.href}>
-                      활동 기록 <ArrowUpRight size={13} />
+                      {i === 0 ? "연구실 소개" : "실습 교재 보기"} <ArrowUpRight size={13} />
                     </a>
                   </div>
                 </details>
@@ -140,7 +140,7 @@ const work = [...cv.work].sort(
           <header class="cv-section-heading">
             <h2 id="work-title">Selected <em>work</em></h2>
             <a class="cv-text-link" href="/projects/"
-              >전체 보기 <ArrowRight size={14} /></a
+              >공개 프로젝트 <ArrowRight size={14} /></a
             >
           </header>
           <div class="work-files" data-files>
@@ -177,7 +177,7 @@ const work = [...cv.work].sort(
                         }
                         data-question={`${item.title}에서 어떤 작업을 했나요?`}
                       >
-                        작업에 대해 묻기 <MessageCircle size={14} />
+                        프로젝트 질문하기 <MessageCircle size={14} />
                       </button>
                     </>
                   </div>

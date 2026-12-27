@@ -2,9 +2,9 @@ import { makeGrounding, validatePersonaCompletion, type PersonaAnswer } from "./
 import { makePageGrounding, PAGE_REFERENCE_INSTRUCTIONS } from "./persona-page.ts";
 
 const routes = [
-  { match: /블로그|글\s*목록|포스팅|writing/i, label: "글 목록", href: "/blog/", detail: "글 목록에서 주제별로 글을 찾거나 검색할 수 있어요." },
-  { match: /프로젝트|저장소|projects/i, label: "프로젝트", href: "/projects/", detail: "프로젝트 목록에서 공개 작업을 검색할 수 있어요." },
-  { match: /일상\s*대화|진용(?:이)?[과랑]\s*(?:대화|채팅)|말투|4b|chat/i, label: "진용과 대화", href: "/chat/", detail: "‘진용과 대화’에서 진용의 말투를 학습한 AI와 대화할 수 있어요." },
+  { match: /블로그|글\s*목록|포스팅|writing/i, label: "글 목록", href: "/blog/", detail: "Writing에서 주제별로 글을 보거나 검색할 수 있어요." },
+  { match: /프로젝트|저장소|projects/i, label: "프로젝트", href: "/projects/", detail: "Projects에서 프로젝트 이름이나 기술 스택으로 검색할 수 있어요." },
+  { match: /일상\s*대화|진용(?:이)?[과랑]\s*(?:대화|채팅)|말투|4b|chat/i, label: "진용과 대화", href: "/chat/", detail: "‘진용과 대화’에서 진용의 말투를 학습한 AI에게 말을 걸어 보세요." },
   { match: /사이트|홈페이지|메인|이력서|포트폴리오|cv/i, label: "홈", href: "/", detail: "홈에서 정진용의 학력, 프로젝트, 논문과 활동을 볼 수 있어요." },
 ];
 
@@ -14,7 +14,7 @@ export function siteNavigationAnswer(question: string): PersonaAnswer | null {
   const route = routes.find(({ match }) => match.test(question));
   if (!route) return null;
   const { label, href, detail } = route;
-  const sources = [{ label, href, detail: "사이트 바로가기" }];
+  const sources = [{ label, href, detail: "사이트 바로 가기" }];
   const id = "nav:" + href;
   return {
     kind: "record", paragraphs: [detail], recordIds: [id], sources, suggestions: [],

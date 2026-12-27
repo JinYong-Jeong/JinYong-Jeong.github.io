@@ -10,7 +10,7 @@
       "name": "Jinyong Jeong",
       "subtitle": "Undergraduate Researcher · AI Engineer",
       "image": "https://avatars.githubusercontent.com/u/174023460?v=4",
-      "body": "논문에서 읽은 아이디어를 직접 코드로 옮기고, 예상과 달랐던 결과와 다음 실험에서 바꿀 조건까지 기록하는 학부연구생"
+      "body": "논문에서 읽은 아이디어를 코드로 옮기고, 예상과 달랐던 결과를 다음 실험의 출발점으로 삼는 학부연구생"
     },
     {
       "id": "focus-areas",
@@ -18,8 +18,8 @@
       "area": "main",
       "title": "관심 분야",
       "items": [
-        "Federated LLM fine-tuning",
-        "LLM evaluation automation",
+        "연합학습 기반 LLM 파인튜닝",
+        "LLM 평가 자동화",
         "PEFT/LoRA 실험 재현",
         "실험 로그와 결과 시각화"
       ]
@@ -35,18 +35,18 @@
       "id": "achievements",
       "type": "timeline",
       "area": "main",
-      "title": "실적",
+      "title": "연구 활동",
       "items": [
         {
-          "period": "2025.10 - Present",
+          "period": "2025.10 — Present",
           "title": "학부연구생",
-          "organization": "Gachon Cognitive Computing Lab",
+          "organization": "가천대학교 Cognitive Computing Lab",
           "note": "개인 건강 데이터를 보호하는 연합학습과 AI 에이전트 연구"
         },
         {
-          "period": "1저자",
+          "period": "제1저자",
           "title": "연합학습 기반 개인건강데이터 프라이버시 보호형 AI-Agent 시스템 연구",
-          "organization": "한국빅데이터학회(KCI)",
+          "organization": "한국빅데이터학회 · KCI",
           "note": "정진용, 송인서, 이강윤"
         }
       ]

@@ -82,9 +82,9 @@ export const cv = {
   role: "Undergraduate Researcher",
   affiliation: "Cognitive Computing Lab · Gachon University",
   intro:
-    "가천대학교에서 컴퓨터공학을 전공하며 LLM과 AI 에이전트를 연구합니다. 에이전트가 도구를 사용해 답을 찾는 과정을 직접 구현하고 검증합니다.",
+    "가천대학교에서 컴퓨터공학을 전공하고 있어요. 학부연구생으로 LLM과 AI 에이전트를 연구해요.",
   description:
-    "LLM이 외부 도구와 데이터를 활용하는 과정을 연구합니다. 개인건강데이터 연구에서는 예측 모델을 에이전트의 도구로 연결하고, 예측 결과를 사용자의 맥락에 맞게 설명하는 시스템을 구현했습니다.",
+    "LLM이 외부 도구와 데이터를 활용해 답을 찾는 과정을 연구해요. 예를 들어 건강 예측 모델을 AI 에이전트에 연결해 사용자의 상황에 맞게 예측 결과를 설명하도록 했어요.",
   email: "wjdwlsdyd5373@gmail.com",
   military: {
     period: "2023.01 — 2024.10",
@@ -117,11 +117,11 @@ export const cv = {
       period: "2025.10 — Present",
       organization: "Cognitive Computing Lab",
       role: "학부연구생",
-      summary: "연합학습, 개인건강데이터와 AI Agent 시스템 연구.",
+      summary: "연합학습으로 만든 건강 예측 모델을 AI 에이전트에 연결하는 연구를 해요.",
       details: [
-        "가천대학교 Cognitive Computing Lab에서 연합학습과 AI 에이전트 연구",
-        "건강 데이터는 각 기기에 두고, 함께 학습한 예측 모델을 에이전트의 도구로 연결",
-        "연합학습 모델 공유 플랫폼 FedOps 1.3 개발 참여",
+        "가천대학교에서 연합학습과 AI 에이전트 연구",
+        "건강 데이터를 각 기기에 둔 채 함께 학습한 예측 모델을 AI 에이전트에 연결",
+        "연합학습 모델을 공유하는 플랫폼 FedOps 1.3 개발 참여",
       ],
       href: "https://www.linkedin.com/company/cognitive-computing-lab/",
     },
@@ -129,9 +129,10 @@ export const cv = {
       period: "2025.02 — 2027.03",
       organization: "A.ing",
       role: "인공지능 학술동아리 · 부원 → 부회장",
-      summary: "가천대학교 인공지능 학술동아리 A.ing에서 부원으로 시작해 부회장을 맡았습니다.",
+      summary: "가천대학교 인공지능 학술동아리 A.ing에서 부원으로 시작해 부회장을 맡았어요.",
       details: [
-        "2026년 봄, 동료들과 ResNet 주니어 스터디 교재 공동 제작. 논문 읽기부터 잔차 블록 구현과 CIFAR-10 분류 실험까지",
+        "2026년 봄, A.ing 주니어 스터디를 위해 동료들과 ResNet 교재 공동 제작",
+        "논문 해설, 잔차 블록 구현, CIFAR-10 이미지 분류 실습으로 구성",
       ],
       href: "https://github.com/aing-gachon/26-Spring-ResNet-Study",
     },
@@ -148,7 +149,7 @@ export const cv = {
       venue: "한국데이터사이언스학회 추계종합학술대회",
       award: "우수논문상",
       description:
-        "생성 모델의 가중치는 고정한 채 작은 판단 모델만 학습해 응답을 유도하는 방법. 개인화 리뷰 생성으로 성능을 평가하고 Galaxy S24 Ultra에서 판단 모델의 학습 가능성 검증",
+        "생성 모델은 고정하고 작은 판단 모델만 학습하는 방식. 사용자 취향에 맞는 리뷰 생성 성능을 평가하고 Galaxy S24 Ultra에서 판단 모델의 학습 가능성 검증",
       href: "https://www.linkedin.com/in/jinyongjeong/details/publications/",
       linkLabel: "연구 소개",
     },
@@ -164,7 +165,7 @@ export const cv = {
       venue: "한국데이터사이언스학회 추계종합학술대회",
       award: "우수논문상",
       description:
-        "연합학습과 기관 업무가 GPU를 공유할 때 기관 업무를 우선하는 스케줄링. 메모리가 부족하면 학습 상태를 호스트 RAM으로 옮기고 업무가 끝난 뒤 학습 재개",
+        "연합학습과 기관 업무가 같은 GPU를 쓸 때 기관 업무에 우선권을 주는 방식. 메모리가 부족하면 학습 상태를 호스트 RAM에 옮겨 두고 업무가 끝나면 학습 재개",
       href: "https://www.linkedin.com/in/jinyongjeong/details/publications/",
       linkLabel: "연구 소개",
     },
@@ -181,7 +182,7 @@ export const cv = {
       venue: "한국데이터사이언스학회 추계종합학술대회",
       award: "",
       description:
-        "여러 모델로 병리 이미지를 분석할 때, 모델 버전과 입력 패치가 그대로면 이전 결과를 재사용하는 방식. 실험에서 전체 재분석과 같은 결과 확인",
+        "병리 이미지 분석에서 모델 버전과 입력 패치가 같으면 이전 추론 결과를 재사용하는 방식. 실험에서 전체를 다시 분석했을 때와 같은 결과 확인",
       href: "https://www.linkedin.com/in/jinyongjeong/details/publications/",
       linkLabel: "연구 소개",
     },
@@ -198,7 +199,7 @@ export const cv = {
       venue: "한국데이터사이언스학회 하계종합학술대회 논문집 · 273–276쪽",
       award: "장려논문상",
       description:
-        "통신 횟수가 늘어도 총학습량이 일정하도록 라운드별로 표본을 나누는 방법. 의료·금융 데이터를 따로 또는 함께 학습할 때 누적 토큰 수를 맞춰 중앙집중식 파인튜닝과 비교",
+        "통신 횟수가 달라도 전체 학습 토큰 수가 같도록 라운드별로 표본을 배분하는 방법. 의료·금융 데이터를 각각 또는 함께 사용해 연합학습과 중앙집중식 파인튜닝을 비교",
       href: "https://www.koreadatascience.org/uploads/proceedings/pdfs/1781785188298-504800265.pdf#page=273",
       linkLabel: "논문 읽기",
     },
@@ -215,7 +216,7 @@ export const cv = {
       venue: "The Korea Journal of BigData · 10(2), 229–240",
       award: "",
       description:
-        "웨어러블 원본 데이터는 각 기기에 두고, 연합학습으로 만든 건강 예측 모델 다섯 개를 로컬 AI 에이전트에 연결. 메모리와 RAG 검색, ReAct 추론을 활용해 개인 상황에 맞게 예측값을 설명하는 시스템",
+        "웨어러블 원본 데이터는 각 기기에 두고 연합학습으로 만든 건강 예측 모델 다섯 개를 로컬 AI 에이전트에 연결. 메모리와 RAG, ReAct 추론을 활용해 사용자 상황에 맞게 예측 결과를 설명하는 시스템",
       href: "https://doi.org/10.36498/kbigdt.2025.10.2.229",
       linkLabel: "논문 읽기",
     },
@@ -225,7 +226,7 @@ export const cv = {
       date: "2026.11",
       title: "우수논문상",
       organization: "한국데이터사이언스학회 추계종합학술대회",
-      detail: "System 1 학습을 통한 동결 LLM의 간접 튜닝 · 제1저자, 구두 발표",
+      detail: "System 1 학습을 통한 동결 LLM의 간접 튜닝 · 제1저자 · 구두 발표",
     },
     {
       date: "2026.11",
@@ -256,7 +257,7 @@ export const cv = {
       title: "FedOps 1.3",
       subtitle: "Federated AI AgentOps",
       description:
-        "연합학습 모델을 공유하고 서비스에서 활용할 수 있도록 FedOps 1.3 개발에 참여. Registry에 등록한 모델을 Agent Studio에서 에이전트의 도구로 연결하는 팀 프로젝트",
+        "연합학습 모델을 공유하는 플랫폼 개발에 참여. Registry에 등록한 모델을 Agent Studio에서 AI 에이전트의 도구로 연결하는 팀 프로젝트",
       tags: ["Federated Learning", "AI Agent", "Flower"],
       href: "https://www.linkedin.com/feed/update/urn:li:activity:7513116839154040832/",
       linkLabel: "개발 참여 기록",
@@ -266,12 +267,12 @@ export const cv = {
       category: "community",
       categoryLabel: "Community",
       title: "ResNet 주니어 스터디",
-      subtitle: "A.ing · 2026 Spring",
+      subtitle: "A.ing · Spring 2026",
       description:
-        "A.ing 동료들과 함께 만든 ResNet 실습 교재. 논문과 퀴즈로 잔차 연결을 익히고, PyTorch 코드의 빈칸을 채워 CIFAR-10 이미지 분류 결과를 비교하는 과정",
+        "A.ing 동료들과 만든 ResNet 교재. 논문과 퀴즈로 잔차 연결을 익힌 뒤 PyTorch 코드의 빈칸을 채우고 CIFAR-10 이미지 분류 결과를 비교하는 실습",
       tags: ["ResNet", "PyTorch", "CIFAR-10"],
       href: "https://github.com/aing-gachon/26-Spring-ResNet-Study",
-      linkLabel: "교육자료 보기",
+      linkLabel: "실습 교재 보기",
     },
     {
       id: "portfolio",
@@ -280,10 +281,10 @@ export const cv = {
       title: "Personal portfolio",
       subtitle: "An interactive CV",
       description:
-        "학부 공부가 연구와 개발로 이어진 과정을 다섯 장에 담은 인터랙티브 CV. 책장을 넘기며 원문을 읽고, 궁금한 점은 바로 물어볼 수 있는 공부 노트",
+        "학부 공부가 연구와 개발로 이어진 과정을 다섯 장에 담은 인터랙티브 CV. 책장을 넘기며 논문과 교재를 살펴보고 AI에 질문할 수 있는 공부 노트",
       tags: ["Astro", "TypeScript", "Design system"],
       href: "https://github.com/JinYong-Jeong/JinYong-Jeong.github.io",
-      linkLabel: "소스코드",
+      linkLabel: "소스 코드 보기",
     },
   ],
 } as const satisfies CvProfile;
