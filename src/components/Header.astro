@@ -20,14 +20,9 @@ const currentState = (href: string) => {
 
 <header class="masthead">
   <div class="masthead-inner">
-    <a href="/" class="wordmark" aria-label={`${site.name} — CV 홈`}>
-      <span class="wordmark-emblem" aria-hidden="true">
-        <img src={emblemSrc} width="44" height="44" alt="" />
-      </span>
-      <span class="wordmark-copy">
-        <span class="wordmark-name">{site.name}</span>
-        <span class="wordmark-caption">Curriculum vitae</span>
-      </span>
+    <a href="/" data-astro-reload={pathname === "/chat"} class="wordmark" aria-label={`${site.name} — CV 홈`}>
+      <span class="wordmark-emblem" aria-hidden="true" style={`--emblem: url("${emblemSrc}")`}></span>
+      <span class="wordmark-name">{site.name}</span>
     </a>
 
     <nav class="masthead-nav" aria-label="주요 메뉴">
@@ -51,175 +46,68 @@ const currentState = (href: string) => {
     position: sticky;
     top: 0;
     z-index: 40;
-    border-bottom: 1px solid var(--color-border);
-    background: var(--color-paper);
-    background: color-mix(in srgb, var(--color-paper) 96%, transparent);
+    background: color-mix(in srgb, var(--color-paper) 90%, transparent);
     backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
   }
-  .masthead-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: clamp(1.25rem, 3.3vw, 3rem);
-    width: min(var(--content-width), calc(100% - 5rem));
-    min-height: var(--header-height);
-    margin-inline: auto;
-  }
-  .wordmark {
-    display: inline-flex;
-    justify-self: start;
-    align-items: center;
-    gap: 0.8rem;
-    min-width: 0;
-    min-height: 44px;
-    border-radius: var(--radius-sm);
-  }
-  .wordmark-emblem {
-    display: grid;
-    place-items: center;
-    flex: 0 0 44px;
-    width: 44px;
-    height: 44px;
-    overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--color-bronze) 46%, var(--color-primary));
-    border-radius: 7px;
-    background: var(--color-primary);
-  }
-  .wordmark-emblem img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-  .wordmark-copy {
-    display: grid;
-    gap: 0.2rem;
-    min-width: 0;
-  }
-  .wordmark-name {
-    color: var(--color-primary);
-    font-family: var(--font-serif);
-    font-size: 1.1rem;
-    font-weight: 700;
-    line-height: 1.2;
-    white-space: nowrap;
-  }
-  .wordmark-caption {
-    color: var(--color-muted);
-    font-family: var(--font-sans);
-    font-size: 0.6rem;
-    line-height: 1.4;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-  }
-  .masthead-nav {
+  .masthead-inner,
+  .wordmark,
+  .masthead-nav,
+  .masthead-nav a {
     display: flex;
     align-items: center;
-    align-self: stretch;
-    gap: clamp(0.85rem, 2.2vw, 2rem);
-    font-family: var(--font-sans);
   }
-  .masthead-nav a {
-    display: inline-flex;
-    position: relative;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    color: var(--color-muted);
-    font-size: 0.83rem;
-    line-height: 1.4;
-    transition: color var(--duration-fast);
+  .masthead-inner {
+    width: var(--frame);
+    margin-inline: auto;
+    min-height: var(--header-height);
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-border);
   }
-  .masthead-nav a:not(.search-link)::after {
-    position: absolute;
-    right: 0.4rem;
-    bottom: 5px;
-    left: 0.4rem;
-    height: 1px;
-    background: var(--color-primary);
-    content: "";
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--duration-normal) var(--ease-out);
+  .wordmark { color: var(--color-primary); gap: .65rem; }
+  .wordmark-name {
+    font: 530 1.48rem/1 var(--font-serif);
+    letter-spacing: -.047em;
+    padding-top: .22em;
   }
-  .masthead-nav a:hover,
-  .masthead-nav a[aria-current] {
+  .wordmark-emblem {
+    background: currentColor;
+    mask: var(--emblem) center / contain no-repeat;
+    width: 41px;
+    height: 45px;
+    transition: transform .55s var(--ease-out);
+  }
+  .wordmark:hover .wordmark-emblem { transform: rotate(-10deg); }
+  .masthead-nav {
+    font: 500 .94rem/1 var(--font-sans);
+    gap: clamp(24px,3.1vw,52px);
     color: var(--color-primary);
   }
-  .masthead-nav a:hover::after,
-  .masthead-nav a:focus-visible::after,
-  .masthead-nav a[aria-current]::after {
+  .masthead-nav a { position: relative; min-height: 44px; justify-content: center; }
+  .masthead-nav a:not(.search-link)::after {
+    position: absolute;
+    inset: auto 0 6px;
+    height: 1px;
+    background: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .42s var(--ease-out);
+  }
+  .masthead-nav a:is(:hover,:focus-visible,[aria-current])::after {
     transform: scaleX(1);
+    transform-origin: left;
   }
-  .masthead-nav .search-link {
-    width: 44px;
-    border-radius: 50%;
-    transition: background var(--duration-fast), color var(--duration-fast);
+  .search-link { width: 40px; margin-left: -8px; transition: transform .4s var(--ease-out); }
+  .search-link:hover { transform: scale(1.16); }
+  @media (max-width: 680px) {
+    .wordmark-name { display: none; }
+    .wordmark-emblem { width: 33px; height: 40px; }
+    .masthead-nav { font-size: .86rem; gap: clamp(13px, 5vw, 28px); }
   }
-  .search-link:hover {
-    background: var(--color-surface-soft);
-  }
-  .masthead a:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 4px;
-  }
-  @media (max-width: 900px) {
-    .masthead-inner {
-      width: calc(100% - 2.5rem);
-      gap: 1rem;
-    }
-    .masthead-nav {
-      gap: 0.75rem;
-    }
-  }
-  @media (max-width: 640px) {
-    .masthead-inner {
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 0 0.75rem;
-      width: calc(100% - 2rem);
-      padding-top: 0.65rem;
-    }
-    .wordmark {
-      gap: 0.65rem;
-    }
-    .wordmark-emblem {
-      flex-basis: 36px;
-      width: 36px;
-      height: 36px;
-      border-radius: 5px;
-    }
-    .wordmark-name {
-      font-size: 1rem;
-    }
-    .wordmark-caption {
-      font-size: 0.54rem;
-      letter-spacing: 0.1em;
-    }
-    .masthead-nav {
-      grid-column: 1 / -1;
-      grid-row: 2;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-top: 0.4rem;
-    }
-    .masthead-nav a {
-      min-height: 44px;
-      font-size: 0.8rem;
-    }
-    .masthead-nav a:not(.search-link)::after {
-      bottom: 6px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .masthead a,
-    .masthead a::after {
-      transition: none;
-    }
-  }
-  @media print {
-    .masthead {
-      display: none;
-    }
+  @media (max-width: 360px) { .masthead-nav { gap: 3.6vw; } }
+  @media print { .masthead { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .masthead-inner { animation: header-in .65s var(--ease-out) both; }
+    @keyframes header-in { from { opacity: 0; transform: translateY(-10px); } }
   }
 </style>

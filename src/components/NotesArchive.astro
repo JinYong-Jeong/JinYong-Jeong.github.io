@@ -1,0 +1,68 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import Archive from "@/components/Archive.astro";
+import { site, type CategoryKey } from "@/config/site";
+import {
+  categoryKeys,
+  estimateReadingMinutes,
+  formatDate,
+  getCategoryUrl,
+  getPostUrl,
+  getPublishedPosts,
+  getTagUrl,
+} from "@/lib/content";
+
+interface Props {
+  category?: CategoryKey;
+  tag?: string;
+}
+const { category, tag } = Astro.props;
+const posts = (await getPublishedPosts()).filter((post) =>
+  (!category || post.data.category === category) && (!tag || post.data.tags.includes(tag))
+);
+const title = category ? site.categories[category].label : tag ? `#${tag}` : "Writing";
+const description = category ? site.categories[category].description :
+  tag ? `#${tag} 태그가 달린 글 목록입니다.` : "정진용의 연구 노트. LLM과 Federated Learning, 논문과 실험, 구현 과정의 기록입니다.";
+---
+
+<Archive title={title} description={description} scope="blog" count={posts.length}>
+  <Fragment slot="heading">
+    {category || tag ? <em>{title}</em> : <>Field <em>notes</em></>}
+  </Fragment>
+  <nav slot="filters" class="archive-categories" aria-label="글 카테고리">
+    <a href="/blog/" aria-current={!category && !tag ? "page" : undefined}>전체</a>
+    {categoryKeys.map((key) => (
+      <a href={getCategoryUrl(key)} aria-current={category === key ? "page" : undefined}>
+        {site.categories[key].label}
+      </a>
+    ))}
+  </nav>
+  {posts.map((post) => (
+    <article
+      class="archive-entry"
+      data-post-card
+      data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(" ")} ${post.data.category} ${site.categories[post.data.category].label}`.toLocaleLowerCase()}
+    >
+      <div class="archive-entry-meta">
+        <a class="archive-entry-category" href={getCategoryUrl(post.data.category)}>
+          {site.categories[post.data.category].label}
+        </a>
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        <span>{estimateReadingMinutes(post.body)}분 읽기</span>
+        {post.data.draft && <span>미리보기</span>}
+      </div>
+      <div class="archive-entry-body">
+        <h2>
+          <a href={getPostUrl(post)}>
+            {post.data.title}
+            <ArrowUpRight class="archive-title-arrow" size={27} stroke-width={1.35} aria-hidden="true" />
+          </a>
+        </h2>
+        <p>{post.data.description}</p>
+        <ul class="archive-tags" aria-label="글 태그">
+          {post.data.tags.map((name) => <li><a href={getTagUrl(name)}>#{name}</a></li>)}
+        </ul>
+      </div>
+    </article>
+  ))}
+</Archive>

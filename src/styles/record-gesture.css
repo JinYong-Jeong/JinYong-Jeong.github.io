@@ -35,11 +35,12 @@
   transform-origin: right center;
 }
 .record-desk[data-drag-turn] .rd-paper > [data-book-preview] {
-  display: block;
+  position: absolute;
+  inset: 0;
   visibility: visible;
   pointer-events: none;
 }
-.rd-paper:has(> [data-book-preview]) > .rd-page:not([hidden]) {
+.rd-paper:has(> [data-book-preview]) > .rd-page:not([data-book-preview]) {
   visibility: hidden;
 }
 @media (prefers-reduced-motion: reduce) {

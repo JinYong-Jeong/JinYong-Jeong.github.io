@@ -27,3 +27,34 @@ document.addEventListener("astro:before-swap", (event) => {
 document.addEventListener("astro:after-swap", () => {
   navigated = true;
 });
+
+// Reveal complete reading units together. Without JS the page remains visible.
+let observer: IntersectionObserver | undefined;
+let coverObserver: IntersectionObserver | undefined;
+function revealSections() {
+  observer?.disconnect();
+  coverObserver?.disconnect();
+  const hero = document.querySelector(".cv-hero");
+  if (hero && "IntersectionObserver" in window) {
+    coverObserver = new IntersectionObserver(([entry]) => {
+      document.body.toggleAttribute("data-reading", !entry.isIntersecting);
+    }, { rootMargin: "-90px 0px 0px 0px" });
+    coverObserver.observe(hero);
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  observer = new IntersectionObserver((items, instance) => {
+    for (const item of items) {
+      if (!item.isIntersecting) continue;
+      item.target.classList.replace("waiting", "arrive");
+      instance.unobserve(item.target);
+    }
+  }, { rootMargin: "0px 0px 6% 0px" });
+  for (const node of document.querySelectorAll("[data-reveal]")) {
+    if (node.getBoundingClientRect().bottom < 0 || node.classList.contains("arrive")) continue;
+    node.classList.add("waiting");
+    observer.observe(node);
+  }
+}
+document.addEventListener("astro:page-load", revealSections);
+document.addEventListener("astro:before-swap", () => observer?.disconnect());
+revealSections();

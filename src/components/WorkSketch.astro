@@ -1,0 +1,59 @@
+---
+interface Props { project: "aing" | "fedops" | "portfolio" }
+const { project } = Astro.props;
+const ring = Array.from({ length: 6 }, (_, index) => index * 60 + 30);
+---
+<svg viewBox="0 0 280 224" class="work-sketch" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+  {project === "aing" && <>
+    <g transform="translate(25 70)">
+      {[0,1,2,3,4,5].map((step) => (
+        <g transform={`translate(${step * 34} 0)`}>
+          <path class="leaf" d="M0 0L59 28V120L0 92Z" fill-opacity={.55 + step * .08} />
+          {[1,2,3,4,5].map(i => (
+            <path d={`M${i * 9.83} ${i * 4.67}v92 M0 ${i * 15.33}l59 28`} opacity=".4" stroke-width=".75" />
+          ))}
+        </g>
+      ))}
+    </g>
+    <path class="line" d="M54 84V61Q54 40 75 40H202Q224 40 224 61V80" />
+    <path class="accent" d="M218 74l6 7 6-7" />
+    <circle cx="54" cy="84" r="4" class="point" />
+  </>}
+  {project === "fedops" && <>
+    <circle cx="140" cy="112" r="89" stroke-dasharray="1 5"/>
+    {ring.map((angle) => (
+      <g transform={`rotate(${angle} 140 112)`}>
+        <path d="M140 112Q115 78 140 23L217 67.5" stroke-opacity=".68"/>
+        <circle cx="140" cy="23" r="15" class="leaf"/>
+        <circle cx="140" cy="23" r="4" class="point"/>
+      </g>
+    ))}
+    <g transform="translate(140 112)">
+      {[20,10,0,-10,-20].map(y => <path transform={`translate(0 ${y})`} class="leaf" d="M-40 0L0-20L40 0L0 20Z"/>)}
+      <path class="line" d="M-40 -20L0-40L40-20L0 0Z" />
+    </g>
+  </>}
+  {project === "portfolio" && <>
+    <path class="line" d="M28 113Q140-48 252 113M28 113Q140 273 252 113"/>
+    <path class="leaf" d="M25 94L140 133L255 94V158L140 200L25 158Z"/>
+    {[0,1,2,3,4,5].map(i => (
+      <g transform={`translate(0 ${-i * 5})`}>
+        <path class="leaf" d="M140 139Q94 103 32 104V153Q84 155 140 192Z" />
+        <path class="leaf" d="M140 139Q184 103 248 104V153Q196 155 140 192Z" />
+      </g>
+    ))}
+    <path class="point" d="M140 28Q142 54 163 58Q142 61 140 88Q137 61 117 58Q137 54 140 28Z"/>
+  </>}
+</svg>
+<style>
+  .work-sketch { color: var(--color-secondary); width: 100%; }
+  .leaf { fill: var(--color-secondary-soft); }
+  .point { fill: var(--color-bronze); stroke: var(--color-bronze); }
+  .line, .accent { stroke: var(--color-bronze); stroke-width: 1.8; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.arrive) .line { stroke-dasharray: 660; animation: trace 1.7s .2s var(--ease-out) both; }
+    :global(.arrive) .work-sketch { animation: enter .95s var(--ease-out) both; }
+    @keyframes trace { from { stroke-dashoffset: 660; } to { stroke-dashoffset: 0; } }
+    @keyframes enter { from { opacity: 0; transform: translateY(12px) rotate(-4deg); } }
+  }
+</style>

@@ -7,15 +7,13 @@ function mountRecordDesks() {
       if (root.dataset.ready) return;
       root.dataset.ready = "true";
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const finePointer = window.matchMedia(
-        "(hover: hover) and (pointer: fine)",
-      );
       const openButton =
         root.querySelector<HTMLButtonElement>("[data-book-open]")!;
       const closeButton =
         root.querySelector<HTMLButtonElement>("[data-book-close]")!;
       const spread = root.querySelector<HTMLElement>(".rd-spread")!;
       const paper = spread.querySelector<HTMLElement>(".rd-paper")!;
+      const copy = document.querySelector<HTMLElement>(".cv-hero-copy");
       const coverFront = root.querySelector<HTMLElement>(".rd-cover-front")!;
       const pages = [...root.querySelectorAll<HTMLElement>("[data-book-page]")];
       const tabs = [
@@ -35,7 +33,8 @@ function mountRecordDesks() {
       let focusTimer = 0;
       let swapTimer = 0;
       let turnTimer = 0;
-      let pointerFrame = 0;
+      void import("./folio").then(({ mountFolio }) => mountFolio(root, signal))
+        .catch(() => { /* The SVG fallback keeps the complete reader available. */ });
       let drag: {
         id: number;
         x: number;
@@ -66,11 +65,6 @@ function mountRecordDesks() {
           status.textContent = `${index + 1} / ${pages.length}. ${pages[index].querySelector(".rd-page-kicker")?.textContent}`;
       }
 
-      function resetTilt() {
-        root.style.setProperty("--rd-rx", "0deg");
-        root.style.setProperty("--rd-ry", "0deg");
-      }
-
       function alignOpenBook(fromOutside: boolean) {
         const header = document.querySelector(".masthead");
         const top = (header?.getBoundingClientRect().bottom ?? 0) + 12;
@@ -80,15 +74,8 @@ function mountRecordDesks() {
         const bottom =
           window.innerHeight - (parseFloat(bottomPadding) || 0) - 12;
         const bounds = root.getBoundingClientRect();
-        const bookmark = tabs[0].getBoundingClientRect();
-        if (!fromOutside && bookmark.top >= top && bookmark.bottom <= bottom)
-          return;
-        const room = bottom - top;
-        const offset =
-          bounds.height <= room
-            ? bounds.top - top - (room - bounds.height) / 2
-            : Math.min(closeButton.getBoundingClientRect().top, bookmark.top) -
-              top;
+        if (!fromOutside && bounds.top >= top && bounds.bottom <= bottom) return;
+        const offset = bounds.top - top - Math.max(0, (bottom - top - bounds.height) / 2);
         window.scrollBy({
           top: offset,
           behavior: motion.matches ? "instant" : "smooth",
@@ -111,6 +98,7 @@ function mountRecordDesks() {
             : openButton);
         opened = true;
         root.dataset.open = "true";
+        if (copy) copy.inert = true;
         openButton.setAttribute("aria-expanded", "true");
         spread.inert = false;
         spread.setAttribute("aria-hidden", "false");
@@ -119,7 +107,7 @@ function mountRecordDesks() {
         coverFront.inert = true;
         coverFront.setAttribute("aria-hidden", "true");
         hint.textContent = "페이지를 잡아 좌우로 넘겨보세요.";
-        resetTilt();
+
         alignOpenBook(fromOutside);
         window.clearTimeout(focusTimer);
         focusTimer = window.setTimeout(
@@ -130,7 +118,7 @@ function mountRecordDesks() {
               ?.focus({ preventScroll: true });
             status.textContent = `기록집을 펼쳤습니다. ${index + 1} / ${pages.length}. ${pages[index].querySelector(".rd-page-kicker")?.textContent}`;
           },
-          motion.matches ? 0 : 1050,
+          motion.matches ? 0 : 710,
         );
       }
 
@@ -145,13 +133,14 @@ function mountRecordDesks() {
         queuedIndex = null;
         delete root.dataset.turning;
         root.dataset.open = "false";
+        if (copy) copy.inert = false;
         openButton.setAttribute("aria-expanded", "false");
         closeButton.hidden = true;
         spread.inert = true;
         spread.setAttribute("aria-hidden", "true");
         hint.textContent = closedHint;
         status.textContent = "기록집을 덮었습니다.";
-        resetTilt();
+
         const externalOpener =
           opener?.isConnected && !coverFront.contains(opener) ? opener : null;
         (externalOpener ?? root).focus({ preventScroll: true });
@@ -163,7 +152,7 @@ function mountRecordDesks() {
             if (!externalOpener && document.activeElement === root)
               openButton.focus({ preventScroll: true });
           },
-          motion.matches ? 0 : 1200,
+          motion.matches ? 0 : 460,
         );
       }
 
@@ -278,42 +267,6 @@ function mountRecordDesks() {
         { signal },
       );
 
-      root.addEventListener(
-        "pointermove",
-        (event) => {
-          if (
-            drag ||
-            leaf ||
-            motion.matches ||
-            !finePointer.matches ||
-            event.pointerType !== "mouse"
-          )
-            return;
-          cancelAnimationFrame(pointerFrame);
-          pointerFrame = requestAnimationFrame(() => {
-            const bounds = root.getBoundingClientRect();
-            const amount = opened ? 0.9 : 2.5;
-            root.style.setProperty(
-              "--rd-rx",
-              `${((0.5 - (event.clientY - bounds.top) / bounds.height) * amount).toFixed(2)}deg`,
-            );
-            root.style.setProperty(
-              "--rd-ry",
-              `${(((event.clientX - bounds.left) / bounds.width - 0.5) * amount).toFixed(2)}deg`,
-            );
-          });
-        },
-        { signal, passive: true },
-      );
-      root.addEventListener(
-        "pointerleave",
-        () => {
-          cancelAnimationFrame(pointerFrame);
-          resetTilt();
-        },
-        { signal },
-      );
-
       // Keep the real articles in place. Only the turning leaf is a visual copy,
       // so cancelling a drag never changes the current tab, focus, or live region.
       function leafPose(step: number, progress: number) {
@@ -336,6 +289,7 @@ function mountRecordDesks() {
         leaf = null;
         const preview = paper.querySelector<HTMLElement>("[data-book-preview]");
         if (preview) {
+          preview.hidden = true;
           delete preview.dataset.bookPreview;
           preview.inert = false;
         }
@@ -356,6 +310,7 @@ function mountRecordDesks() {
         const outgoing = step > 0 || outerHinge;
         if (outgoing) {
           pages[target].inert = true;
+          pages[target].hidden = false;
           pages[target].dataset.bookPreview = "";
         }
         leaf = document.createElement("div");
@@ -488,14 +443,14 @@ function mountRecordDesks() {
         { signal },
       );
       window.addEventListener("blur", clearDrag, { signal });
-      motion.addEventListener("change", resetTilt, { signal });
+
 
       document.addEventListener(
         "astro:before-swap",
         () => {
           clearDrag();
           controller.abort();
-          cancelAnimationFrame(pointerFrame);
+
           window.clearTimeout(focusTimer);
           window.clearTimeout(swapTimer);
           window.clearTimeout(turnTimer);

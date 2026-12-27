@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import WorkSketch from "@/components/WorkSketch.astro";
 import RecordDesk from "@/components/RecordDesk.astro";
 import { cv } from "@/config/cv";
 import { getPublishedPosts, getPostUrl, formatDate } from "@/lib/content";
@@ -37,45 +38,41 @@ const work = [...cv.work].sort(
       data-cv-section
     >
       <div class="cv-hero-copy">
-        <p class="cv-eyebrow hero-kicker">
-          <span aria-hidden="true"></span> A PERSONAL CV
-        </p>
-        <h1 id="cv-name">Jinyong<br /><em>Jeong</em></h1>
-        <p class="cv-byline">
-          <strong>{cv.koreanName}</strong><span aria-hidden="true">/</span
-          >컴퓨터공학도 · 학부연구생
-        </p>
-        <p class="cv-intro">{cv.intro}</p>
+        <div class="hero-kicker">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0Z" fill="currentColor" />
+            <path d="M5 5L19 19M5 19L19 5" stroke="currentColor" stroke-width="1"/>
+          </svg>
+          Interactive CV
+        </div>
+        <h1 id="cv-name" lang="en"><span>Jinyong</span> <em>Jeong</em></h1>
+        <div class="cv-profile">
+          <p class="cv-byline"><strong>{cv.koreanName}</strong><i></i>가천대학교 학부연구생</p>
+          <p>LLM과 AI 에이전트를 연구합니다.</p>
+        </div>
         <div class="cv-hero-actions">
           <button type="button" class="cv-button" data-open-record-desk hidden
-            ><BookOpen size={16} /> 기록집 펼치기</button
-          >
-          <a class="cv-read" href="#curriculum"
-            >이력 바로 읽기 <ArrowDown size={15} /></a
-          >
-        </div>
-        <div class="cv-social-links" aria-label="외부 프로필">
-          <a href="https://github.com/JinYong-Jeong"
-            >GitHub <ArrowUpRight size={12} /></a
-          >
-          <a href="https://www.linkedin.com/in/jinyongjeong/"
-            >LinkedIn <ArrowUpRight size={12} /></a
-          >
+            ><BookOpen size={18} stroke-width={1.6} /> 기록집 펼치기</button>
+          <a class="cv-read" href="/chat/" data-astro-reload>진용과 대화 <ArrowUpRight size={17} /></a>
         </div>
       </div>
       <RecordDesk />
     </section>
-    <div id="curriculum" class="cv-docket">
-      <BookOpen size={23} stroke-width={1.45} aria-hidden="true" />
-      <h2>Curriculum vitae</h2>
+    <div class="cv-baseline">
+      <div class="cv-social-links" aria-label="외부 프로필">
+        <a href="https://github.com/JinYong-Jeong">GitHub <ArrowUpRight size={14} /></a>
+        <a href="https://www.linkedin.com/in/jinyongjeong/">LinkedIn <ArrowUpRight size={14} /></a>
+        <a href={`mailto:${cv.email}`}>Email <ArrowUpRight size={14} /></a>
+      </div>
+      <a href="#curriculum" class="cv-down" aria-label="이력 읽기"><ArrowDown size={17} />Scroll</a>
     </div>
-    <div class="cv-document">
+    <div class="cv-document" id="curriculum">
       <aside class="cv-index">
         <nav aria-label="CV 목차">
           {
-            sections.map((s) => (
+            sections.map((s,i) => (
               <a href={`#${s.id}`} data-section-link={s.id}>
-                {s.label}
+                <span>{String(i + 1).padStart(2, "0")}</span>{s.label}
               </a>
             ))
           }
@@ -84,7 +81,7 @@ const work = [...cv.work].sort(
       <div class="cv-sections">
         <section
           id="experience"
-          class="cv-section"
+          class="cv-section" data-reveal
           data-cv-section
           aria-labelledby="experience-title"
         >
@@ -111,7 +108,6 @@ const work = [...cv.work].sort(
                         <>
                           <strong>{item.organization}</strong>
                           <span>{item.role}</span>
-                          <small>{item.summary}</small>
                         </>
                       </span>
                       <span class="cv-expand" aria-hidden="true">
@@ -139,7 +135,7 @@ const work = [...cv.work].sort(
         </section>
         <section
           id="work"
-          class="cv-section"
+          class="cv-section" data-reveal
           data-cv-section
           aria-labelledby="work-title"
         >
@@ -169,17 +165,12 @@ const work = [...cv.work].sort(
             {
               work.map((item) => (
                 <article class="file-sheet" id={item.id} data-file-page>
-                  <div class="file-top">
-                    <>
-                      <span>{item.categoryLabel}</span>
-                      <span>{item.tags.join(" · ")}</span>
-                    </>
-                  </div>
-                  <>
+                  <WorkSketch project={item.id} />
+                  <div class="work-brief">
+                    <span>{item.subtitle}</span>
                     <h3>{item.title}</h3>
-                    <p class="file-subtitle">{item.subtitle}</p>
                     <p>{item.description}</p>
-                  </>
+                  </div>
                   <div class="file-actions">
                     <>
                       <a href={item.href}>
@@ -192,7 +183,7 @@ const work = [...cv.work].sort(
                         }
                         data-question={`${item.title}에서 어떤 작업을 했나요?`}
                       >
-                        이 작업에 대해 묻기 <MessageCircle size={14} />
+                        작업에 대해 묻기 <MessageCircle size={14} />
                       </button>
                     </>
                   </div>
@@ -203,7 +194,7 @@ const work = [...cv.work].sort(
         </section>
         <section
           id="research"
-          class="cv-section"
+          class="cv-section" data-reveal
           data-cv-section
           aria-labelledby="research-title"
         >
@@ -217,49 +208,33 @@ const work = [...cv.work].sort(
           <div class="cv-publications">
             {
               cv.publications.map((paper) => (
-                <article class="cv-paper" id={paper.id}>
-                  <span class="cv-paper-year">
-                    {paper.year}
-                    <small>{paper.type}</small>
-                  </span>
-                  <div>
-                    <div class="cv-paper-meta">
-                      <span>{paper.role}</span>
-                      {paper.award && (
-                        <span class="cv-award-tag">{paper.award}</span>
-                      )}
-                    </div>
-                    <>
-                      <h3>{paper.title}</h3>
-                      <p class="cv-paper-korean">{paper.korean}</p>
-                      <p class="cv-paper-venue">{paper.venue}</p>
-                    </>
-                    <div class="cv-paper-bottom">
-                      <>
-                        <span class="cv-paper-status">{paper.status}</span>
-                        <a class="cv-text-link" href={paper.href}>
-                          {paper.linkLabel}
-                          <ArrowUpRight size={13} />
-                        </a>
-                      </>
-                    </div>
-                    <details class="cv-abstract">
-                      <>
-                        <summary>
-                          연구 요약 <span aria-hidden="true">+</span>
-                        </summary>
-                        <p>{paper.description}</p>
-                      </>
-                    </details>
+                <details class="cv-paper" id={paper.id}>
+                  <summary>
+                    <span class="cv-date">{paper.year}</span>
+                    <span>
+                      <strong>{paper.korean}</strong>
+                      <span class="cv-paper-meta">
+                        <span>{paper.role}</span>
+                        <span>{paper.status}</span>
+                        {paper.award && <span class="cv-award-tag">{paper.award}</span>}
+                      </span>
+                    </span>
+                    <span class="cv-expand" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="cv-experience-details">
+                    <h3 lang="en">{paper.title}</h3>
+                    <p>{paper.venue}</p>
+                    <p>{paper.description}</p>
+                    <a class="cv-text-link" href={paper.href}>{paper.linkLabel}<ArrowUpRight size={14} /></a>
                   </div>
-                </article>
+                </details>
               ))
             }
           </div>
         </section>
         <section
           id="awards"
-          class="cv-section"
+          class="cv-section" data-reveal
           data-cv-section
           aria-labelledby="awards-title"
         >
@@ -291,7 +266,7 @@ const work = [...cv.work].sort(
         </section>
         <section
           id="writing"
-          class="cv-section"
+          class="cv-section" data-reveal
           data-cv-section
           aria-labelledby="writing-title"
         >
@@ -313,7 +288,6 @@ const work = [...cv.work].sort(
                     <div>
                       <>
                         <h3>{post.data.title}</h3>
-                        <p>{post.data.description}</p>
                       </>
                     </div>
                     <ArrowUpRight size={18} />
@@ -325,7 +299,7 @@ const work = [...cv.work].sort(
         </section>
         <section
           id="contact"
-          class="cv-section cv-contact"
+          class="cv-section cv-contact" data-reveal
           data-cv-section
           aria-labelledby="contact-title"
         >

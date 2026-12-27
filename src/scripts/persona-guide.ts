@@ -24,6 +24,9 @@ import {
 
 import { chatHistoryFor, choiceGrammar, instantChatReply, offeredChoices, type ChatMessage } from "../lib/persona-chat";
 
+import { models } from "../config/models";
+import { siteChatMessages, siteNavigationAnswer, siteReplyText, validSiteReply } from "../lib/site-chat";
+
 const maxAnswerCharacters = 1800;
 type AskDetail = {
   question?: string;
@@ -39,14 +42,7 @@ function initPersona(panel: HTMLElement) {
   const launcher = document.querySelector<HTMLButtonElement>(
     "[data-persona-expand]",
   );
-  const viewKey = "persona-view";
-  try {
-    const saved = sessionStorage.getItem(viewKey);
-    if (!standalone && (saved === "expanded" || saved === "collapsed")) panel.dataset.view = saved;
-  } catch {
-    // The persisted panel still retains the choice on internal navigation.
-  }
-
+  const collapseButton = panel.querySelector<HTMLButtonElement>("[data-persona-collapse]");
   const form = panel.querySelector<HTMLFormElement>("[data-persona-form]")!;
   const input = panel.querySelector<HTMLTextAreaElement>(
     "[data-persona-input]",
@@ -68,19 +64,14 @@ function initPersona(panel: HTMLElement) {
   const modeLabel = panel.querySelector<HTMLElement>(
     "[data-persona-mode-label]",
   )!;
-  const enginePanel = panel.querySelector<HTMLElement>(
-    "[data-persona-engine-panel]",
-  );
-  const loadProgress = panel.querySelector<HTMLProgressElement>(
-    "[data-persona-load-progress]",
-  );
-  const loadDetail = panel.querySelector<HTMLElement>(
-    "[data-persona-load-detail]",
-  );
-  const engineStatus = panel.querySelector<HTMLElement>(
-    "[data-persona-engine-status]",
-  );
+  const enginePanel = panel.querySelector<HTMLElement>("[data-persona-engine-panel]")!;
+  const loadProgress = panel.querySelector<HTMLProgressElement>("[data-persona-load-progress]")!;
+  const loadDetail = panel.querySelector<HTMLElement>("[data-persona-load-detail]")!;
+  const engineStatus = panel.querySelector<HTMLElement>("[data-persona-engine-status]")!;
+  const loadButton = panel.querySelector<HTMLButtonElement>("[data-persona-load]")!;
+  const cancelLoadButton = panel.querySelector<HTMLButtonElement>("[data-persona-cancel-load]");
   const unloadButton = panel.querySelector<HTMLButtonElement>("[data-persona-unload]")!;
+  const fileInput = panel.querySelector<HTMLInputElement>("[data-persona-files]");
   let context: PersonaContext = { recordIds: [] };
   let history: ChatMessage[] = [];
   let lastPageAnswer: PersonaAnswer | null = null;
@@ -88,69 +79,114 @@ function initPersona(panel: HTMLElement) {
   let activeRequest: AbortController | null = null;
   let revision = 0;
   let busy = false;
-  let engineState: PersonaEngineSnapshot["state"] = "idle";
-  const browserEngine = new PersonaBrowserEngine(renderEngine);
+  const modelKey = standalone ? "persona" : "site";
+  const model = models[modelKey];
+  const browserEngine = new PersonaBrowserEngine(renderEngine, modelKey);
 
-  function renderEngine(snapshot: PersonaEngineSnapshot) {
-    const loading =
-      snapshot.state === "checking" || snapshot.state === "loading";
-    const ready = snapshot.state === "ready";
-    const failed = snapshot.state === "error";
-    const progress =
-      snapshot.progress !== undefined && Number.isFinite(snapshot.progress)
-        ? Math.max(0, Math.min(1, snapshot.progress))
-        : undefined;
-    engineState = snapshot.state;
-    if (enginePanel) {
-      enginePanel.dataset.engineState = snapshot.state;
-      enginePanel.hidden = !standalone && !loading && !ready;
-    }
-    unloadButton.hidden = !ready;
-    for (const button of panel.querySelectorAll<HTMLButtonElement>(".persona-passage-button"))
-      button.textContent = passageButtonText(ready);
-    mode.dataset.state = snapshot.state;
-    modeLabel.textContent = ready
-      ? "AI 준비됨"
-      : loading
-        ? `${snapshot.phase === "initializing" ? "AI 시작 중" : "AI 준비 중"}${progress === undefined ? "" : ` · ${Math.floor(progress * 100)}%`}`
-        : failed || snapshot.state === "unsupported" ? "AI 사용 불가" : "AI 대기 중";
-    if (loadProgress) {
-      loadProgress.hidden = !loading;
-      if (progress === undefined) loadProgress.removeAttribute("value");
-      else loadProgress.value = progress;
-    }
-    if (loadDetail) {
-      const detail =
-        snapshot.state === "unsupported"
-          ? "모델을 실행하려면 WebGPU를 지원하는 브라우저가 필요해요."
-          : failed
-            ? "모델을 준비하지 못했어요. 다시 시도해 주세요."
-            : "";
-      loadDetail.hidden = !detail;
-      if (loadDetail.textContent !== detail) loadDetail.textContent = detail;
-    }
-    const announcement = ready
-      ? "AI가 준비됐어요. 이제 AI와 대화할 수 있어요."
-      : loading
-        ? "AI를 준비하고 있어요."
-        : (loadDetail?.textContent ?? "");
-    if (engineStatus && engineStatus.textContent !== announcement)
-      engineStatus.textContent = announcement;
+  function updateControls() {
+    const needsFiles = browserEngine.needsFiles;
+    input.disabled = needsFiles;
+    sendButton.disabled = busy || needsFiles;
+    for (const button of panel.querySelectorAll<HTMLButtonElement>("[data-persona-question]"))
+      button.disabled = busy || needsFiles;
   }
 
-  renderEngine({
-    state: "idle",
-    detail: "공개 기록으로 답변합니다.",
+  function renderEngine(snapshot: PersonaEngineSnapshot) {
+    const loading = snapshot.state === "checking" || snapshot.state === "loading";
+    const ready = snapshot.state === "ready";
+    const failed = snapshot.state === "error" || snapshot.state === "unsupported";
+    const progress = snapshot.progress !== undefined && Number.isFinite(snapshot.progress)
+      ? Math.max(0, Math.min(1, snapshot.progress))
+      : undefined;
+    const needsFiles = browserEngine.needsFiles;
+    enginePanel.dataset.engineState = snapshot.state;
+    unloadButton.hidden = !ready;
+    loadButton.hidden = loading || ready;
+    const manual = panel.querySelector<HTMLButtonElement>("[data-manual-gguf]");
+    if (manual) manual.hidden = loading || ready || needsFiles;
+    if (cancelLoadButton) cancelLoadButton.hidden = !loading;
+    loadButton.textContent = needsFiles
+      ? "GGUF 파일 선택"
+      : standalone
+        ? failed ? "다시 시도" : browserEngine.local ? "미리 불러오기" : "미리 받기"
+        : (failed ? "다시 시도" : "AI 켜기") + " · " + model.size;
+    mode.dataset.state = snapshot.state;
+    modeLabel.textContent = loading
+      ? (snapshot.phase === "initializing" ? "모델 시작 중" : "모델 준비 중") +
+        (progress === undefined ? "" : " · " + Math.floor(progress * 100) + "%")
+      : ready ? model.label + " · 사용 중"
+        : needsFiles ? model.label + " · " + model.size
+          : standalone
+            ? browserEngine.local ? "이 기기의 모델 · " + model.size : "첫 답변 전 " + model.size + " 다운로드"
+            : model.label;
+    loadProgress.hidden = !loading;
+    if (progress === undefined) loadProgress.removeAttribute("value");
+    else loadProgress.value = progress;
+    const detail = failed ? snapshot.detail
+      : needsFiles && !loading ? "진용의 4B 모델 파일 7개를 선택해 주세요. 파일은 이 기기에서만 열어요." : "";
+    loadDetail.hidden = !detail;
+    if (loadDetail.textContent !== detail) loadDetail.textContent = detail;
+    const announcement = ready ? model.label + " 준비 완료" : loading ? "모델을 준비하고 있어요." : detail;
+    if (engineStatus.textContent !== announcement) engineStatus.textContent = announcement;
+    updateControls();
+  }
+
+  async function prepareModel() {
+    if (busy || browserEngine.ready) return;
+    if (browserEngine.needsFiles) {
+      fileInput?.click();
+      return;
+    }
+    status.textContent = "";
+    if (!standalone) {
+      // Visitors can continue asking the instant guide while its optional model downloads.
+      await browserEngine.load();
+      return;
+    }
+    const currentRevision = ++revision;
+    setBusy(true);
+    try {
+      await browserEngine.load();
+    } finally {
+      if (currentRevision === revision) {
+        setBusy(false);
+        if (browserEngine.ready) input.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  if (standalone) {
+    renderEngine({ state: "checking", detail: "" });
+    const showAvailability = () => {
+      if (!busy && !browserEngine.ready) renderEngine({ state: "idle", detail: "" });
+    };
+    void browserEngine.checkLocalAvailability().then(showAvailability, showAvailability);
+  } else renderEngine({ state: "idle", detail: "" });
+  loadButton.addEventListener("click", prepareModel);
+  cancelLoadButton?.addEventListener("click", () => {
+    browserEngine.dispose();
+    status.textContent = "모델 준비를 중지했어요.";
+  });
+  const manualFiles = panel.querySelector<HTMLButtonElement>("[data-manual-gguf]");
+  manualFiles?.addEventListener("click", () => {
+    if (!busy && !browserEngine.ready) fileInput?.click();
+  });
+  fileInput?.addEventListener("change", () => {
+    if (!fileInput.files?.length || busy) return;
+    try {
+      browserEngine.setLocalFiles(fileInput.files);
+      void prepareModel();
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : "모델 파일을 다시 선택해 주세요.";
+    } finally {
+      fileInput.value = "";
+    }
   });
   unloadButton.addEventListener("click", () => {
     cancelGeneration(false);
     browserEngine.dispose();
     status.textContent = "모델 메모리를 해제했어요.";
   });
-
-  function passageButtonText(ready: boolean) {
-    return ready ? "AI로 핵심 문장 보기" : "AI로 핵심 문장 보기 · 모델 1.11GB";
-  }
 
   function resizeInput() {
     if (!input.getClientRects().length) return;
@@ -160,7 +196,7 @@ function initPersona(panel: HTMLElement) {
 
   function setBusy(value: boolean) {
     busy = value;
-    sendButton.disabled = value;
+    updateControls();
     sendButton.hidden = value;
     stopButton.hidden = !value;
     input.readOnly = value;
@@ -190,7 +226,7 @@ function initPersona(panel: HTMLElement) {
     const heading = document.createElement("p");
     heading.className = "persona-message-label";
     heading.textContent =
-      role === "user" ? "YOUR QUESTION" : standalone ? "JINYONG · DIGITAL PERSONA" : "CV · 사이트";
+      role === "user" ? "나" : standalone ? "진용 AI" : "사이트 안내";
     const label = document.createElement("small");
     if (role === "assistant") heading.append(label);
     const body = document.createElement("div");
@@ -213,6 +249,7 @@ function initPersona(panel: HTMLElement) {
       link.className = "persona-source";
       link.href = source.href;
       link.dataset.personaSource = "true";
+      if (source.href === "/chat/") link.dataset.astroReload = "";
       const text = document.createElement("span");
       const label = document.createElement("span");
       label.textContent = source.label;
@@ -231,7 +268,7 @@ function initPersona(panel: HTMLElement) {
 
   function showFollowups(answer: PersonaAnswer) {
     thread.followups.replaceChildren();
-    for (const text of answer.suggestions) {
+    for (const text of answer.suggestions.slice(0, 2)) {
       const button = document.createElement("button");
       button.type = "button";
       button.dataset.personaQuestion = text;
@@ -247,90 +284,51 @@ function initPersona(panel: HTMLElement) {
     const aboutWork = core.records.some((record) => record.publication || record.project);
     if (preferredRecordId || ["private", "interview", "greeting"].includes(core.kind) ||
         (aboutWork && !explicitPage)) return core;
+    const navigation = !explicitPage && siteNavigationAnswer(question);
+    if (navigation) return navigation;
     return answerFromPage(question, readCurrentPage(document, location.href), {
       previous: lastPageAnswer, core,
     }) ?? core;
   }
 
-  function addPassageSelection(item: HTMLElement, question: string, answer: PersonaAnswer) {
-    const passages = [...new Set(answer.paragraphs.flatMap((paragraph) =>
-      paragraph.split(/(?<=[.!?。])\s+|\n+/u).map((line) => line.trim()).filter(Boolean),
-    ))].filter((line) => line.length >= 12).slice(0, 8);
-    if (passages.length < 2) return;
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "persona-passage-button";
-    button.textContent = passageButtonText(browserEngine.ready);
-    const output = document.createElement("p");
-    output.className = "persona-passage";
-    output.setAttribute("role", "status");
-    item.append(button, output);
-    button.addEventListener("click", async () => {
-      if (busy) return;
-      const controller = new AbortController();
-      activeRequest = controller;
-      const signal = controller.signal;
-      const currentRevision = ++revision;
-      let timeout: number | undefined;
-      setBusy(true);
-      button.disabled = true;
-      output.textContent = browserEngine.ready ? "핵심 문장을 고르고 있어요." : "1.7B 모델을 준비하고 있어요.";
-      try {
-        await browserEngine.load();
-        signal.throwIfAborted();
-        if (!browserEngine.ready) throw new Error("MODEL_NOT_READY");
-        timeout = window.setTimeout(() => controller.abort("timeout"), 60000);
-        const ids = passages.map((_, index) => String(index + 1));
-        const id = await browserEngine.generate([
-          {role: "system", content: "질문에 가장 직접적으로 답하는 문장 하나를 골라 번호만 답해."},
-          {role: "user", content: JSON.stringify({question, passages: passages.map((text, i) => ({id: ids[i], text}))})},
-        ], signal, () => {}, "root ::= " + ids.map((id) => JSON.stringify(id)).join(" | "));
-        signal.throwIfAborted();
-        const passage = passages[ids.indexOf(id.trim())];
-        if (!passage) throw new Error("INVALID_SELECTION");
-        output.textContent = "핵심 문장 · " + passage;
-        button.remove();
-      } catch {
-        output.textContent = signal.reason === "cancelled" ? "" : "핵심 문장을 고르지 못했어요. 위 답변과 출처에서 내용을 확인할 수 있어요.";
-      } finally {
-        clearTimeout(timeout);
-        button.disabled = false;
-        if (currentRevision === revision) {
-          activeRequest = null;
-          setBusy(false);
-        }
-      }
-    });
+  function showSiteReply(reply: ReturnType<typeof addMessage>, answer: PersonaAnswer, generated?: string) {
+    reply.label.textContent = generated ? model.label : answer.kind === "page" ? "현재 페이지" : answer.sources.length ? "공개 기록" : "";
+    reply.body.replaceChildren(...(generated ? [generated] : answer.paragraphs).map((text) => {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      return paragraph;
+    }));
+    addSources(reply.item, answer.sources);
+    context = {recordIds: answer.recordIds};
+    lastPageAnswer = answer.kind === "page" ? answer : null;
+    showFollowups(answer);
   }
 
   async function submitQuestion(value: string, preferredRecordId?: string) {
     const question = value.trim().slice(0, 600);
-    if (!question || busy) return;
+    if (!question || busy || browserEngine.needsFiles) return;
     const currentRevision = ++revision;
     thread.welcome.hidden = true;
     input.value = "";
+    status.textContent = "";
     resizeInput();
     addMessage("user", question);
     const reply = addMessage("assistant", "");
     showMessage(reply.item);
-    if (!standalone) {
-      const answer = cvAnswer(question, preferredRecordId);
-      reply.label.textContent = answer.kind === "page" ? "현재 페이지" : answer.sources.length ? "공개 기록" : "CV 안내";
-      reply.body.replaceChildren(...answer.paragraphs.map((text) => {
-        const paragraph = document.createElement("p");
-        paragraph.textContent = text;
-        return paragraph;
-      }));
-      addSources(reply.item, answer.sources);
-      if (answer.sources.length) addPassageSelection(reply.item, question, answer);
-      context = {recordIds: answer.recordIds};
-      lastPageAnswer = answer.kind === "page" ? answer : null;
-      showFollowups(answer);
-      status.textContent = "";
+
+    const answer = standalone ? null : cvAnswer(question, preferredRecordId);
+    const sitePrompt = answer && browserEngine.ready ? siteChatMessages(question, answer) : null;
+    if (answer && !sitePrompt) {
+      showSiteReply(reply, answer);
+      return;
+    }
+    const quick = standalone ? instantChatReply(question, history) : null;
+    if (quick) {
+      reply.paragraph.textContent = quick;
       return;
     }
 
+    const visibleText = (text: string) => (answer ? siteReplyText(text, question, answer) : text).slice(0, maxAnswerCharacters);
     const controller = new AbortController();
     activeRequest = controller;
     const signal = controller.signal;
@@ -338,53 +336,60 @@ function initPersona(panel: HTMLElement) {
     let timeout: number | undefined;
     const cancel = () => {
       if (signal.reason !== "cancelled") return;
-      if (streamed) reply.label.textContent = "중지된 답변";
+      if (answer) showSiteReply(reply, answer);
+      else if (streamed) reply.label.textContent = "중지됨";
       else reply.item.remove();
     };
     signal.addEventListener("abort", cancel, { once: true });
     setBusy(true);
     reply.item.classList.add("persona-message--pending");
-    status.textContent = "";
     try {
-      const quick = instantChatReply(question, history);
-      const relevantHistory = quick ? history : chatHistoryFor(question, history);
-      let text = quick;
-      if (!text) {
-        if (!browserEngine.ready) {
-          reply.paragraph.textContent = "모델을 준비하는 대로 답할게요.";
-          await browserEngine.load();
-        }
-        if (signal.aborted || currentRevision !== revision) return;
-        if (!browserEngine.ready) throw new Error("MODEL_NOT_READY");
-        timeout = window.setTimeout(() => controller.abort("timeout"), 120000);
-        reply.label.textContent = "진용 AI · 생성 중";
-        const options = offeredChoices(question);
-        text = await browserEngine.generate([
-          {role: "system", content: personaSystemPrompt},
-          ...relevantHistory,
-          {role: "user", content: question},
-        ], signal, (partial) => {
-          if (signal.aborted || currentRevision !== revision || !partial) return;
-          const atBottom = scrollArea.scrollHeight - scrollArea.clientHeight - scrollArea.scrollTop <= 24;
-          streamed = true;
-          reply.item.classList.remove("persona-message--pending");
-          reply.paragraph.textContent = partial.slice(0, maxAnswerCharacters);
-          if (atBottom) scrollArea.scrollTo({ top: scrollArea.scrollHeight, behavior: "instant" });
-        }, choiceGrammar(options));
-        if (signal.aborted || !text) throw new Error("INCOMPLETE");
+      if (!browserEngine.ready) {
+        reply.paragraph.textContent = "모델을 준비하고 있어요.";
+        await browserEngine.load();
       }
+      if (signal.aborted || currentRevision !== revision) return;
+      if (!browserEngine.ready) throw new Error("MODEL_NOT_READY");
+      timeout = window.setTimeout(() => controller.abort("timeout"), 120000);
+      reply.label.textContent = model.label;
+      reply.paragraph.textContent = answer ? "자료를 읽고 있어요." : "답변을 쓰고 있어요.";
+      const relevantHistory = standalone ? chatHistoryFor(question, history) : [];
+      const messages = sitePrompt ?? [
+        {role: "system" as const, content: personaSystemPrompt},
+        ...relevantHistory,
+        {role: "user" as const, content: question},
+      ];
+      const text = await browserEngine.generate(messages, signal, (partial) => {
+        if (signal.aborted || currentRevision !== revision || !partial) return;
+        const atBottom = scrollArea.scrollHeight - scrollArea.clientHeight - scrollArea.scrollTop <= 24;
+        streamed = true;
+        reply.item.classList.remove("persona-message--pending");
+        reply.paragraph.textContent = visibleText(partial);
+        if (atBottom) scrollArea.scrollTo({ top: scrollArea.scrollHeight, behavior: "instant" });
+      }, standalone ? choiceGrammar(offeredChoices(question)) : undefined);
+      if (signal.aborted || !text) throw new Error("INCOMPLETE");
       if (currentRevision !== revision) return;
-      const visible = text.slice(0, maxAnswerCharacters);
-      reply.paragraph.textContent = visible;
-      reply.label.textContent = "일반 대화";
-      if (!quick) history = [...relevantHistory,
-        {role: "user", content: question}, {role: "assistant", content: visible}];
+      const visible = visibleText(text);
+      if (answer) {
+        showSiteReply(reply, answer, validSiteReply(visible, question, answer) ? visible : undefined);
+      } else {
+        reply.paragraph.textContent = visible;
+        history = [...relevantHistory,
+          {role: "user", content: question}, {role: "assistant", content: visible}];
+      }
     } catch {
       if (signal.reason === "cancelled" || currentRevision !== revision) return;
-      reply.label.textContent = "일반 대화 안내";
-      reply.paragraph.textContent = !browserEngine.ready
-        ? engineState === "unsupported" ? "이 브라우저에서 WebGPU를 사용할 수 없어요." : "모델을 불러오지 못했어요. 연결을 확인하고 메시지를 다시 보내 주세요."
-        : "답변을 마치지 못했어. 한 번 더 말해 줄래?";
+      if (answer) {
+        showSiteReply(reply, answer);
+        status.textContent = "AI 응답이 지연돼 공개 기록을 표시했어요.";
+      } else {
+        reply.label.textContent = "안내";
+        reply.paragraph.textContent = browserEngine.ready
+          ? "답변을 마치지 못했어요. 다시 보내 주세요."
+          : "모델을 시작할 수 없어요. 아래 안내를 확인해 주세요.";
+        input.value = question;
+        resizeInput();
+      }
     } finally {
       clearTimeout(timeout);
       signal.removeEventListener("abort", cancel);
@@ -403,8 +408,7 @@ function initPersona(panel: HTMLElement) {
     if (!browserEngine.ready) browserEngine.dispose();
     activeRequest = null;
     setBusy(false);
-    status.textContent =
-      "답변을 중지했어요. 질문을 바꾸거나 다시 물어볼 수 있습니다.";
+    status.textContent = "중지했어요.";
     if (focusInput) input.focus({ preventScroll: true });
   }
 
@@ -445,12 +449,10 @@ function initPersona(panel: HTMLElement) {
 
   function setView(view: "expanded" | "collapsed") {
     panel.dataset.view = view;
-    try {
-      sessionStorage.setItem(viewKey, view);
-    } catch {
-      // Storage may be disabled by the visitor.
-    }
-    if (view === "expanded") resizeInput();
+    const expanded = view === "expanded";
+    launcher?.setAttribute("aria-expanded", String(expanded));
+    collapseButton?.setAttribute("aria-expanded", String(expanded));
+    if (expanded) resizeInput();
   }
 
   function collapse() {
@@ -465,7 +467,7 @@ function initPersona(panel: HTMLElement) {
     setView("expanded");
     panel.querySelector<HTMLElement>("#persona-title")?.focus({ preventScroll: true });
   });
-  panel.querySelector("[data-persona-collapse]")?.addEventListener("click", collapse);
+  collapseButton?.addEventListener("click", collapse);
   panel.addEventListener("keydown", (event) => {
     if (!standalone && event.key === "Escape" && !event.defaultPrevented && !event.isComposing) {
       event.preventDefault();
@@ -583,6 +585,7 @@ function initPersona(panel: HTMLElement) {
       return;
     const url = new URL(source.href);
     if (url.origin !== location.origin) return;
+    if (!standalone) collapse();
     if (url.pathname !== location.pathname || !url.hash) return;
     const target = document.getElementById(
       decodeURIComponent(url.hash.slice(1)),
@@ -634,8 +637,6 @@ function initPersona(panel: HTMLElement) {
     input.focus({ preventScroll: true });
   }
   window.addEventListener("hashchange", focusFromUrl);
-  input.disabled = false;
-  sendButton.disabled = false;
   showCurrentPage();
   resizeInput();
   focusFromUrl();

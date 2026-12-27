@@ -6,7 +6,6 @@ interface Props {
 }
 
 const { block } = Astro.props;
-const cardClass = block.area === "sidebar" ? "home-sidebar-card surface-section" : "about-info-card";
 
 function safeHref(value: string) {
   if (value.startsWith("/") && !value.startsWith("//")) return value;
@@ -33,7 +32,7 @@ const profileImage = block.type === "profile" ? safeImageSource(block.image) : "
 
 {
   block.type === "profile" ? (
-    <header class="about-profile-hero">
+    <header class="about-profile-hero" data-reveal>
       {profileImage && (
         <img
           src={profileImage}
@@ -51,7 +50,7 @@ const profileImage = block.type === "profile" ? safeImageSource(block.image) : "
       </div>
     </header>
   ) : (
-    <section class={cardClass}>
+    <section class="about-block" data-reveal>
       <h2 class="text-xl font-bold">{block.title}</h2>
       {block.type === "text" && <p class="mt-4 whitespace-pre-line text-sm leading-7 text-[var(--color-muted)]">{block.body}</p>}
       {block.type === "list" && (

@@ -1,0 +1,91 @@
+---
+import { ArrowLeft, ArrowRight, Search } from "@lucide/astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import "@/styles/archive.css";
+
+interface Props {
+  title: string;
+  description: string;
+  scope: "blog" | "project" | "site";
+  count: number;
+}
+const { title, description, scope, count } = Astro.props;
+const { list, input, noun, placeholder } = {
+  blog: { list: "blog-post-list", input: "blog-search", noun: "글", placeholder: "제목, 설명, 태그 검색" },
+  project: { list: "project-list", input: "project-search", noun: "프로젝트", placeholder: "프로젝트, 기술 스택 검색" },
+  site: { list: "site-search-results", input: "site-search-input", noun: "항목", placeholder: "글과 프로젝트 검색" },
+}[scope];
+const next = scope === "blog" ? "/projects/" : "/blog/";
+---
+
+<BaseLayout title={title} description={description} bodyClass="archive-page">
+  <div class="archive-shell" data-archive>
+    <header class="archive-header" data-reveal>
+      <h1><slot name="heading" /></h1>
+      {count > 0 && (
+        <label class="archive-search" for={input}>
+          <Search size={19} stroke-width={1.6} aria-hidden="true" />
+          <span class="sr-only">{placeholder}</span>
+          <input id={input} type="search" placeholder={placeholder} autocomplete="off" aria-controls={list} />
+        </label>
+      )}
+    </header>
+    <div class="archive-toolbar" data-reveal>
+      <slot name="filters" />
+      <p id={`${scope}-search-summary`} class="archive-summary" role="status" aria-atomic="true">
+        {noun} {count}개
+      </p>
+    </div>
+    <section id={list} class="archive-list" aria-label={`${noun} 목록`} data-reveal>
+      <slot />
+      <div id={scope === "site" ? "site-search-empty" : `${scope}-empty`} class="archive-empty" hidden={count > 0}>
+        {count > 0 ? (
+          <>
+            <p>검색 결과가 없습니다.</p>
+            <button type="button" data-clear-search>검색어 지우기</button>
+          </>
+        ) : (
+          <p>아직 등록된 {noun}{scope === "project" ? "가" : "이"} 없습니다.</p>
+        )}
+      </div>
+    </section>
+    <footer class="archive-note" data-reveal>
+      <a href="/"><ArrowLeft size={16} aria-hidden="true" /> 이력으로</a>
+      <a href={next}>{scope === "blog" ? "프로젝트 보기" : "연구 노트 읽기"} <ArrowRight size={16} aria-hidden="true" /></a>
+    </footer>
+  </div>
+</BaseLayout>
+
+<script>
+  function mountArchive() {
+    const archive = document.querySelector<HTMLElement>("[data-archive]");
+    const input = archive?.querySelector<HTMLInputElement>("input[type=search]");
+    if (!archive || !input || input.dataset.searchReady) return;
+
+    input.dataset.searchReady = "true";
+    const summary = archive.querySelector<HTMLElement>(".archive-summary")!;
+    const total = summary.textContent;
+    const empty = archive.querySelector<HTMLElement>(".archive-empty")!;
+    const rows = [...archive.querySelectorAll<HTMLElement>("[data-search]")];
+    const update = () => {
+      const query = input.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      for (const row of rows) {
+        row.hidden = !row.dataset.search!.includes(query);
+        if (!row.hidden) visible++;
+      }
+      summary.textContent = query ? `검색 결과 ${visible}개` : total;
+      empty.hidden = visible > 0;
+    };
+    input.value = new URLSearchParams(location.search).get("q") ?? "";
+    input.addEventListener("input", update);
+    archive.querySelector("[data-clear-search]")?.addEventListener("click", () => {
+      input.value = "";
+      input.focus();
+      update();
+    });
+    update();
+  }
+  mountArchive();
+  document.addEventListener("astro:page-load", mountArchive);
+</script>

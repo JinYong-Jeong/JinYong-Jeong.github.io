@@ -83,8 +83,8 @@ function mountCV() {
     });
   }
 
-  function revealLinkedRecord(scroll = true) {
-    const target = document.getElementById(location.hash.slice(1));
+  function revealLinkedRecord(scroll = true, hash = location.hash) {
+    const target = document.getElementById(hash.slice(1));
     if (target?.matches("[data-file-page]")) {
       showFile(target.id);
       if (scroll) target.scrollIntoView({ block: "start" });
@@ -133,6 +133,12 @@ function mountCV() {
     });
     showFile(fileTabs[0].dataset.file!);
     revealLinkedRecord(!hasClientNavigation());
+    // Astro uses pushState for in-page links. Unhide the tab before it computes the scroll position.
+    root.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
+      if (anchor) revealLinkedRecord(false, anchor.hash);
+    }, { signal });
     window.addEventListener("hashchange", () => revealLinkedRecord(), {
       signal,
     });

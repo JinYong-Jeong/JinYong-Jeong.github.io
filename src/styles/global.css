@@ -14,14 +14,13 @@ body {
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
-  background:
-    radial-gradient(circle at top left, color-mix(in srgb, var(--color-bronze) 12%, transparent), transparent 34rem),
-    radial-gradient(circle at bottom right, color-mix(in srgb, var(--color-secondary) 8%, transparent), transparent 30rem),
-    var(--color-bg);
+  background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
   line-height: 1.65;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -.018em;
 }
 
 input::placeholder,
@@ -576,15 +575,6 @@ svg {
 
 .skip-link:focus { transform: translateY(0); }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 .prose-blog {
   max-width: none;
   color: var(--color-text);
@@ -764,3 +754,28 @@ svg {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+button:not(:disabled), summary { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.site-footer.container-page { width: var(--frame); padding-inline: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal].waiting { opacity: 0; transform: translateY(24px); }
+  [data-reveal].arrive { animation: arrival .85s var(--ease-out) both; }
+  @keyframes arrival {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+@media print { [data-reveal] { opacity: 1 !important; transform: none !important; } }

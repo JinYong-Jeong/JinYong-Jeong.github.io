@@ -1,16 +1,19 @@
 ---
 import { render } from "astro:content";
+import { ArrowLeft, ArrowUpRight } from "@lucide/astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import TableOfContents from "@/components/TableOfContents.astro";
-import TagList from "@/components/TagList.astro";
-import { site, type CategoryKey } from "@/config/site";
+import { site } from "@/config/site";
 import {
   estimateReadingMinutes,
   formatDate,
+  getCategoryUrl,
   getPostSlug,
   getPublishedPosts,
-  type Post
+  getTagUrl,
+  type Post,
 } from "@/lib/content";
+import "@/styles/archive.css";
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -19,62 +22,36 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props as { post: Post };
 const { Content, headings } = await render(post);
-const category = post.data.category as CategoryKey;
+const { title, description, category, date, updated, tags, paper } = post.data;
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description} type="article">
-  <div class="container-page page-wrap">
-    <div class="post-layout grid gap-6">
-      <article class="page-main-panel">
-        <header class="surface-section">
-          <a class="chip focus-ring mb-5 w-fit" href={`/blog/category/${category}/`}>
-            {site.categories[category].label}
-          </a>
-          <h1 class="max-w-4xl text-3xl font-black leading-[1.12] tracking-normal sm:text-5xl">
-            {post.data.title}
-          </h1>
-          <p class="mt-5 max-w-3xl text-lg leading-9 text-[var(--color-muted)]">{post.data.description}</p>
-          <div class="mt-6 flex flex-wrap items-center gap-3 text-sm text-[var(--color-muted)]">
-            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-            {post.data.updated && <span>Updated {formatDate(post.data.updated)}</span>}
-            <span>{estimateReadingMinutes(post.body)} min read</span>
-          </div>
-          <div class="mt-5">
-            <TagList tags={post.data.tags} />
-          </div>
-          {
-            post.data.paper && (
-              <div class="mt-8 border-t subtle-divider pt-6 text-sm text-[var(--color-muted)]">
-                <p class="font-semibold text-[var(--color-text)]">{post.data.paper.title}</p>
-                <p class="mt-1">
-                  {post.data.paper.authors.join(", ")}
-                  {post.data.paper.year ? ` · ${post.data.paper.year}` : ""}
-                  {post.data.paper.venue ? ` · ${post.data.paper.venue}` : ""}
-                </p>
-                {
-                  post.data.paper.url && (
-                    <a class="mt-2 inline-block font-semibold text-[var(--color-accent)] hover:underline" href={post.data.paper.url}>
-                      Paper link →
-                    </a>
-                  )
-                }
-              </div>
-            )
-          }
-        </header>
-        <div class="surface-divider prose-blog surface-section">
-          <Content />
-        </div>
-      </article>
-      <div class="space-y-4 lg:sticky lg:top-24 lg:self-start">
-        <TableOfContents headings={headings} />
-        <div class="home-sidebar-card">
-          <div class="surface-section text-sm leading-7 text-[var(--color-muted)]">
-            <p class="font-semibold text-[var(--color-text)]">기록 원칙</p>
-            <p class="mt-2">문제, 설정, 결과, 다음 액션을 분리해 나중에 다시 검증할 수 있게 남깁니다.</p>
-          </div>
-        </div>
+<BaseLayout title={title} description={description} type="article" bodyClass="archive-page">
+  <article class="archive-shell archive-article">
+    <header class="article-heading" data-reveal>
+      <a class="archive-entry-category" href={getCategoryUrl(category)}>{site.categories[category].label}</a>
+      <h1>{title}</h1>
+      {headings[0]?.text !== description && <p>{description}</p>}
+      <div class="article-meta">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {updated && <time datetime={updated.toISOString()}>수정 {formatDate(updated)}</time>}
+        <span>{estimateReadingMinutes(post.body)}분 읽기</span>
+        {tags.map((tag) => <a href={getTagUrl(tag)}>#{tag}</a>)}
       </div>
+      {paper && (
+        <div class="article-paper">
+          <strong>{paper.title}</strong>
+          <p>{[paper.authors.join(", "), paper.year, paper.venue].filter(Boolean).join(" · ")}</p>
+          {paper.url && <a href={paper.url}>논문 읽기 <ArrowUpRight size={16} aria-hidden="true" /></a>}
+        </div>
+      )}
+    </header>
+    <div class="article-columns">
+      <div class="prose-blog" data-reveal><Content /></div>
+      <TableOfContents headings={headings} />
     </div>
-  </div>
+    <footer class="archive-note">
+      <a href="/blog/"><ArrowLeft size={16} aria-hidden="true" /> 모든 글</a>
+      <a href="#main-content">맨 위로 ↑</a>
+    </footer>
+  </article>
 </BaseLayout>

@@ -10,24 +10,32 @@ interface Props {
 }
 
 const { headings } = Astro.props;
-const visibleHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+// Older entries use H1 for each problem and H2 for the solution below it.
+const visibleHeadings = headings.filter((heading) => heading.depth <= 3);
 ---
 
-{
-  visibleHeadings.length > 0 && (
-    <nav class="surface-main" aria-label="Table of contents">
-      <div class="surface-section">
-        <h2 class="mb-4 text-sm font-bold uppercase tracking-[0.08em] text-[var(--color-accent)]">Contents</h2>
-        <ol class="space-y-2 text-sm">
+{visibleHeadings.length > 0 && (
+  <nav class="article-contents" aria-label="글 목차" data-reveal>
+    <details>
+      <summary>목차</summary>
+      <ol>
         {visibleHeadings.map((heading) => (
-          <li style={`padding-left: ${heading.depth === 3 ? "0.85rem" : "0"}`}>
-            <a class="focus-ring block rounded-lg py-1 text-[var(--color-muted)] hover:text-[var(--color-accent)]" href={`#${heading.slug}`}>
-              {heading.text}
-            </a>
+          <li data-level={heading.depth}>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
           </li>
         ))}
-        </ol>
-      </div>
-    </nav>
-  )
-}
+      </ol>
+    </details>
+  </nav>
+)}
+
+<script>
+  function mountContents() {
+    const contents = document.querySelector<HTMLDetailsElement>(".article-contents details");
+    if (!contents || contents.dataset.ready) return;
+    contents.dataset.ready = "true";
+    contents.open = matchMedia("(min-width: 961px)").matches;
+  }
+  mountContents();
+  document.addEventListener("astro:page-load", mountContents);
+</script>

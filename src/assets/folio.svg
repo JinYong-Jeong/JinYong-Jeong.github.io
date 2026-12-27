@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1440" viewBox="0 0 900 1200">
+<defs>
+  <linearGradient id="cloth" x1=".15" y1=".05" x2=".8" y2="1">
+    <stop stop-color="#436559"/><stop offset=".38" stop-color="#254e43"/><stop offset="1" stop-color="#102f29"/>
+  </linearGradient>
+  <linearGradient id="gilt" x1="0" y1="1" x2="1" y2="0">
+    <stop stop-color="#c68f46"/><stop offset=".3" stop-color="#e0ba74"/><stop offset=".65" stop-color="#ffe6a5"/><stop offset="1" stop-color="#c29b5d"/>
+  </linearGradient>
+  <linearGradient id="binding">
+    <stop stop-color="#061913" stop-opacity=".9"/><stop offset=".09" stop-color="#7b9a88" stop-opacity=".35"/>
+    <stop offset=".5" stop-color="#275041" stop-opacity="0"/><stop offset=".81" stop-color="#051f16" stop-opacity=".65"/>
+    <stop offset=".88" stop-color="#97ac92" stop-opacity=".24"/><stop offset="1" stop-color="#244b3e" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path stroke="#afd0a8" stroke-opacity=".12" d="M0 0H4M0 2H4"/><path stroke="#000" stroke-opacity=".2" d="M1 0V4M3 0V4"/>
+  </pattern>
+  <path id="star" d="M0 -24 Q1 -1 19 0 Q1 1 0 24 Q-1 1 -19 0 Q-1 -1 0 -24" fill="#f7db90"/>
+  <g id="corner">
+    <path d="M0 104V0H104M0 62Q0 0 62 0M18 88V18H88" stroke="#eec87d" fill="none" stroke-width="3.2"/>
+    <use xlink:href="#star" transform="translate(42 42) scale(.7)"/>
+  </g>
+  <path id="hill" d="M0 0 Q105 -114 185 -63 C425 107 482 -256 651 -163 Q754 -106 904 -252" fill="none"/>
+  <g id="ridge" stroke="#e4c27b" stroke-width="1.6">
+    <use xlink:href="#hill"/><use xlink:href="#hill" transform="translate(0 9)"/>
+    <use xlink:href="#hill" transform="translate(0 18)"/><use xlink:href="#hill" transform="translate(0 27)"/>
+    <use xlink:href="#hill" transform="translate(0 36)"/><use xlink:href="#hill" transform="translate(0 45)"/>
+  </g>
+  <clipPath id="frame"><rect x="106" y="62" width="730" height="1076"/></clipPath>
+</defs>
+<path fill="url(#cloth)" d="M0 0H900V1200H0Z"/>
+<path fill="url(#weave)" d="M0 0H900V1200H0Z"/>
+<g stroke="url(#gilt)" fill="none">
+  <rect stroke-width="3.6" x="89" y="44" width="765" height="1112" rx="2"/>
+  <rect stroke-width="1.65" x="106" y="62" width="730" height="1076"/>
+  <circle cx="472" cy="608" r="185" stroke-width="1.7"/>
+  <circle cx="472" cy="608" r="208" stroke-width="2.8" stroke-dasharray="2 10"/>
+  <ellipse cx="472" cy="608" rx="307" ry="138" transform="rotate(-35 472 608)" stroke-width="2.3"/>
+</g>
+<g clip-path="url(#frame)" opacity=".8">
+  <g transform="translate(0 1080)">
+    <use xlink:href="#ridge"/><use xlink:href="#ridge" y="54"/><use xlink:href="#ridge" y="108"/><use xlink:href="#ridge" y="162" opacity=".5"/>
+  </g>
+  <g transform="translate(930 1080) scale(-1 .83)" opacity=".82">
+    <use xlink:href="#ridge"/><use xlink:href="#ridge" y="54"/><use xlink:href="#ridge" y="108"/><use xlink:href="#ridge" y="162"/>
+  </g>
+</g>
+<use xlink:href="#corner" x="89" y="44"/><use xlink:href="#corner" transform="translate(854 44) scale(-1 1)"/>
+<use xlink:href="#corner" transform="translate(89 1156) scale(1 -1)"/><use xlink:href="#corner" transform="translate(854 1156) scale(-1)"/>
+<g fill="#f7db90">
+  <use xlink:href="#star" x="296" y="494"/><use xlink:href="#star" transform="translate(650 720) scale(1.35)"/>
+  <circle r="8" cx="472" cy="423"/><circle r="5" cx="287" cy="608"/>
+  <circle r="7" cx="715" cy="418"/><circle r="6" cx="257" cy="811"/>
+  <circle r="5" cx="657" cy="608"/><circle r="8" cx="472" cy="793"/>
+</g>
+<g font-family="Georgia,serif" text-anchor="middle" fill="url(#gilt)">
+  <text x="472" y="160" font-size="25" letter-spacing="9">JINYONG JEONG</text>
+  <text x="472" y="306" font-size="112" letter-spacing="-4">Field Notes</text>
+</g>
+<path fill="url(#binding)" d="M0 0H78V1200H0Z"/>
+<path d="M27 14V1186M36 14V1186" stroke="#c9a76e" stroke-width="2.6" opacity=".68"/>
+</svg>

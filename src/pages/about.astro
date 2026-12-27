@@ -13,16 +13,16 @@ const sidebarBlocks = page.blocks.filter((block) => block.area === "sidebar");
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <div class="container-page page-wrap">
+  <div class="about-page">
     <a class="profile-back" href="/">
       <ArrowLeft size={14} aria-hidden="true" /> Back to profile
     </a>
-    <div class="page-layout">
-      <section class="page-main-panel">
+    <div class="about-layout">
+      <section class="about-main">
         {profileBlocks.map((block) => <AboutBlock block={block} />)}
         {
           contentBlocks.length > 0 && (
-            <div class="about-content-grid">
+            <div class="about-body">
               {contentBlocks.map((block) => (
                 <AboutBlock block={block} />
               ))}
@@ -33,7 +33,7 @@ const sidebarBlocks = page.blocks.filter((block) => block.area === "sidebar");
 
       {
         sidebarBlocks.length > 0 && (
-          <aside class="home-sidebar-stack lg:sticky lg:top-24 lg:self-start">
+          <aside class="about-links" data-reveal>
             {sidebarBlocks.map((block) => (
               <AboutBlock block={block} />
             ))}
@@ -55,5 +55,21 @@ const sidebarBlocks = page.blocks.filter((block) => block.area === "sidebar");
   }
   .profile-back:hover {
     color: var(--color-primary);
+  }
+  .about-page { width: var(--frame); margin: calc(var(--rhythm) * .36) auto var(--rhythm); }
+  .about-layout { display: grid; grid-template-columns: minmax(0,1fr) 18%; gap: 10%; }
+  .about-body { margin-top: var(--space-10); }
+  .about-links { align-self: start; position: sticky; top: calc(var(--header-height) + 24px); }
+  .about-page :global(.about-block) { padding-block: var(--space-8); border-top: 1px solid var(--color-border); }
+  .about-page :global(.about-profile-hero) { background: none; padding: 0; border: none; align-items: center; }
+  .about-page :global(.about-profile-hero img) { border-radius: 50%; }
+  .about-page :global(.about-profile-hero h1) { font: 440 clamp(3.2rem,6vw,6.5rem)/1 var(--font-serif); letter-spacing: -.05em; color: var(--color-primary); }
+  .about-page :global(.chip) { background: none; border: none; padding: 0 8px 0 0; font-size: .95rem; }
+  .about-page :global(.about-profile-hero .chip) { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+  .about-page :global(.about-block h2) { font-weight: 590; color: var(--color-primary); }
+  @media (min-width: 900px) { .about-page :global(.about-profile-hero) { grid-template-columns: 112px 1fr; gap: 32px; } }
+  @media (max-width: 760px) {
+    .about-layout { display: block; }
+    .about-links { position: static; }
   }
 </style>

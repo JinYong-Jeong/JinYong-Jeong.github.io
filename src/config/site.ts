@@ -18,7 +18,7 @@ export const site = {
   },
   nav: [
     { label: "CV", href: "/" },
-    { label: "Work", href: "/projects/" },
+    { label: "Projects", href: "/projects/" },
     { label: "Writing", href: "/blog/" },
     { label: "Chat", href: "/chat/" }
   ],

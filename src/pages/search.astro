@@ -1,148 +1,55 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import PageHero from "@/components/PageHero.astro";
-import Sidebar from "@/components/Sidebar.astro";
+import { ArrowUpRight } from "@lucide/astro";
+import Archive from "@/components/Archive.astro";
 import { site } from "@/config/site";
-import {
-  formatDate,
-  getAllProjects,
-  getFeaturedProjects,
-  getPostUrl,
-  getProjectUrl,
-  getPublishedPosts,
-} from "@/lib/content";
+import { formatDate, getAllProjects, getPostUrl, getProjectUrl, getPublishedPosts } from "@/lib/content";
 
 const posts = await getPublishedPosts();
 const projects = await getAllProjects();
-const sidebarProjects = await getFeaturedProjects(3);
-
-const searchItems = [
+const items = [
   ...posts.map((post) => ({
-    type: "post",
+    type: site.categories[post.data.category].label,
     title: post.data.title,
     description: post.data.description,
     href: getPostUrl(post),
-    meta: `${site.categories[post.data.category].label} · ${formatDate(post.data.date)}`,
-    tokens: [
-      post.data.title,
-      post.data.description,
-      post.data.category,
-      ...post.data.tags,
-    ].join(" "),
+    date: post.data.date,
+    updated: false,
+    tokens: [post.data.category, ...post.data.tags],
   })),
   ...projects.map((project) => ({
-    type: "project",
+    type: "Project",
     title: project.data.title,
     description: project.data.description,
     href: getProjectUrl(project),
-    meta: `Project · ${formatDate(project.data.date)}`,
-    tokens: [
-      project.data.title,
-      project.data.description,
-      ...project.data.techStack,
-    ].join(" "),
+    date: project.data.date,
+    updated: project.data.source === "github",
+    tokens: [project.data.status, ...project.data.techStack],
   })),
 ];
 ---
 
-<BaseLayout title="Search" description="글과 프로젝트를 통합 검색합니다.">
-  <div class="container-page page-wrap">
-    <div class="page-layout">
-      <section class="page-main-panel">
-        <PageHero
-          kicker="Unified Search"
-          title="Search"
-          description="글 제목, 설명, 태그, 프로젝트 설명을 한 번에 찾습니다."
-        />
-        <div class="page-toolbar">
-          <label class="block">
-            <span class="sr-only">Search all content</span>
-            <input
-              id="site-search-input"
-              type="search"
-              placeholder="예: LoRA, Flower, quantization, evaluation"
-              class="page-search-input"
-            />
-          </label>
-        </div>
-        <p id="site-search-summary" class="page-result-summary">
-          총 {searchItems.length}개의 항목
-        </p>
-
-        <section id="site-search-results" class="content-card-list">
-          {
-            searchItems.map((item) => (
-              <a
-                href={item.href}
-                class="content-row-card focus-ring block py-6"
-                data-search-item
-                data-search-text={item.tokens.toLowerCase()}
-              >
-                <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--color-muted)]">
-                  <span class="chip">
-                    {item.type === "post" ? "Post" : "Project"}
-                  </span>
-                  <span>{item.meta}</span>
-                </div>
-                <h2 class="mt-4 text-[1.55rem] font-bold leading-[1.25] tracking-normal text-[var(--color-text)]">
-                  {item.title}
-                </h2>
-                <p class="mt-3 max-w-3xl text-sm leading-7 text-[var(--color-muted)]">
-                  {item.description}
-                </p>
-              </a>
-            ))
-          }
-        </section>
-        <div id="site-search-empty" class="hidden page-empty-state">
-          일치하는 결과가 없습니다. 다른 키워드로 다시 검색해보세요.
-        </div>
-      </section>
-
-      <Sidebar projects={sidebarProjects} />
-    </div>
-  </div>
-
-  <script>
-    function mountSiteSearch() {
-      const params = new URLSearchParams(window.location.search);
-      const initialQuery = params.get("q") || "";
-      const input =
-        document.querySelector<HTMLInputElement>("#site-search-input");
-      if (!input || input.dataset.searchReady) return;
-      input.dataset.searchReady = "true";
-      const summary = document.querySelector("#site-search-summary");
-      const emptyState = document.querySelector("#site-search-empty");
-      const items = Array.from(document.querySelectorAll("[data-search-item]"));
-
-      if (input) input.value = initialQuery;
-
-      const update = () => {
-        const query = String(input?.value || "")
-          .trim()
-          .toLowerCase();
-        let visible = 0;
-
-        for (const item of items) {
-          const text = item.getAttribute("data-search-text") || "";
-          const match = !query || text.includes(query);
-          item.toggleAttribute("hidden", !match);
-          if (match) visible += 1;
-        }
-
-        if (summary) {
-          summary.textContent = query
-            ? `"${query}" 검색 결과 ${visible}개`
-            : `총 ${items.length}개의 항목`;
-        }
-
-        emptyState?.classList.toggle("hidden", visible !== 0);
-      };
-
-      input?.addEventListener("input", update);
-      update();
-    }
-    mountSiteSearch();
-    document.addEventListener("astro:page-load", mountSiteSearch);
-  </script>
-</BaseLayout>
+<Archive title="Search" description="글과 프로젝트를 통합 검색합니다." scope="site" count={items.length}>
+  <Fragment slot="heading">Site <em>search</em></Fragment>
+  {items.map((item) => (
+    <a
+      href={item.href}
+      class="archive-entry"
+      data-search-item
+      data-search={`${item.title} ${item.description} ${item.type} ${item.tokens.join(" ")}`.toLocaleLowerCase()}
+    >
+      <div class="archive-entry-meta">
+        <span class="archive-entry-category">{item.type}</span>
+        <time datetime={item.date.toISOString()}>
+          {item.updated ? "업데이트 " : ""}{formatDate(item.date)}
+        </time>
+      </div>
+      <div class="archive-entry-body">
+        <h2>
+          {item.title}
+          <ArrowUpRight class="archive-title-arrow" size={27} stroke-width={1.35} aria-hidden="true" />
+        </h2>
+        <p>{item.description}</p>
+      </div>
+    </a>
+  ))}
+</Archive>

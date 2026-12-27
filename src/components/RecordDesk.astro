@@ -2,15 +2,11 @@
 import { Image, getImage } from "astro:assets";
 import { cv } from "@/config/cv";
 import dragon from "../../engineering/design/logo2.png";
-import study from "../../engineering/design/bg.png";
+import cover from "@/assets/folio.svg";
+import { X, ArrowLeft, ArrowRight, ArrowUpRight } from "@lucide/astro";
 import "@/styles/record-desk.css";
 
-const wood = await getImage({
-  src: study,
-  width: 1200,
-  format: "webp",
-  quality: 78,
-});
+const stamp = await getImage({src:dragon, width:344, format:"webp"});
 const fedops = cv.work.find((work) => work.id === "fedops")!;
 const studyMaterials = cv.work.find((work) => work.id === "aing")!;
 const chapters = [
@@ -22,7 +18,7 @@ const chapters = [
     heading: cv.education.school,
     subtitle: cv.education.degree,
     description:
-      "언어 모델이 어떤 도구를 선택하고, 그 결과로 어떻게 답을 만드는지 공부합니다.",
+      "언어 모델이 도구를 고르고 그 결과로 답을 만드는 과정을 공부합니다.",
     evidence: "재학 기간",
     detail: cv.education.period,
     href: "#education",
@@ -37,9 +33,9 @@ const chapters = [
     heading: fedops.title,
     subtitle: "모델을 공유하고 에이전트에 연결하는 일",
     description:
-      "팀에서 FedOps의 모델 저장소와 Agent Studio를 연결하는 개발에 참여했습니다. 공유한 모델을 에이전트의 도구로 쓰는 과정입니다.",
+      "공유한 모델을 도구로 쓸 수 있도록 모델 저장소와 Agent Studio를 연결하는 개발에 참여했습니다.",
     evidence: "Interactive CV",
-    detail: "이 기록집과 방문자의 브라우저에서 답하는 챗봇도 직접 만들었습니다.",
+    detail: "이 기록집과 브라우저에서 답하는 챗봇도 만들었습니다.",
     href: "#fedops",
     link: "프로젝트 기록 보기",
     question: "FedOps에서 어떤 개발에 참여했나요?",
@@ -69,7 +65,7 @@ const chapters = [
     description:
       "동료들과 ResNet 주니어 스터디 교재를 만들었습니다. 논문 속 잔차 연결을 PyTorch로 구현하고 CIFAR-10으로 실험하는 과정입니다.",
     evidence: "학회 발표",
-    detail: "한국데이터사이언스학회 추계종합학술대회에서 System 1 연구를 구두 발표했습니다.",
+    detail: "한국데이터사이언스학회에서 System 1 연구를 구두 발표했습니다.",
     href: studyMaterials.href,
     link: "ResNet 교육자료 보기",
     question: "ResNet 스터디에서 무엇을 직접 구현하나요?",
@@ -83,30 +79,51 @@ const chapters = [
   data-open="false"
   tabindex="-1"
   aria-label="정진용의 기록집"
-  style={`--rd-study: url('${wood.src}')`}
 >
   <div class="rd-scene">
-    <div class="rd-room-light" aria-hidden="true"></div>
-    <div class="rd-table" aria-hidden="true"></div>
-    <div class="rd-window-shadow" aria-hidden="true"></div>
-    <div class="rd-pencil" aria-hidden="true"><i></i></div>
-    <span class="rd-desk-caption" aria-hidden="true">THE PERSONAL ARCHIVE</span>
-    <button
-      type="button"
-      class="rd-close"
-      data-book-close
-      hidden
-      aria-label="기록집 덮기"><span aria-hidden="true">×</span> 덮기</button
-    >
-
-    <div class="rd-book">
-      <div class="rd-cast-shadow" aria-hidden="true"></div>
-      <div class="rd-back-board" aria-hidden="true"></div>
-      <div class="rd-page-block" aria-hidden="true"></div>
-      <div class="rd-ribbon" aria-hidden="true"></div>
-
-      <div
-        class="rd-spread"
+    <div class="rd-cover-front">
+      <svg viewBox="0 0 700 620" class="rd-sky" fill="none" aria-hidden="true">
+        <defs>
+          <path id="compass" d="M0-21Q1-1 16 0Q1 1 0 21Q-1 1-16 0Q-1-1 0-21" fill="currentColor" />
+        </defs>
+        <g stroke="currentColor" stroke-width=".87" opacity=".65">
+          <ellipse cx="350" cy="310" rx="349" ry="165" transform="rotate(-26 350 310)" />
+          <ellipse cx="350" cy="310" rx="309" ry="209" transform="rotate(26 350 310)" stroke-dasharray="2 5" />
+          <circle cx="350" cy="310" r="262" stroke-dasharray="1.5 5.2" />
+          <path d="M82 310h17m503 0h17M350 39v17m0 507v17" />
+        </g>
+        <g class="rd-stars">
+          <use href="#compass" x="117" y="185"/><use href="#compass" transform="translate(581 459) scale(.89)" />
+          <use href="#compass" transform="translate(554 97) scale(.5)" />
+          <use href="#compass" transform="translate(146 526) scale(.48)" />
+        </g>
+        <g fill="currentColor">
+          <circle cx="103" cy="482" r="5.2"/><circle cx="613" cy="310" r="4.6"/>
+          <circle cx="88" cy="309" r="2.8"/><circle cx="446" cy="66" r="3.3"/>
+          <circle cx="599" cy="147" r="5.5"/>
+        </g>
+      </svg>
+      <div class="rd-shadow"></div>
+      <button type="button" class="rd-open" data-book-open aria-expanded="false"
+        aria-controls="personal-record-pages" aria-label="정진용의 기록집 펼치기" hidden>
+        <span class="rd-fallback">
+          <img class="rd-print" src={cover.src} alt="" width="900" height="1200" fetchpriority="high"/>
+          <img class="rd-stamp" src={stamp.src} alt="" width="344" height="344"/>
+        </span>
+        <canvas class="rd-canvas" aria-hidden="true"></canvas>
+      </button>
+      <noscript><a class="rd-nojs" href="#experience">학력과 활동 읽기 ↗</a></noscript>
+    </div>
+    <div class="rd-reader">
+      <button type="button" class="rd-close" data-book-close hidden aria-label="기록집 덮기"><X size={18}/> 덮기</button>
+      <div class="rd-book">
+        <div class="rd-cover-inside" aria-hidden="true">
+          <Image src={dragon} width={75} height={75} alt="" format="webp"/>
+          <p>Field <em>Notes</em></p>
+          <ol>{chapters.map((chapter,i) => <li><i>0{i+1}</i>{chapter.label}</li>)}</ol>
+          <small>Jinyong Jeong</small>
+        </div>
+        <div class="rd-spread"
         id="personal-record-pages"
         aria-hidden="true"
         inert
@@ -173,20 +190,20 @@ const chapters = [
                   data-book-question={chapter.question}
                   data-book-topic={chapter.topic}
                 >
-                  이 챕터에 대해 묻기 <span aria-hidden="true">↗</span>
+                  질문하기 <ArrowUpRight size={15}/>
                 </button>
               </article>
             ))
           }
           <nav class="rd-page-nav" aria-label="기록집 페이지">
             <button type="button" data-book-prev aria-label="이전 기록"
-              ><span aria-hidden="true">←</span></button
+              ><ArrowLeft size={18}/></button
             >
             <span class="rd-page-count" aria-hidden="true"
               ><span data-book-number>01</span><i>/</i>{String(chapters.length).padStart(2, "0")}</span
             >
             <button type="button" data-book-next aria-label="다음 기록"
-              ><span aria-hidden="true">→</span></button
+              ><ArrowRight size={18}/></button
             >
           </nav>
           <span class="rd-binding" aria-hidden="true"></span>
@@ -194,63 +211,11 @@ const chapters = [
         <div class="rd-turn-sheet" aria-hidden="true"><span>J / J</span></div>
       </div>
 
-      <div class="rd-cover">
-        <div class="rd-cover-front">
-          <div class="rd-cover-grain" aria-hidden="true"></div>
-          <span class="rd-cover-edition">A PERSONAL RECORD · VOL 01</span>
-          <span class="rd-seal" aria-hidden="true"
-            ><Image
-              src={dragon}
-              alt=""
-              width={220}
-              height={220}
-              format="webp"
-              loading="eager"
-            /></span
-          >
-          <span class="rd-cover-name">Jinyong<br />Jeong</span>
-          <span class="rd-cover-subtitle">배우고, 만들고, 함께한 기록</span>
-          <span class="rd-cover-line" aria-hidden="true"></span>
-          <span class="rd-cover-year">정진용 · PERSONAL ARCHIVE</span>
-          <button
-            type="button"
-            class="rd-open"
-            data-book-open
-            aria-expanded="false"
-            aria-controls="personal-record-pages"
-            hidden
-            ><span>나의 기록 펼치기</span><span aria-hidden="true">↗</span
-            ></button
-          >
-          <noscript
-            ><a class="rd-nojs" href="#experience">학력과 활동 읽기 ↗</a
-            ></noscript
-          >
-        </div>
-        <div class="rd-cover-inside" aria-hidden="true">
-          <span class="rd-inside-eyebrow">THIS BOOK BELONGS TO</span>
-          <span class="rd-inside-name">Jinyong<br />Jeong</span>
-          <span class="rd-inside-rule"></span>
-          <p>하나의 직함보다,<br />여러 개의 기록으로</p>
-          <ol>{chapters.map((chapter) => <li>{chapter.category}</li>)}</ol>
-          <Image
-            src={dragon}
-            alt=""
-            width={120}
-            height={120}
-            format="webp"
-            loading="lazy"
-          />
-          <span class="rd-inside-colophon"
-            >GACHON UNIVERSITY<br />LEARNING / MAKING / SHARING</span
-          >
-        </div>
       </div>
-      <div class="rd-spine" aria-hidden="true"><span>JINYONG JEONG</span></div>
-    </div>
     <p class="rd-scene-note">
-      <span data-book-hint>책을 펼쳐 네 가지 기록을 살펴보세요.</span>
+      <span data-book-hint></span>
     </p>
+    </div>
   </div>
   <p
     class="rd-live"

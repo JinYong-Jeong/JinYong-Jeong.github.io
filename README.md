@@ -1,6 +1,6 @@
 # Jinyong Jeong — Interactive CV
 
-정진용의 학업과 연구, 개발, 동아리 활동을 담은 Astro 기반 인터랙티브 CV입니다. 책상 위 기록집에서 관심 있는 페이지를 펼치고, 그 경험에 관해 페르소나 챗봇과 대화하거나 연결된 이력과 원문을 읽을 수 있습니다.
+정진용의 학업과 연구, 개발, 동아리 활동을 담은 Astro 기반 인터랙티브 CV입니다. 3D 기록집에서 관심 있는 페이지를 펼치고, 그 경험에 관해 사이트 안내에 질문하거나 연결된 이력과 원문을 읽을 수 있습니다.
 
 사이트: <https://jinyong-jeong.github.io>
 
@@ -25,13 +25,31 @@ npm run build
 
 ## 방문자 브라우저에서 실행하는 챗봇
 
-넓은 화면에서는 본문 오른쪽에 대화창이 열린 채로 시작합니다. 작은 화면에서는 용 문양의 말풍선을 누르면 화면 아래에 대화창이 열립니다. 같은 탭에서는 방문자가 직접 선택한 열림·접힘 상태를 기억합니다. WebGPU를 지원하는 Chrome에서는 wllama가 [jjmethod의 병합 GGUF](https://huggingface.co/wlsdyd5373/jjmethod)를 받아 방문자의 기기에서 실행합니다. 모델 파일은 약 1.1GB입니다. 준비 중에도 공개 CV 기록에 대해 질문할 수 있습니다.
+오른쪽 아래 아바타를 누르거나 `/?ask=1`을 열면 공개 이력과 현재 페이지에 관해 질문할 수 있습니다. 첫 방문에는 언어 모델을 받지 않습니다.
 
-대화창 상단에서 **일반 대화**와 **CV·사이트**를 선택할 수 있습니다. 일반 대화는 [원래 말투 가중치를 병합한 GGUF](https://huggingface.co/wlsdyd5373/jjmethod/tree/255fb2e0dac754251c9d1f8943519c971dfadd51/gguf)와 학습 때의 채팅 프롬프트를 사용합니다. CV·사이트는 공개 이력과 현재 페이지에서 근거가 있는 답변을 구성합니다. 첫 방문은 CV·사이트로 열고 같은 탭에서는 마지막 모드를 기억합니다. 모드를 바꿔도 각 대화의 이력과 입력 초안이 유지되며, 새 대화는 선택한 모드만 초기화합니다.
+| 화면 | 모델 | 시작 방법 |
+| --- | --- | --- |
+| 사이트 안내 | [Qwen3-1.7B Q4_K_M](https://huggingface.co/unsloth/Qwen3-1.7B-GGUF) · 개인 말투 학습 미적용 | ‘AI 켜기’로 1.11 GB 다운로드. 준비 중에도 출처가 있는 즉답 사용 가능 |
+| `/chat/` 진용과 대화 | [Qwen3.5-4B Q4_K_M](https://huggingface.co/wlsdyd5373/jinyong-persona-qwen3.5-4b-wllama) · 말투 학습 후 병합한 checkpoint-768 | 첫 생성 요청이나 ‘미리 받기’로 2.49 GB 로드 |
 
-모델 파일은 해당 탭의 메모리에서만 사용합니다. 새로고침·외부 사이트 이동·탭 종료처럼 실제 문서를 떠나는 `pagehide`에서는 AI 실행을 종료합니다. 브라우저의 뒤로 가기 캐시에서 문서가 복원되면 모델을 다시 준비합니다. 관리자 화면은 기존 독립 문서 방식으로 이동합니다. WebGPU 미지원 환경에서는 공개 기록 검색과 근거 링크를 이용할 수 있습니다.
+WebGPU와 WebAssembly JSPI를 지원하는 Chrome에서 실행합니다. 중지와 메모리 해제를 지원하며, 실제 문서를 떠날 때 대화와 가중치를 따로 저장하지 않습니다. 사이트 내의 글과 CV를 오갈 때에는 안내 대화창을 유지합니다.
 
-로컬에서는 `npm run dev`로 같은 기능을 확인할 수 있습니다. 빌드 후 `dist/`를 HTTPS 정적 호스팅 또는 localhost에서 제공해도 동작합니다.
+### 4B 다운로드와 로컬 미리보기
+
+기본 설정은 브라우저 전용 공개 저장소의 고정된 리비전입니다. 파일을 한 번씩 다운로드하고 임시 파일을 브라우저의 사이트 전용 저장소(OPFS)에 씁니다. 준비가 끝나거나 중단되면 삭제합니다. 탭을 강제 종료한 경우 다음 `/chat/` 방문 시 중단된 파일을 정리합니다. 브라우저에 임시 공간이 부족할 때는 도움말에서 이미 받은 GGUF 파일 7개를 직접 선택할 수 있습니다.
+
+일반 정적 배포에서는 추가 설정이 필요 없습니다. 이 컴퓨터에 있는 모델을 먼저 읽고 싶다면 아래 로컬 미리보기를 사용합니다.
+
+저장소 **바깥**의 형제 디렉터리 `../private-models/`에 [설정](src/config/models.ts)에 지정된 7개 wllama용 GGUF를 둡니다. `npm run dev` 또는 다음 명령으로 확인합니다.
+
+```sh
+npm run build
+npm run preview:local -- --port 4321
+```
+
+로컬 전용 서버는 같은 출처의 루프백 요청에만 파일 범위를 제공합니다. 가중치는 빌드에 포함되지 않습니다. 파일이 없으면 공개 저장소를 사용합니다. 도움말에서 선택한 파일은 서버로 보내지 않습니다.
+
+별도로 공개가 허용된 파일 호스팅을 쓸 경우 빌드 시 `PUBLIC_PERSONA_MODEL_BASE`에 HTTPS 디렉터리를 지정할 수 있습니다. 해당 서버는 CORS를 지원해야 합니다. 빈 문자열로 지정하면 네트워크 모델을 비활성화합니다. 이 값은 브라우저에서 보이므로 토큰, 서명 URL이나 비공개 자격 증명을 넣지 마세요.
 
 ## 수정할 파일 찾기
 
@@ -43,7 +61,7 @@ npm run build
 | 홈 섹션 구성과 스타일 | `src/pages/index.astro`, `src/styles/cv.css` |
 | 홈 목차·프로젝트 파일·이메일 복사 | `src/scripts/cv.ts` |
 | 공개 페이지 이동·챗봇 유지·앵커 복원 | `src/layouts/BaseLayout.astro`, `src/scripts/public-navigation.ts`, `src/components/PersonaGuide.astro` |
-| 인터랙티브 기록집 | `src/components/RecordDesk.astro`, `src/scripts/record-desk.ts` |
+| 인터랙티브 기록집 | `src/components/RecordDesk.astro`, `src/scripts/record-desk.ts`, `src/scripts/folio.ts` |
 | 페르소나의 공개 근거와 대화 | `src/config/persona.ts`, `src/lib/persona.ts`, `src/components/PersonaGuide.astro` |
 | 현재 페이지 질문과 본문 근거 선택 | `src/lib/persona-page.ts`, `src/scripts/persona-guide.ts` |
 | Writing / Work 목록과 공통 스타일 | `src/pages/blog/index.astro`, `src/pages/projects/index.astro`, `src/styles/archive.css` |

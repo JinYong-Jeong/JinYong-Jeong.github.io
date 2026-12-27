@@ -1,6 +1,7 @@
 ---
-import { ArrowUpRight, ArrowUp, Minus, RotateCcw } from "@lucide/astro";
+import { ArrowUpRight, ArrowUp, Minus, RotateCcw, MessageCircle } from "@lucide/astro";
 import avatar from "@/assets/jinyong-avatar.webp";
+import { models } from "@/config/models";
 import { personaStarters } from "@/config/persona";
 import { getAllProjects } from "@/lib/content";
 import { projectSnapshot } from "@/lib/persona";
@@ -10,7 +11,8 @@ interface Props {
   emblemSrc?: string;
   standalone?: boolean;
 }
-const { emblemSrc, standalone = false } = Astro.props;
+const { standalone = false } = Astro.props;
+const model = standalone ? models.persona : models.site;
 const projects = standalone ? undefined : projectSnapshot(await getAllProjects());
 const mode = standalone ? "general" : "cv";
 const Container = standalone ? "section" : "aside";
@@ -20,7 +22,7 @@ const Container = standalone ? "section" : "aside";
   class="persona-guide"
   id="persona-guide"
   data-chat-mode={mode}
-  data-view={standalone ? "expanded" : undefined}
+  data-view={standalone ? "expanded" : "collapsed"}
   data-project-archive={JSON.stringify(projects)}
   transition:persist={standalone ? "persona-chat-page" : "persona-guide"}
   aria-labelledby="persona-title"
@@ -33,12 +35,12 @@ const Container = standalone ? "section" : "aside";
           <img src={avatar.src} width="384" height="384" alt="정진용의 AI 아바타 초상" />
         </span>
         <div class="persona-heading-text">
-          {standalone ? <h1 id="persona-title">진용과 대화</h1> : <h2 id="persona-title" tabindex="-1">정진용의 CV 안내</h2>}
-          {standalone ? <p class="persona-current-page">정진용의 말투를 학습한 AI</p> : <p class="persona-current-page" data-persona-current-page></p>}
+          {standalone ? <h1 id="persona-title">진용과 대화</h1> : <h2 id="persona-title" tabindex="-1">사이트 안내</h2>}
+          {standalone ? <p class="persona-current-page">{model.label} · 진용의 말투를 학습한 AI</p> : <p class="persona-current-page" data-persona-current-page></p>}
         </div>
       </div>
-      {standalone ? <a class="persona-route-link" href="/?ask=1" data-astro-reload>CV에 질문하기 <ArrowUpRight size={15} /></a> : <button class="persona-collapse" type="button" data-persona-collapse
-        aria-label="AI 챗봇 접기" title="대화창 접기" aria-controls="persona-guide" aria-expanded="true">
+      {standalone ? <a class="persona-route-link" href="/?ask=1" data-astro-reload>사이트에 질문 <ArrowUpRight size={15} /></a> : <button class="persona-collapse" type="button" data-persona-collapse
+        aria-label="AI 챗봇 접기" title="대화창 접기" aria-controls="persona-guide" aria-expanded="false">
         <Minus size={19} aria-hidden="true" />
       </button>}
     </header>
@@ -46,71 +48,56 @@ const Container = standalone ? "section" : "aside";
     <div class="persona-conversation" data-persona-scroll tabindex="-1">
       <div class="persona-introduction">
         <p id="persona-description">
-          {standalone ? "대화는 이 탭에서만 처리해요. AI 답변이 처음 필요할 때 모델 1.11GB를 내려받아요." : "공개 이력과 지금 읽는 페이지를 바탕으로 답해요."}
+          {standalone ? "대화는 이 탭에서만 처리해요." : "공개 이력과 지금 읽는 페이지에서 답을 찾아요."}
         </p>
-        <div
-          class="persona-engine"
-          data-persona-engine-panel
-          data-engine-state="idle"
-          hidden={!standalone}
-        >
-          <div class="persona-engine-heading">
-            <span class="persona-mode" data-persona-mode>
-              <i aria-hidden="true"></i><span data-persona-mode-label
-                >AI 대기 중</span
-              >
-            </span>
-            <button type="button" class="persona-retry" data-persona-unload hidden>모델 메모리 해제</button>
-          </div>
-          <progress
-            class="persona-load-progress"
-            data-persona-load-progress
-            max="1"
-            aria-label="AI 준비 진행률"
-            hidden></progress>
-          <p class="persona-load-detail" data-persona-load-detail hidden></p>
-          <p
-            class="persona-sr-only"
-            data-persona-engine-status
-            role="status"
-            aria-atomic="true"
-          >
-          </p>
-        </div>
       </div>
       <div data-persona-thread={mode}>
-      <div class="persona-welcome" data-persona-welcome>
-        <p>{mode === "cv" ? "어떤 경험이 궁금하세요?" : "무슨 얘기 할까?"}</p>
-        <div class="persona-starters">
-          {
-            (mode === "cv" ? personaStarters : ["야 뭐해", "오늘 좀 지쳤어", "영화랑 산책 중에 뭐 할까?"]).map((question, index) => (
-              <button type="button" data-persona-question={question} data-page-starter={mode === "cv" && index === 0 ? "" : undefined}>
-                <span>{question}</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </button>
-            ))
-          }
+        <div class="persona-welcome" data-persona-welcome>
+          <p>{mode === "cv" ? "어떤 경험이 궁금하세요?" : "무슨 얘기 할까?"}</p>
+          <div class="persona-starters">
+            {
+              (mode === "cv" ? personaStarters : ["야 뭐해", "오늘 좀 지쳤어", "영화랑 산책 중에 뭐 할까?"]).map((question, index) => (
+                <button type="button" data-persona-question={question} data-page-starter={mode === "cv" && index === 0 ? "" : undefined}>
+                  <span>{question}</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </button>
+              ))
+            }
+          </div>
         </div>
-      </div>
-      <ol
-        class="persona-transcript"
-        data-persona-transcript
-        aria-label="대화 내용"
-        aria-live="polite"
-        aria-relevant="additions text"
-      >
-      </ol>
-      <div
-        class="persona-followups"
-        data-persona-followups
-        aria-label="이어서 물어보기"
-        hidden
-      >
-      </div>
+        <ol
+          class="persona-transcript"
+          data-persona-transcript
+          aria-label="대화 내용"
+          aria-live="polite"
+          aria-relevant="additions text"
+        >
+        </ol>
+        <div
+          class="persona-followups"
+          data-persona-followups
+          aria-label="이어서 물어보기"
+          hidden
+        >
+        </div>
       </div>
     </div>
 
     <footer class="persona-footer">
+      <div class="persona-engine" data-persona-engine-panel data-engine-state="idle">
+        <div class="persona-engine-heading">
+          <span class="persona-mode" data-persona-mode>
+            <i aria-hidden="true"></i><span data-persona-mode-label>{model.label}</span>
+          </span>
+          <button type="button" class="persona-retry" data-persona-load title={model.label} hidden></button>
+          {!standalone && <button type="button" class="persona-retry" data-persona-cancel-load hidden>중지</button>}
+          <button type="button" class="persona-retry" data-persona-unload hidden>메모리 해제</button>
+          {standalone && <input type="file" data-persona-files accept=".gguf" multiple hidden aria-label="진용의 4B 모델 파일" />}
+        </div>
+        <progress class="persona-load-progress" data-persona-load-progress max="1" aria-label="AI 준비 진행률" hidden></progress>
+        <p class="persona-load-detail" data-persona-load-detail hidden></p>
+        <p class="persona-sr-only" data-persona-engine-status role="status" aria-atomic="true"></p>
+      </div>
       <form class="persona-form" data-persona-form data-astro-reload>
         <label class="persona-sr-only" for="persona-question"
           >{standalone ? "진용 AI에게 메시지 보내기" : "CV에 질문하기"}</label
@@ -139,17 +126,20 @@ const Container = standalone ? "section" : "aside";
       <p class="persona-form-status" data-persona-status role="status"></p>
       <div class="persona-footer-meta">
         <details class="persona-method">
-          <summary>답변에 관하여 <span aria-hidden="true">+</span></summary>
+          <summary>도움말 <span aria-hidden="true">+</span></summary>
           <div>
-            <p>
-              {standalone ? "Qwen3-1.7B가 정진용의 대화 스타일로 답해요. AI가 한 말을 실제 경험이나 의견으로 받아들이지 않도록 참고해 주세요." : "답변 아래에 공개 근거를 표시해요. 근거 문장이 여러 개면 Qwen3-1.7B로 질문에 맞는 대목을 골라 볼 수 있어요."}
+            <p>{standalone
+              ? `${model.label}가 생성한 답변은 실제 진용의 의견과 다를 수 있어요.`
+              : `기본 답변은 공개 기록에서 가져와요. AI를 켜면 ${model.label}가 자료를 요약해요. 정확한 내용은 출처를 확인하세요.`}
             </p>
-            <p>
-              모델과 대화는 이 탭의 메모리에만 보관해요. 페이지를 새로고침하거나 탭을 닫으면 해제합니다.
-            </p>
+            <p>새로고침하거나 탭을 닫으면 모델과 대화를 해제해요.</p>
+            {standalone && <>
+              <p>웹에서 받은 4B 파일은 브라우저에 임시로 저장한 뒤 준비가 끝나면 지워요. 직접 파일을 선택해도 이 기기에서만 읽어요.</p>
+              <button class="persona-route-link" data-manual-gguf type="button">내 GGUF 파일 7개 선택</button>
+            </>}
           </div>
         </details>
-        {!standalone && <a class="persona-route-link" href="/chat/" data-astro-reload>진용과 일상 대화 <ArrowUpRight size={14} /></a>}
+        {!standalone && <a class="persona-route-link" href="/chat/" data-astro-reload>진용과 대화 <ArrowUpRight size={14} /></a>}
         <button class="persona-reset" type="button" data-persona-reset
           ><RotateCcw size={13} aria-hidden="true" />새 대화</button
         >
@@ -160,8 +150,10 @@ const Container = standalone ? "section" : "aside";
 
 {!standalone && <button class="persona-launcher" type="button" data-persona-expand
   transition:persist="persona-launcher" aria-controls="persona-guide" aria-expanded="false"
-  aria-label="진용의 AI 챗봇 열기">
-  <img src={emblemSrc} width="30" height="30" alt="" />
+  aria-label="사이트에 질문하기">
+  <img src={avatar.src} width="36" height="36" alt="" />
+  <span>사이트에 질문</span>
+  <i aria-hidden="true"><MessageCircle size={14} stroke-width={2} /></i>
 </button>}
 
 <script>

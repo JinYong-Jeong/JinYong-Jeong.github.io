@@ -523,7 +523,7 @@ export function makeGrounding(records: PersonaRecord[]) {
     .slice(0, 6500);
 }
 
-export function cleanPersonaCompletion(raw: string) {
+export function cleanPersonaCompletion(raw: string, firstPerson = true) {
   // A WebLLM delta can end anywhere within a control tag or a UTF-16 pair.
   const bracket = raw.lastIndexOf("<");
   if (bracket !== -1) {
@@ -540,10 +540,12 @@ export function cleanPersonaCompletion(raw: string) {
       reasoningDepth = Math.max(0, reasoningDepth - 1);
     else if (reasoningDepth === 0) visible += part;
   }
-  return visible
+  const answer = visible
     .replace(/[\uD800-\uDBFF]$/, "")
     .replace(/\*\*([^*\n]+)\*\*/g, "$1")
-    .trim()
+    .trim();
+  if (!firstPerson) return answer;
+  return answer
     .replace(/^정진용(?:은|는)\s*/, "저는 ")
     .replace(/^정진용의\s*/, "제 ");
 }
